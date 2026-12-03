@@ -1,0 +1,371 @@
+[
+  {
+    "id": 15,
+    "section": "code",
+    "kind": "code",
+    "title": "PlayerMovement.cs",
+    "description": "",
+    "body": "using UnityEngine;\r\nusing UnityEngine.InputSystem;\r\n\r\npublic class PlayerMovement : MonoBehaviour\r\n{\r\n    public Animator animator;\r\n\r\n    [Header(\"Turn In Place Settings\")]\r\n    [Tooltip(\"Sensitivity threshold for turning in place\")]\r\n    public float turnSensitivity = 0.1f;\r\n    [Tooltip(\"Smoothing speed for turns (5-8 is optimal)\")]\r\n    public float turnSmoothness = 6.0f;\r\n    private float currentTurn = 0f;\r\n\r\n    [Header(\"Movement\")]\r\n    [SerializeField] private float moveSpeed = 1.8f;\r\n    [SerializeField] private float rotationSpeed = 12f;\r\n    [SerializeField] [Range(0f, 1f)] private float airControl = 0.8f;\r\n\r\n    [Header(\"Sprint\")]\r\n    [SerializeField] private float stamina = 100f;\r\n    [SerializeField] private float maxStamina = 100f;\r\n    [SerializeField] private float sprintSpeedMultiplier = 1.5f;\r\n    [SerializeField] private float staminaDrainPercent = 10f;\r\n    [SerializeField] private float staminaDrainInterval = 1.5f;\r\n\r\n    [Header(\"Gravity\")]\r\n    [SerializeField] private float gravity = -20f;\r\n\r\n    [Header(\"Jump\")]\r\n    [SerializeField] private float jumpHeight = 1.4f;\r\n    [SerializeField] private float coyoteTime = 0.12f;\r\n    [SerializeField] private float jumpBufferTime = 0.12f;\r\n    [SerializeField] private float groundedLockTime = 0.15f;\r\n    [SerializeField] private float groundedStickTime = 0.08f;\r\n    [SerializeField] private float landMoveLockTime = 0.1f;\r\n\r\n    [Header(\"Camera\")]\r\n    [SerializeField] private Transform cameraTransform;\r\n\r\n    private CharacterController characterController;\r\n    private InputAction moveAction;\r\n    private InputAction lookAction;\r\n    private InputAction jumpAction;\r\n    private InputAction sprintAction;\r\n\r\n    private float verticalVelocity;\r\n    private float coyoteTimer;\r\n    private float jumpBufferTimer;\r\n    private float groundedLockTimer;\r\n    private float groundedStickTimer;\r\n    private float landMoveLockTimer;\r\n    private float staminaDrainTimer;\r\n    private bool wasGrounded = true;\r\n\r\n    public bool IsGrounded { get; private set; }\r\n    public float VerticalVelocity => verticalVelocity;\r\n    public bool IsLandLocked => landMoveLockTimer > 0f;\r\n    public bool IsSprinting { get; private set; }\r\n    public float Stamina => stamina;\r\n\r\n    private void Awake()\r\n    {\r\n        characterController = GetComponent<CharacterController>();\r\n        stamina = maxStamina;\r\n\r\n        if (InputSystem.actions != null)\r\n        {\r\n            moveAction = InputSystem.actions.FindAction(\"Move\");\r\n            lookAction = InputSystem.actions.FindAction(\"Look\");\r\n            jumpAction = InputSystem.actions.FindAction(\"Jump\");\r\n            sprintAction = InputSystem.actions.FindAction(\"Sprint\");\r\n        }\r\n    }\r\n\r\n    private void Update()\r\n    {\r\n        UpdateSprint();\r\n\r\n        Vector3 horizontal = GetHorizontalMovement();\r\n        FaceCameraDirection();\r\n        ApplyVerticalMotion();\r\n\r\n        characterController.Move((horizontal + Vector3.up * verticalVelocity) * Time.deltaTime);\r\n\r\n        RefreshGrounded();\r\n        HandleTurnInPlace();\r\n        UpdateJumpAnimator();\r\n    }\r\n\r\n    private void UpdateSprint()\r\n    {\r\n        bool wantsSprint = sprintAction != null && sprintAction.IsPressed();\r\n        bool hasMoveInput = moveAction != null && moveAction.ReadValue<Vector2>().sqrMagnitude > 0.01f;\r\n\r\n        IsSprinting = wantsSprint && hasMoveInput && !IsLandLocked && stamina > 0f;\r\n\r\n        if (!IsSprinting)\r\n        {\r\n            staminaDrainTimer = 0f;\r\n            return;\r\n        }\r\n\r\n        staminaDrainTimer += Time.deltaTime;\r\n        if (staminaDrainTimer < staminaDrainInterval)\r\n            return;\r\n\r\n        staminaDrainTimer = 0f;\r\n        stamina = Mathf.Max(0f, stamina - maxStamina * (staminaDrainPercent / 100f));\r\n\r\n        if (stamina <= 0f)\r\n            IsSprinting = false;\r\n    }\r\n\r\n    private void HandleTurnInPlace()\r\n    {\r\n        float rawMouseX = 0f;\r\n        if (lookAction != null)\r\n        {\r\n            rawMouseX = lookAction.ReadValue<Vector2>().x;\r\n        }\r\n\r\n        Vector2 moveInput = moveAction != null ? moveAction.ReadValue<Vector2>() : Vector2.zero;\r\n        float currentSpeed = IsLandLocked ? 0f : moveInput.sqrMagnitude;\r\n\r\n        float targetTurn = 0f;\r\n\r\n        if (IsGrounded && !IsLandLocked && currentSpeed < 0.01f && Mathf.Abs(rawMouseX) > turnSensitivity)\r\n        {\r\n            targetTurn = Mathf.Sign(rawMouseX);\r\n        }\r\n\r\n        currentTurn = Mathf.Lerp(currentTurn, targetTurn, Time.deltaTime * turnSmoothness);\r\n\r\n        if (animator != null)\r\n        {\r\n            animator.SetFloat(\"Turn\", currentTurn);\r\n            animator.SetFloat(\"Speed\", currentSpeed);\r\n        }\r\n    }\r\n\r\n    private Vector3 GetHorizontalMovement()\r\n    {\r\n        if (moveAction == null)\r\n            return Vector3.zero;\r\n\r\n        if (IsLandLocked)\r\n            return Vector3.zero;\r\n\r\n        Vector2 input = moveAction.ReadValue<Vector2>();\r\n        if (input.sqrMagnitude < 0.01f)\r\n            return Vector3.zero;\r\n\r\n        if (cameraTransform == null)\r\n            return Vector3.zero;\r\n\r\n        Vector3 cameraForward = cameraTransform.forward;\r\n        Vector3 cameraRight = cameraTransform.right;\r\n        cameraForward.y = 0f;\r\n        cameraRight.y = 0f;\r\n        cameraForward.Normalize();\r\n        cameraRight.Normalize();\r\n\r\n        Vector3 moveDirection = cameraForward * input.y + cameraRight * input.x;\r\n        moveDirection.Normalize();\r\n\r\n        float speed = IsGrounded ? moveSpeed : moveSpeed * airControl;\r\n        if (IsSprinting)\r\n            speed *= sprintSpeedMultiplier;\r\n\r\n        return moveDirection * speed;\r\n    }\r\n\r\n    private void FaceCameraDirection()\r\n    {\r\n        if (cameraTransform == null)\r\n            return;\r\n\r\n        Vector3 lookDirection = cameraTransform.forward;\r\n        lookDirection.y = 0f;\r\n\r\n        if (lookDirection.sqrMagnitude < 0.001f)\r\n            return;\r\n\r\n        Quaternion targetRotation = Quaternion.LookRotation(lookDirection.normalized);\r\n\r\n        transform.rotation = Quaternion.Slerp(\r\n            transform.rotation,\r\n            targetRotation,\r\n            rotationSpeed * Time.deltaTime\r\n        );\r\n    }\r\n\r\n    private void ApplyVerticalMotion()\r\n    {\r\n        if (jumpAction != null && jumpAction.WasPressedThisFrame())\r\n            jumpBufferTimer = jumpBufferTime;\r\n\r\n        bool controllerGrounded = characterController.isGrounded && groundedLockTimer <= 0f;\r\n\r\n        if (controllerGrounded)\r\n            coyoteTimer = coyoteTime;\r\n\r\n        if (controllerGrounded && verticalVelocity < 0f)\r\n            verticalVelocity = -2f;\r\n\r\n        if (coyoteTimer > 0f && jumpBufferTimer > 0f)\r\n        {\r\n            verticalVelocity = Mathf.Sqrt(Mathf.Abs(jumpHeight * -2f * gravity));\r\n            jumpBufferTimer = 0f;\r\n            coyoteTimer = 0f;\r\n            groundedLockTimer = groundedLockTime;\r\n\r\n            if (animator != null)\r\n                animator.SetTrigger(\"Jump\");\r\n\r\n            landMoveLockTimer = 0f;\r\n        }\r\n\r\n        verticalVelocity += gravity * Time.deltaTime;\r\n\r\n        coyoteTimer -= Time.deltaTime;\r\n        jumpBufferTimer -= Time.deltaTime;\r\n        groundedLockTimer -= Time.deltaTime;\r\n        landMoveLockTimer -= Time.deltaTime;\r\n    }\r\n\r\n    private void RefreshGrounded()\r\n    {\r\n        if (characterController.isGrounded)\r\n            groundedStickTimer = groundedStickTime;\r\n        else\r\n            groundedStickTimer -= Time.deltaTime;\r\n\r\n        IsGrounded = groundedLockTimer <= 0f &&\r\n                     (characterController.isGrounded || groundedStickTimer > 0f);\r\n\r\n        if (IsGrounded && !wasGrounded)\r\n            landMoveLockTimer = landMoveLockTime;\r\n\r\n        wasGrounded = IsGrounded;\r\n    }\r\n\r\n    private void UpdateJumpAnimator()\r\n    {\r\n        if (animator == null)\r\n            return;\r\n\r\n        animator.SetBool(\"IsGrounded\", IsGrounded);\r\n        animator.SetFloat(\"VerticalVelocity\", verticalVelocity);\r\n    }\r\n}\r\n"
+  },
+  {
+    "id": 16,
+    "section": "code",
+    "kind": "code",
+    "title": "CameraFollow.cs",
+    "description": "",
+    "body": "using UnityEngine;\r\nusing UnityEngine.InputSystem;\r\n\r\npublic class CameraFollow : MonoBehaviour\r\n{\r\n    [SerializeField] private Transform target;\r\n\r\n    [Header(\"Action Camera\")]\r\n    [SerializeField] private float distance = 4.2f;\r\n    [SerializeField] private float minDistance = 1.1f;\r\n    [SerializeField] private float maxDistance = 5.5f;\r\n    [SerializeField] private float zoomSensitivity = 0.8f;\r\n    [SerializeField] private float fieldOfView = 55f;\r\n\r\n    [Header(\"Orbit\")]\r\n    [SerializeField] private float mouseSensitivity = 0.12f;\r\n    [SerializeField] private float defaultPitch = 34f;\r\n    [Tooltip(\"Below / negative = you can look up toward the sky.\")]\r\n    [SerializeField] private float minPitch = -5f;\r\n    [Tooltip(\"More = you can look down more intensely at your feet and the floor.\")]\r\n    [SerializeField] private float maxPitch = 75f;\r\n    [SerializeField] private bool invertY;\r\n\r\n    [Header(\"Framing\")]\r\n    [SerializeField] private Vector3 lookAtOffset = new Vector3(-10f, 0.9f, 0f);\r\n    [SerializeField] private float shoulderOffset = 0.35f;\r\n    [Tooltip(\"How far the camera may leave the shoulder line. Negative side goes past the left shoulder.\")]\r\n    [SerializeField] private float maxLateralOffset = 1.25f;\r\n\r\n    [Header(\"Spring Arm / Collision\")]\r\n    [SerializeField] private float collisionBuffer = 0.2f;\r\n    [Tooltip(\"Closest the camera may come when a wall pushes it in. Zoom cannot stay behind that wall.\")]\r\n    [SerializeField] private float collisionMinDistance = 0.99f;\r\n    [SerializeField] private LayerMask collisionMask;\r\n    [SerializeField] private float collisionSmoothTime = 0.04f;\r\n    [Tooltip(\"How long the camera takes to slide off the shoulder line and back.\")]\r\n    [SerializeField] private float slideSmoothTime = 0.16f;\r\n\r\n    [Header(\"Smoothing\")]\r\n    [SerializeField] private float rotationSmoothTime = 0.05f;\r\n\r\n    public float Yaw => currentYaw;\r\n\r\n    private Camera playerCamera;\r\n    private InputAction lookAction;\r\n    private InputAction zoomAction;\r\n\r\n    private float yaw;\r\n    private float pitch;\r\n    private float desiredDistance;\r\n    private float currentYaw;\r\n    private float currentPitch;\r\n    private float currentDistance;\r\n    private float yawVelocity;\r\n    private float pitchVelocity;\r\n    private float distanceVelocity;\r\n    private float currentLateral;\r\n    private float lateralVelocity;\r\n    private Transform ignoreRoot;\r\n    private static readonly RaycastHit[] hitBuffer = new RaycastHit[16];\r\n\r\n    private void Awake()\r\n    {\r\n        playerCamera = GetComponent<Camera>();\r\n        lookAction = InputSystem.actions.FindAction(\"Look\");\r\n        zoomAction = InputSystem.actions.FindAction(\"Zoom\");\r\n\r\n        // If “Nothing” is still listed for LayerMask in the Inspector, we assume that all layers are needed.\r\n        if (collisionMask.value == 0)\r\n            collisionMask = ~0;\r\n\r\n        pitch = defaultPitch;\r\n        currentPitch = defaultPitch;\r\n        desiredDistance = distance;\r\n        currentDistance = distance;\r\n        currentLateral = shoulderOffset;\r\n    }\r\n\r\n    private void Start()\r\n    {\r\n        Cursor.lockState = CursorLockMode.Locked;\r\n        Cursor.visible = false;\r\n\r\n        if (playerCamera != null)\r\n        {\r\n            playerCamera.fieldOfView = fieldOfView;\r\n            playerCamera.nearClipPlane = 0.05f;\r\n        }\r\n\r\n        if (target == null)\r\n            return;\r\n\r\n        ignoreRoot = target.root;\r\n        yaw = target.eulerAngles.y;\r\n        currentYaw = yaw;\r\n    }\r\n\r\n    private void LateUpdate()\r\n    {\r\n        if (target == null)\r\n            return;\r\n\r\n        Vector2 lookInput = lookAction != null\r\n            ? lookAction.ReadValue<Vector2>()\r\n            : Vector2.zero;\r\n\r\n        yaw += lookInput.x * mouseSensitivity;\r\n\r\n        float pitchDelta = lookInput.y * mouseSensitivity;\r\n        pitch += invertY ? pitchDelta : -pitchDelta;\r\n        pitch = Mathf.Clamp(pitch, minPitch, maxPitch);\r\n\r\n        float zoomInput = ReadZoomInput();\r\n        if (Mathf.Abs(zoomInput) > 0.001f)\r\n        {\r\n            desiredDistance -= zoomInput * zoomSensitivity;\r\n            desiredDistance = Mathf.Clamp(desiredDistance, minDistance, maxDistance);\r\n        }\r\n\r\n        currentYaw = Mathf.SmoothDampAngle(\r\n            currentYaw,\r\n            yaw,\r\n            ref yawVelocity,\r\n            rotationSmoothTime\r\n        );\r\n\r\n        currentPitch = Mathf.SmoothDamp(\r\n            currentPitch,\r\n            pitch,\r\n            ref pitchVelocity,\r\n            rotationSmoothTime\r\n        );\r\n\r\n        Quaternion rotation = Quaternion.Euler(currentPitch, currentYaw, 0f);\r\n        Vector3 lookAtPoint = target.position + lookAtOffset;\r\n\r\n        float solvedLateral = shoulderOffset;\r\n        float solvedDistance = desiredDistance;\r\n        ResolveCameraCollision(lookAtPoint, rotation, ref solvedLateral, ref solvedDistance);\r\n\r\n        currentLateral = Mathf.SmoothDamp(\r\n            currentLateral,\r\n            solvedLateral,\r\n            ref lateralVelocity,\r\n            slideSmoothTime\r\n        );\r\n\r\n        currentDistance = Mathf.SmoothDamp(\r\n            currentDistance,\r\n            solvedDistance,\r\n            ref distanceVelocity,\r\n            solvedDistance < currentDistance ? collisionSmoothTime : slideSmoothTime\r\n        );\r\n\r\n        // The slide eases into place. If that halfway pose is still inside a wall, pull the distance now.\r\n        if (TryGetBlockingHit(lookAtPoint, rotation, currentLateral, currentDistance, out RaycastHit safetyHit, out float safetyLength))\r\n        {\r\n            float safeDistance = BoomDistanceAtHit(currentDistance, safetyHit.distance, safetyLength);\r\n            if (safeDistance < currentDistance)\r\n            {\r\n                currentDistance = safeDistance;\r\n                distanceVelocity = 0f;\r\n            }\r\n        }\r\n\r\n        Vector3 finalLocalOffset = new Vector3(currentLateral, 0f, -currentDistance);\r\n        transform.position = lookAtPoint + rotation * finalLocalOffset;\r\n        transform.rotation = rotation;\r\n    }\r\n\r\n    private void ResolveCameraCollision(Vector3 from, Quaternion rotation, ref float lateral, ref float distance)\r\n    {\r\n        const int attempts = 4;\r\n        Vector3 cameraRight = rotation * Vector3.right;\r\n        Vector3 cameraForward = rotation * Vector3.forward;\r\n\r\n        for (int i = 0; i < attempts; i++)\r\n        {\r\n            if (!TryGetBlockingHit(from, rotation, lateral, distance, out RaycastHit hit, out float rayLength))\r\n                return;\r\n\r\n            float pushRight = Vector3.Dot(hit.normal, cameraRight);\r\n            bool wallBesideCamera = Mathf.Abs(hit.normal.y) < 0.65f && Mathf.Abs(pushRight) > 0.2f;\r\n\r\n            if (wallBesideCamera)\r\n            {\r\n                float pushForward = Vector3.Dot(hit.normal, cameraForward);\r\n                float baseOffset = Vector3.Dot(from - hit.point, hit.normal);\r\n                float solved = (collisionBuffer - baseOffset + distance * pushForward) / pushRight;\r\n                float nextLateral = Mathf.Clamp(solved, -maxLateralOffset, maxLateralOffset);\r\n\r\n                if (Mathf.Abs(nextLateral - lateral) > 0.01f)\r\n                {\r\n                    lateral = nextLateral;\r\n                    continue;\r\n                }\r\n            }\r\n\r\n            distance = BoomDistanceAtHit(distance, hit.distance, rayLength);\r\n            return;\r\n        }\r\n    }\r\n\r\n    private float BoomDistanceAtHit(float boomDistance, float hitDistance, float rayLength)\r\n    {\r\n        float cleared = Mathf.Max(0f, hitDistance - collisionBuffer);\r\n        float alongBoom = boomDistance * (cleared / Mathf.Max(rayLength, 0.001f));\r\n        return Mathf.Max(collisionMinDistance, alongBoom);\r\n    }\r\n\r\n    private bool TryGetBlockingHit(\r\n        Vector3 from,\r\n        Quaternion rotation,\r\n        float lateral,\r\n        float distance,\r\n        out RaycastHit blocking,\r\n        out float rayLength)\r\n    {\r\n        blocking = default;\r\n        rayLength = 0f;\r\n        Vector3 desiredPosition = from + rotation * new Vector3(lateral, 0f, -distance);\r\n        Vector3 offset = desiredPosition - from;\r\n        rayLength = offset.magnitude;\r\n        if (rayLength < 0.001f)\r\n            return false;\r\n\r\n        int count = Physics.RaycastNonAlloc(\r\n            from,\r\n            offset / rayLength,\r\n            hitBuffer,\r\n            rayLength,\r\n            collisionMask,\r\n            QueryTriggerInteraction.Ignore\r\n        );\r\n\r\n        float nearest = float.MaxValue;\r\n        bool found = false;\r\n        for (int i = 0; i < count; i++)\r\n        {\r\n            RaycastHit hit = hitBuffer[i];\r\n            if (hit.collider == null || IsPlayerCollider(hit.transform) || hit.distance >= nearest)\r\n                continue;\r\n\r\n            nearest = hit.distance;\r\n            blocking = hit;\r\n            found = true;\r\n        }\r\n\r\n        return found;\r\n    }\r\n\r\n    private bool IsPlayerCollider(Transform hitTransform)\r\n    {\r\n        return ignoreRoot != null &&\r\n               (hitTransform == ignoreRoot || hitTransform.IsChildOf(ignoreRoot));\r\n    }\r\n\r\n    private float ReadZoomInput()\r\n    {\r\n        if (zoomAction != null)\r\n            return zoomAction.ReadValue<float>();\r\n\r\n        Mouse mouse = Mouse.current;\r\n        if (mouse == null)\r\n            return 0f;\r\n\r\n        return mouse.scroll.ReadValue().y / 8f;\r\n    }\r\n}\r\n"
+  },
+  {
+    "id": 17,
+    "section": "code",
+    "kind": "code",
+    "title": "EnemyAI.cs",
+    "description": "",
+    "body": "using UnityEngine;\r\nusing UnityEngine.AI;\r\n\r\npublic class EnemyAI : MonoBehaviour\r\n{\r\n    private enum State\r\n    {\r\n        Idle,\r\n        Patrol,\r\n        StartFight,\r\n        Chase,\r\n        Attack,\r\n        EndFight,\r\n        Hit,\r\n        Dead\r\n    }\r\n\r\n    // Freeze -> turn to the player -> play startFight -> then chase.\r\n    private enum SpotPhase\r\n    {\r\n        Freeze,\r\n        Turn,\r\n        StartFightAnim\r\n    }\r\n\r\n    [SerializeField] private int maxHealth = 5;\r\n    [SerializeField] private Transform target;\r\n    [SerializeField] private float aggroRange = 6f;\r\n    [SerializeField] private float attackRange = 2f;\r\n    [SerializeField] private float attackCooldown = 1.5f;\r\n    [SerializeField] private int attackDamage = 10;\r\n    [SerializeField] private float deadDestroyDelay = 1.2f;\r\n\r\n    [Header(\"Vision\")]\r\n    [Tooltip(\"True while the player is inside aggroRange.\")]\r\n    [SerializeField] private bool canSeePlayer;\r\n\r\n    [Header(\"Patrol\")]\r\n    [SerializeField] private Transform[] waypoints;\r\n    [SerializeField] private float patrolWaitTime = 1f;\r\n    [SerializeField] private float waypointArriveDistance = 0.4f;\r\n    [SerializeField] private float patrolSpeed = 1f;\r\n    [SerializeField] private float chaseSpeed = 3.5f;\r\n\r\n    [Header(\"Spot Reaction\")]\r\n    [SerializeField] private float spotFreezeTime = 0.25f;\r\n    [SerializeField] private float faceAlignDot = 0.95f;\r\n\r\n    [Header(\"Attack\")]\r\n    [SerializeField] private Animator animator;\r\n    [SerializeField] private int comboLength = 3;\r\n    [SerializeField] private float hitTime = 0.35f;\r\n    [SerializeField] private float comboOpen = 0.7f;\r\n    [SerializeField] private float comboClose = 0.9f;\r\n\r\n    private static readonly int SpeedHash = Animator.StringToHash(\"Speed\");\r\n    private static readonly int LocomotionHash = Animator.StringToHash(\"Locomotion\");\r\n    private static readonly int LocomotionPath = Animator.StringToHash(\"Base Layer.Locomotion\");\r\n    private static readonly int StartFightHash = Animator.StringToHash(\"startFight\");\r\n    private static readonly int StartFightPath = Animator.StringToHash(\"Base Layer.startFight\");\r\n    private static readonly int FirstAttackHash = Animator.StringToHash(\"firstAttack\");\r\n    private static readonly int FirstAttackPath = Animator.StringToHash(\"Base Layer.firstAttack\");\r\n    private static readonly int SecondAttackHash = Animator.StringToHash(\"secondAttack\");\r\n    private static readonly int SecondAttackPath = Animator.StringToHash(\"Base Layer.secondAttack\");\r\n    private static readonly int ThirdAttackHash = Animator.StringToHash(\"thirdAttack\");\r\n    private static readonly int ThirdAttackPath = Animator.StringToHash(\"Base Layer.thirdAttack\");\r\n    private static readonly int EndFightHash = Animator.StringToHash(\"endFight\");\r\n    private static readonly int EndFightPath = Animator.StringToHash(\"Base Layer.endFight\");\r\n    private static readonly int HitHash = Animator.StringToHash(\"hit\");\r\n    private static readonly int HitPath = Animator.StringToHash(\"Base Layer.hit\");\r\n    private static readonly int DieHash = Animator.StringToHash(\"die\");\r\n    private static readonly int DiePath = Animator.StringToHash(\"Base Layer.die\");\r\n\r\n    // Blend-tree thresholds: idle = 0, walk = 1, run = 3.5\r\n    private const float WalkSpeedParam = 1f;\r\n\r\n    private int currentHealth;\r\n    private NavMeshAgent agent;\r\n    private PlayerHealth playerHealth;\r\n\r\n    private State currentState;\r\n    private State resumeAfterHit;\r\n    private SpotPhase spotPhase;\r\n    private float lastAttackTime = -999f;\r\n    private float deadTimer;\r\n\r\n    private bool swinging;\r\n    private bool damageDealt;\r\n    private int comboStep;\r\n    private float phaseStartTime;\r\n    private bool missingStateWarned;\r\n\r\n    private int waypointIndex;\r\n    private float patrolWaitUntil;\r\n    private bool waitingAtWaypoint;\r\n    private float attackStoppingDistance;\r\n\r\n    public bool IsDead { get; private set; }\r\n    public bool CanSeePlayer => canSeePlayer;\r\n\r\n    private void Awake()\r\n    {\r\n        agent = GetComponent<NavMeshAgent>();\r\n        currentHealth = maxHealth;\r\n        IsDead = false;\r\n\r\n        if (animator == null)\r\n            animator = GetComponent<Animator>();\r\n\r\n        attackStoppingDistance = Mathf.Max(0.5f, attackRange * 0.9f);\r\n        if (agent != null)\r\n        {\r\n            if (chaseSpeed <= 0f)\r\n                chaseSpeed = agent.speed;\r\n            agent.stoppingDistance = attackStoppingDistance;\r\n        }\r\n\r\n        ResolveTarget();\r\n\r\n        if (HasPatrolRoute())\r\n            EnterPatrol();\r\n        else\r\n            currentState = State.Idle;\r\n    }\r\n\r\n    private void Update()\r\n    {\r\n        if (IsDead && currentState != State.Dead)\r\n            EnterDead();\r\n\r\n        UpdateVision();\r\n        UpdateLocomotion();\r\n\r\n        switch (currentState)\r\n        {\r\n            case State.Idle:\r\n                UpdateIdle();\r\n                break;\r\n\r\n            case State.Patrol:\r\n                UpdatePatrol();\r\n                break;\r\n\r\n            case State.StartFight:\r\n                if (target == null)\r\n                    return;\r\n                UpdateStartFight();\r\n                break;\r\n\r\n            case State.Chase:\r\n                if (target == null)\r\n                    return;\r\n                UpdateChase();\r\n                break;\r\n\r\n            case State.Attack:\r\n                if (target == null)\r\n                    return;\r\n                UpdateAttack();\r\n                break;\r\n\r\n            case State.EndFight:\r\n                UpdateEndFight();\r\n                break;\r\n\r\n            case State.Hit:\r\n                UpdateHit();\r\n                break;\r\n\r\n            case State.Dead:\r\n                UpdateDead();\r\n                break;\r\n        }\r\n    }\r\n\r\n    private void UpdateVision()\r\n    {\r\n        canSeePlayer = target != null && FlatDistance(target.position) <= aggroRange;\r\n    }\r\n\r\n    private void UpdateLocomotion()\r\n    {\r\n        if (animator == null)\r\n            return;\r\n\r\n        float speed = 0f;\r\n\r\n        if (currentState == State.Patrol && !waitingAtWaypoint &&\r\n            agent != null && agent.enabled && !agent.isStopped)\r\n        {\r\n            // Force the walk clip from the blend tree while patrolling.\r\n            speed = WalkSpeedParam;\r\n        }\r\n        else if (currentState == State.Chase && agent != null && agent.enabled && !agent.isStopped)\r\n        {\r\n            speed = agent.velocity.magnitude;\r\n        }\r\n\r\n        animator.SetFloat(SpeedHash, speed, 0.1f, Time.deltaTime);\r\n    }\r\n\r\n    private void UpdateIdle()\r\n    {\r\n        StopAgent();\r\n\r\n        if (HasPatrolRoute())\r\n        {\r\n            EnterPatrol();\r\n            return;\r\n        }\r\n\r\n        if (canSeePlayer)\r\n            EnterStartFight();\r\n    }\r\n\r\n    private void UpdatePatrol()\r\n    {\r\n        if (canSeePlayer)\r\n        {\r\n            EnterStartFight();\r\n            return;\r\n        }\r\n\r\n        if (!HasPatrolRoute() || !AgentCanMove())\r\n            return;\r\n\r\n        if (waitingAtWaypoint)\r\n        {\r\n            StopAgent();\r\n\r\n            if (Time.time < patrolWaitUntil)\r\n                return;\r\n\r\n            waitingAtWaypoint = false;\r\n            waypointIndex = (waypointIndex + 1) % waypoints.Length;\r\n            GoToCurrentWaypoint();\r\n            return;\r\n        }\r\n\r\n        if (!agent.pathPending && agent.remainingDistance <= waypointArriveDistance)\r\n        {\r\n            waitingAtWaypoint = true;\r\n            patrolWaitUntil = Time.time + patrolWaitTime;\r\n            StopAgent();\r\n            return;\r\n        }\r\n\r\n        if (agent.isStopped)\r\n            GoToCurrentWaypoint();\r\n    }\r\n\r\n    private void UpdateStartFight()\r\n    {\r\n        StopAgent();\r\n\r\n        switch (spotPhase)\r\n        {\r\n            case SpotPhase.Freeze:\r\n                // Stay still for a beat so the notice reads clearly.\r\n                if (Time.time - phaseStartTime >= spotFreezeTime)\r\n                {\r\n                    spotPhase = SpotPhase.Turn;\r\n                    phaseStartTime = Time.time;\r\n                }\r\n                break;\r\n\r\n            case SpotPhase.Turn:\r\n                FaceTarget();\r\n                if (IsFacingTarget())\r\n                {\r\n                    spotPhase = SpotPhase.StartFightAnim;\r\n                    phaseStartTime = Time.time;\r\n                    PlayState(StartFightHash, StartFightPath, \"startFight\");\r\n                }\r\n                break;\r\n\r\n            case SpotPhase.StartFightAnim:\r\n                FaceTarget();\r\n\r\n                if (!ClipFinished(StartFightHash) && Time.time - phaseStartTime < 1.2f)\r\n                    return;\r\n\r\n                if (!canSeePlayer && FlatDistance(target.position) > CombatRange)\r\n                {\r\n                    EnterEndFight();\r\n                    return;\r\n                }\r\n\r\n                if (FlatDistance(target.position) <= attackRange)\r\n                    BeginSwing(1);\r\n                else\r\n                    EnterChase();\r\n                break;\r\n        }\r\n    }\r\n\r\n    private void UpdateChase()\r\n    {\r\n        float distance = FlatDistance(target.position);\r\n\r\n        if (!canSeePlayer && distance > CombatRange)\r\n        {\r\n            EnterEndFight();\r\n            return;\r\n        }\r\n\r\n        if (distance <= attackRange)\r\n        {\r\n            ApplyAttackStoppingDistance();\r\n            StopAgent();\r\n            FaceTarget();\r\n\r\n            if (Time.time >= lastAttackTime + attackCooldown)\r\n                BeginSwing(1);\r\n            return;\r\n        }\r\n\r\n        if (!AgentCanMove())\r\n        {\r\n            FaceTarget();\r\n            return;\r\n        }\r\n\r\n        ApplyAttackStoppingDistance();\r\n        ApplyChaseSpeed();\r\n\r\n        if (agent.isStopped ||\r\n            animator == null ||\r\n            animator.GetCurrentAnimatorStateInfo(0).shortNameHash != LocomotionHash)\r\n            PlayState(LocomotionHash, LocomotionPath, \"Locomotion\");\r\n\r\n        agent.isStopped = false;\r\n        agent.SetDestination(target.position);\r\n    }\r\n\r\n    private void UpdateAttack()\r\n    {\r\n        StopAgent();\r\n        FaceTarget();\r\n        AdvanceSwing();\r\n    }\r\n\r\n    private void UpdateEndFight()\r\n    {\r\n        StopAgent();\r\n\r\n        if (ClipFinished(EndFightHash) || Time.time - phaseStartTime >= 1.2f)\r\n            ReturnToPeace();\r\n    }\r\n\r\n    private void UpdateHit()\r\n    {\r\n        StopAgent();\r\n\r\n        if (!ClipFinished(HitHash) && Time.time - phaseStartTime < 0.6f)\r\n            return;\r\n\r\n        if (resumeAfterHit == State.Chase && target != null && FlatDistance(target.position) <= CombatRange)\r\n            EnterChase();\r\n        else if (resumeAfterHit == State.Patrol && HasPatrolRoute())\r\n            EnterPatrol();\r\n        else\r\n            ReturnToPeace();\r\n    }\r\n\r\n    private void UpdateDead()\r\n    {\r\n        deadTimer += Time.deltaTime;\r\n\r\n        if (deadTimer >= deadDestroyDelay)\r\n            Destroy(gameObject);\r\n    }\r\n\r\n    private void EnterPatrol()\r\n    {\r\n        currentState = State.Patrol;\r\n        swinging = false;\r\n        comboStep = 0;\r\n        waitingAtWaypoint = false;\r\n        ApplyPatrolStoppingDistance();\r\n        ApplyPatrolSpeed();\r\n        PlayState(LocomotionHash, LocomotionPath, \"Locomotion\");\r\n        GoToCurrentWaypoint();\r\n    }\r\n\r\n    private void EnterStartFight()\r\n    {\r\n        currentState = State.StartFight;\r\n        spotPhase = SpotPhase.Freeze;\r\n        phaseStartTime = Time.time;\r\n        waitingAtWaypoint = false;\r\n        ApplyAttackStoppingDistance();\r\n        StopAgent();\r\n\r\n        // Freeze on locomotion/idle pose first; startFight plays after the turn.\r\n        PlayState(LocomotionHash, LocomotionPath, \"Locomotion\");\r\n        if (animator != null)\r\n            animator.SetFloat(SpeedHash, 0f);\r\n    }\r\n\r\n    private void EnterChase()\r\n    {\r\n        currentState = State.Chase;\r\n        ApplyAttackStoppingDistance();\r\n        ApplyChaseSpeed();\r\n\r\n        if (target == null || FlatDistance(target.position) > attackRange)\r\n            PlayState(LocomotionHash, LocomotionPath, \"Locomotion\");\r\n    }\r\n\r\n    private void EnterEndFight()\r\n    {\r\n        currentState = State.EndFight;\r\n        phaseStartTime = Time.time;\r\n        swinging = false;\r\n        comboStep = 0;\r\n        waitingAtWaypoint = false;\r\n        StopAgent();\r\n        PlayState(EndFightHash, EndFightPath, \"endFight\");\r\n    }\r\n\r\n    private void EnterIdle()\r\n    {\r\n        currentState = State.Idle;\r\n        swinging = false;\r\n        comboStep = 0;\r\n        waitingAtWaypoint = false;\r\n        StopAgent();\r\n        PlayState(LocomotionHash, LocomotionPath, \"Locomotion\");\r\n    }\r\n\r\n    private void ReturnToPeace()\r\n    {\r\n        if (HasPatrolRoute())\r\n            EnterPatrol();\r\n        else\r\n            EnterIdle();\r\n    }\r\n\r\n    private void EnterDead()\r\n    {\r\n        currentState = State.Dead;\r\n        IsDead = true;\r\n        swinging = false;\r\n        deadTimer = 0f;\r\n        StopAgent();\r\n        PlayState(DieHash, DiePath, \"die\");\r\n        Debug.Log(\"Enemy died!\");\r\n    }\r\n\r\n    private void BeginSwing(int step)\r\n    {\r\n        currentState = State.Attack;\r\n        swinging = true;\r\n        comboStep = step;\r\n        damageDealt = false;\r\n        phaseStartTime = Time.time;\r\n        ApplyAttackStoppingDistance();\r\n        StopAgent();\r\n\r\n        switch (step)\r\n        {\r\n            case 1:\r\n                PlayState(FirstAttackHash, FirstAttackPath, \"firstAttack\");\r\n                break;\r\n            case 2:\r\n                PlayState(SecondAttackHash, SecondAttackPath, \"secondAttack\");\r\n                break;\r\n            default:\r\n                PlayState(ThirdAttackHash, ThirdAttackPath, \"thirdAttack\");\r\n                break;\r\n        }\r\n    }\r\n\r\n    private void AdvanceSwing()\r\n    {\r\n        if (animator == null)\r\n            return;\r\n\r\n        int expected = HashForStep(comboStep);\r\n\r\n        if (animator.IsInTransition(0))\r\n        {\r\n            if (animator.GetNextAnimatorStateInfo(0).shortNameHash == expected)\r\n                return;\r\n\r\n            if (Time.time - phaseStartTime > 2f)\r\n                FinishCombo();\r\n            return;\r\n        }\r\n\r\n        AnimatorStateInfo state = animator.GetCurrentAnimatorStateInfo(0);\r\n        if (state.shortNameHash != expected)\r\n        {\r\n            if (Time.time - phaseStartTime > 2f)\r\n                FinishCombo();\r\n            return;\r\n        }\r\n\r\n        float time = state.normalizedTime;\r\n\r\n        if (!damageDealt && time >= hitTime)\r\n        {\r\n            damageDealt = true;\r\n            TryHit();\r\n        }\r\n\r\n        bool stillInRange = FlatDistance(target.position) <= attackRange;\r\n\r\n        if (stillInRange && comboStep < comboLength && time >= comboOpen)\r\n        {\r\n            BeginSwing(comboStep + 1);\r\n            return;\r\n        }\r\n\r\n        if (time >= 0.98f)\r\n            FinishCombo();\r\n    }\r\n\r\n    private void FinishCombo()\r\n    {\r\n        swinging = false;\r\n        comboStep = 0;\r\n        lastAttackTime = Time.time;\r\n\r\n        float distance = FlatDistance(target.position);\r\n        if (distance <= CombatRange)\r\n            EnterChase();\r\n        else\r\n            EnterEndFight();\r\n    }\r\n\r\n    private void TryHit()\r\n    {\r\n        if (playerHealth == null || target == null)\r\n            return;\r\n\r\n        Vector3 toTarget = target.position - transform.position;\r\n        toTarget.y = 0f;\r\n\r\n        if (toTarget.magnitude > attackRange)\r\n            return;\r\n\r\n        if (toTarget.sqrMagnitude > 0.001f &&\r\n            Vector3.Dot(transform.forward, toTarget.normalized) < 0.2f)\r\n            return;\r\n\r\n        playerHealth.TakeDamage(attackDamage);\r\n        Debug.Log(\"Enemy attacked Player!\");\r\n    }\r\n\r\n    private void GoToCurrentWaypoint()\r\n    {\r\n        if (!HasPatrolRoute() || !AgentCanMove())\r\n            return;\r\n\r\n        ApplyPatrolStoppingDistance();\r\n        ApplyPatrolSpeed();\r\n        agent.isStopped = false;\r\n        agent.SetDestination(waypoints[waypointIndex].position);\r\n        PlayState(LocomotionHash, LocomotionPath, \"Locomotion\");\r\n    }\r\n\r\n    private bool HasPatrolRoute()\r\n    {\r\n        if (waypoints == null || waypoints.Length == 0)\r\n            return false;\r\n\r\n        for (int i = 0; i < waypoints.Length; i++)\r\n        {\r\n            if (waypoints[i] == null)\r\n                return false;\r\n        }\r\n\r\n        return true;\r\n    }\r\n\r\n    private void ApplyPatrolStoppingDistance()\r\n    {\r\n        if (agent != null)\r\n            agent.stoppingDistance = waypointArriveDistance;\r\n    }\r\n\r\n    private void ApplyAttackStoppingDistance()\r\n    {\r\n        if (agent != null)\r\n            agent.stoppingDistance = attackStoppingDistance;\r\n    }\r\n\r\n    private void ApplyPatrolSpeed()\r\n    {\r\n        if (agent != null)\r\n            agent.speed = patrolSpeed;\r\n    }\r\n\r\n    private void ApplyChaseSpeed()\r\n    {\r\n        if (agent != null)\r\n            agent.speed = chaseSpeed;\r\n    }\r\n\r\n    private void PlayState(int shortHash, int pathHash, string label)\r\n    {\r\n        if (animator == null)\r\n            return;\r\n\r\n        if (animator.HasState(0, pathHash))\r\n        {\r\n            animator.CrossFade(pathHash, 0.08f, 0, 0f);\r\n            return;\r\n        }\r\n\r\n        if (animator.HasState(0, shortHash))\r\n        {\r\n            animator.CrossFade(shortHash, 0.08f, 0, 0f);\r\n            return;\r\n        }\r\n\r\n        if (!missingStateWarned)\r\n        {\r\n            missingStateWarned = true;\r\n            Debug.LogWarning(\"Rat animator has no state \" + label);\r\n        }\r\n    }\r\n\r\n    private bool ClipFinished(int shortHash, float at = 0.92f)\r\n    {\r\n        if (animator == null || animator.IsInTransition(0))\r\n            return false;\r\n\r\n        AnimatorStateInfo state = animator.GetCurrentAnimatorStateInfo(0);\r\n        return state.shortNameHash == shortHash && state.normalizedTime >= at;\r\n    }\r\n\r\n    private void FaceTarget()\r\n    {\r\n        if (target == null)\r\n            return;\r\n\r\n        Vector3 lookDirection = target.position - transform.position;\r\n        lookDirection.y = 0f;\r\n\r\n        if (lookDirection.sqrMagnitude <= 0.001f)\r\n            return;\r\n\r\n        transform.rotation = Quaternion.Slerp(\r\n            transform.rotation,\r\n            Quaternion.LookRotation(lookDirection),\r\n            10f * Time.deltaTime\r\n        );\r\n    }\r\n\r\n    private bool IsFacingTarget()\r\n    {\r\n        if (target == null)\r\n            return true;\r\n\r\n        Vector3 toTarget = target.position - transform.position;\r\n        toTarget.y = 0f;\r\n\r\n        if (toTarget.sqrMagnitude <= 0.001f)\r\n            return true;\r\n\r\n        return Vector3.Dot(transform.forward, toTarget.normalized) >= faceAlignDot;\r\n    }\r\n\r\n    private void StopAgent()\r\n    {\r\n        if (agent != null && agent.isActiveAndEnabled && agent.isOnNavMesh)\r\n            agent.isStopped = true;\r\n    }\r\n\r\n    private bool AgentCanMove()\r\n    {\r\n        if (agent == null || !agent.isActiveAndEnabled)\r\n            return false;\r\n\r\n        if (agent.isOnNavMesh)\r\n            return true;\r\n\r\n        if (NavMesh.SamplePosition(transform.position, out NavMeshHit hit, 2f, NavMesh.AllAreas))\r\n            agent.Warp(hit.position);\r\n\r\n        return agent.isOnNavMesh;\r\n    }\r\n\r\n    private float CombatRange => Mathf.Max(aggroRange, attackRange);\r\n\r\n    private float FlatDistance(Vector3 worldPoint)\r\n    {\r\n        Vector3 delta = worldPoint - transform.position;\r\n        delta.y = 0f;\r\n        return delta.magnitude;\r\n    }\r\n\r\n    private static int HashForStep(int step)\r\n    {\r\n        switch (step)\r\n        {\r\n            case 1: return FirstAttackHash;\r\n            case 2: return SecondAttackHash;\r\n            default: return ThirdAttackHash;\r\n        }\r\n    }\r\n\r\n    private void ResolveTarget()\r\n    {\r\n        if (target == null)\r\n            return;\r\n\r\n        playerHealth = target.GetComponent<PlayerHealth>();\r\n        if (playerHealth != null)\r\n            return;\r\n\r\n        playerHealth = target.GetComponentInChildren<PlayerHealth>();\r\n        if (playerHealth != null)\r\n            target = playerHealth.transform;\r\n    }\r\n\r\n    public void TakeDamage(int damage)\r\n    {\r\n        if (IsDead)\r\n            return;\r\n\r\n        currentHealth -= damage;\r\n        Debug.Log(\"Enemy HP: \" + currentHealth);\r\n\r\n        if (currentHealth <= 0)\r\n        {\r\n            EnterDead();\r\n            return;\r\n        }\r\n\r\n        if (currentState == State.Idle || currentState == State.Patrol || currentState == State.Chase)\r\n        {\r\n            resumeAfterHit = currentState;\r\n            currentState = State.Hit;\r\n            phaseStartTime = Time.time;\r\n            StopAgent();\r\n            PlayState(HitHash, HitPath, \"hit\");\r\n        }\r\n    }\r\n}\r\n"
+  },
+  {
+    "id": 14,
+    "section": "devlog",
+    "kind": "text",
+    "title": "My first Idle and Walk animations",
+    "body": "I made my first animations for my own model. I didn’t spend much time on them, but I can already see a few issues. The Idle needs more movement, and the pose itself still looks a lot like an A-pose. For the Walk, I forgot to turn off IK on the arms, and the legs move like a robot’s. I could also animate the jacket so the legs don’t clip through it.\n\nThere will be a lot of animations in the game, and I want them to feel as smooth as possible. I’m going to spend a lot more time on them. The important thing is that I figured out how to make them.\n\nThe next post will be about the first location. It’s hard to work when everything in Unity is gray. :)",
+    "src": "",
+    "created": "2026-12-01",
+    "videos": [
+      {
+        "title": "Idle",
+        "src": "media/bob-animation/idle-orbit.mp4"
+      },
+      {
+        "title": "Walk",
+        "src": "media/bob-animation/walk-orbit.mp4"
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "section": "originals",
+    "kind": "text",
+    "title": "Bob Raccon",
+    "body": "This is the first rough version of the main character for my game.",
+    "src": "",
+    "created": "2026-12-03",
+    "gallery": [
+      {
+        "src": "media/bob-raccon/unity-front.png",
+        "alt": "Front view of Bob Raccon in Unity"
+      },
+      {
+        "src": "media/bob-raccon/unity-back.png",
+        "alt": "Rear view of Bob Raccon in Unity"
+      },
+      {
+        "src": "media/bob-raccon/jacket-front.jpg",
+        "alt": "Front close-up of the jacket and claws"
+      },
+      {
+        "src": "media/bob-raccon/jacket-angle.jpg",
+        "alt": "Three-quarter view of the character in its jacket"
+      },
+      {
+        "src": "media/bob-raccon/jacket-side.jpg",
+        "alt": "Side view showing the jacket and tail"
+      },
+      {
+        "src": "media/bob-raccon/jacket-back.jpg",
+        "alt": "Back view of the jacket and tail"
+      },
+      {
+        "src": "media/bob-raccon/jacket-rear-angle.jpg",
+        "alt": "Rear three-quarter view of the jacket"
+      },
+      {
+        "src": "media/bob-raccon/feet.jpg",
+        "alt": "Close-up of the feet and claws"
+      },
+      {
+        "src": "media/bob-raccon/untextured-front.jpg",
+        "alt": "Untextured model from the front"
+      },
+      {
+        "src": "media/bob-raccon/untextured-angle.jpg",
+        "alt": "Untextured model in a reaching pose"
+      },
+      {
+        "src": "media/bob-raccon/untextured-back.jpg",
+        "alt": "Untextured model from behind"
+      },
+      {
+        "src": "media/bob-raccon/rig-front.jpg",
+        "alt": "Front view of the character rig"
+      },
+      {
+        "src": "media/bob-raccon/rig-side.jpg",
+        "alt": "Side view of the character rig and tail bones"
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "section": "devlog",
+    "kind": "text",
+    "title": "My first original 3D character model and Rigify rig",
+    "body": "I finished the first version of my character. Let’s call it a practice build. It looks a bit like a bear, and a few spots are still pretty clumsy.\n\nI can pose the character with barely any serious stretching, and I can move the tail and jacket too. Next up are an idle animation and a walk cycle. Maybe I’ll try a punch while I’m at it.\n\nIf a pose looks off, I can go back and tweak the mesh, move a bone, or repaint the weights until the movement looks right. Then I’ll bring it into Unity and see how it holds up there.\n\nI might give it a simple face for now. Textures can wait. Once I’ve had more practice, I might even make the whole thing again from scratch.\n\nI keep going from “What a clumsy little creature” to “Wait, I actually made that. It’s perfect.” This is my first model made without following a tutorial, so I’m happy with it. ;D",
+    "src": "",
+    "created": "2026-11-27",
+    "gallery": [
+      {
+        "src": "media/8ad5710ccd8bb8b6926b1b62496c2e95.webp",
+        "alt": "Three-quarter view of the character in its jacket"
+      },
+      {
+        "src": "media/d7530ea7288e981d0c6d28b2aec7bd2c.webp",
+        "alt": "Front view of the armature"
+      },
+      {
+        "src": "media/b31e0bb81fafca4217117362868f3046.webp",
+        "alt": "Side view of the armature and tail bones"
+      },
+      {
+        "src": "media/e1571cd0394c37591d320ec7e25fb5b9.webp",
+        "alt": "Front view of the jacket and claws"
+      },
+      {
+        "src": "media/c5fe1a11179c88cdd1dc9b3a5288762e.webp",
+        "alt": "Side profile showing the jacket and tail"
+      },
+      {
+        "src": "media/17092bd0c3acad71a76855e3cc6f03c4.webp",
+        "alt": "Back view of the jacket"
+      },
+      {
+        "src": "media/3279c4a64f821498b17deb86d95899f2.webp",
+        "alt": "Rear three-quarter view"
+      },
+      {
+        "src": "media/d7f4decf4d482925a8a8a27b2101b6a1.webp",
+        "alt": "Detail of the feet and claws"
+      },
+      {
+        "src": "media/91b9675d45490a4beb9f4abda4419711.webp",
+        "alt": "Front pose test"
+      },
+      {
+        "src": "media/808d78f825f58d81515075d74af34e1d.webp",
+        "alt": "Side pose test with the arms raised"
+      },
+      {
+        "src": "media/8b05f3fb6b5a92d671ea04cb006a91aa.webp",
+        "alt": "Rear pose test showing the tail"
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "section": "project",
+    "kind": "text",
+    "title": "What the Location Looks Like Right Now",
+    "body": "P.S. I’ve spent very little time on this part so far. It’s a very rough prototype.",
+    "src": "",
+    "gallery": [
+      {
+        "src": "media/location-prototype/alley-detail.webp",
+        "alt": "A rat beside a dumpster in the blocked-out alley."
+      },
+      {
+        "src": "media/location-prototype/alley-layout.webp",
+        "alt": "Wide view of the alley layout in Unity."
+      },
+      {
+        "src": "media/location-prototype/forest-overview.webp",
+        "alt": "Overhead view of the forest path, trees and animals."
+      },
+      {
+        "src": "media/location-prototype/forest-path.webp",
+        "alt": "View along the path between the forest backdrops."
+      },
+      {
+        "src": "media/location-prototype/forest-reverse.webp",
+        "alt": "The forest layout seen from behind the trees."
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "section": "project",
+    "kind": "text",
+    "title": "References for the First Location",
+    "body": "",
+    "src": "",
+    "created": "2026-12-02",
+    "gallery": [
+      {
+        "src": "media/9e2c3b4abda94d9daa268f136ba747ad.jpg",
+        "alt": "Reference for the First Location"
+      },
+      {
+        "src": "media/first-location/neighborhood.webp",
+        "alt": "A raccoon with a backpack looks toward a house with a fenced garden."
+      },
+      {
+        "src": "media/first-location/forest-road.webp",
+        "alt": "A raccoon stands where a winding forest path meets a busy road."
+      },
+      {
+        "src": "media/first-location/woodland-stream.webp",
+        "alt": "An illustrated woodland stream beside a hollow tree, mushrooms and berry bushes."
+      },
+      {
+        "src": "media/first-location/woodland-trail.webp",
+        "alt": "A sunlit trail follows a stream through ferns and moss-covered trees."
+      },
+      {
+        "src": "media/first-location/fenced-house.webp",
+        "alt": "A white house at sunset behind a wooden fence lined with lavender."
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "section": "about",
+    "kind": "text",
+    "title": "About me",
+    "body": "I’m Viacheslav Gavdzinsky. I spent three years as a Python back-end developer before deciding to make a game of my own. I love games as an art form, and I want to understand how all the pieces come together.\n\nThat means learning a new language, getting comfortable in a game engine, and making my own 3D art. This portfolio documents what I learn and what I build along the way.\n\nI’d like to contribute to a game development team, learn from other developers, and keep building my solo game.",
+    "src": "",
+    "created": "2026-12-02",
+    "gallery": []
+  },
+  {
+    "id": 11,
+    "section": "project",
+    "kind": "text",
+    "title": "How the Main Character Looks in Unity Right Now",
+    "body": "",
+    "src": "",
+    "gallery": [
+      {
+        "src": "media/character-unity/front.webp",
+        "alt": "Front view of the raccoon in Unity, showing its face and dark jacket."
+      },
+      {
+        "src": "media/character-unity/back.webp",
+        "alt": "Rear view of the raccoon in Unity, showing its jacket and tail."
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "section": "project",
+    "kind": "text",
+    "title": "AI attempts",
+    "body": "",
+    "src": "",
+    "created": "2026-12-03",
+    "gallery": [
+      {
+        "src": "media/ai-attempts/teal-front.png",
+        "alt": "Front view of the raccoon in a teal jacket"
+      },
+      {
+        "src": "media/ai-attempts/teal-guard.png",
+        "alt": "Teal-jacket variant in a guard pose"
+      },
+      {
+        "src": "media/ai-attempts/teal-side.png",
+        "alt": "Rear side view of the teal jacket and striped tail"
+      },
+      {
+        "src": "media/ai-attempts/teal-back.png",
+        "alt": "Rear view of the teal-jacket variant"
+      },
+      {
+        "src": "media/ai-attempts/teal-rig.png",
+        "alt": "Teal-jacket variant with its rig visible"
+      },
+      {
+        "src": "media/ai-attempts/hoodie-front.png",
+        "alt": "Front view of the raccoon in a dark hoodie"
+      },
+      {
+        "src": "media/ai-attempts/hoodie-angle.png",
+        "alt": "Three-quarter view of the dark-hoodie variant"
+      },
+      {
+        "src": "media/ai-attempts/hoodie-rig.png",
+        "alt": "Dark-hoodie variant with its rig visible"
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "section": "project",
+    "kind": "text",
+    "title": "Main Character References",
+    "body": "",
+    "src": "",
+    "gallery": [
+      {
+        "src": "media/raccoon/ready-stance.webp",
+        "alt": "Raccoon in a dark hoodie standing with fists clenched"
+      },
+      {
+        "src": "media/raccoon/claws.webp",
+        "alt": "Raccoon reaching forward with both claws"
+      },
+      {
+        "src": "media/raccoon/reach.webp",
+        "alt": "Raccoon reaching out with one paw"
+      },
+      {
+        "src": "media/raccoon/crouch.webp",
+        "alt": "Raccoon leaning forward in a low stance"
+      },
+      {
+        "src": "media/raccoon/front.webp",
+        "alt": "Front view of the raccoon"
+      },
+      {
+        "src": "media/raccoon/side.webp",
+        "alt": "Side view of the raccoon"
+      },
+      {
+        "src": "media/raccoon/back.webp",
+        "alt": "Back view of the hoodie and striped tail"
+      },
+      {
+        "src": "media/raccoon/three-quarter.webp",
+        "alt": "Three-quarter view of the raccoon"
+      },
+      {
+        "src": "media/raccoon/model-front.webp",
+        "alt": "Character reference in a model viewer, front view"
+      },
+      {
+        "src": "media/raccoon/model-back.webp",
+        "alt": "Character reference in a model viewer, back view"
+      },
+      {
+        "src": "media/raccoon/model-angle.webp",
+        "alt": "Character reference in a model viewer, three-quarter view"
+      },
+      {
+        "src": "media/raccoon/model-rear.webp",
+        "alt": "Rear view of the character reference with its tail angled to the left"
+      },
+      {
+        "src": "media/raccoon/hoodie-front.webp",
+        "alt": "Front view of the raccoon character in a zipped gray hoodie against a dark background."
+      }
+    ]
+  },
+  {
+    "id": 1,
+    "section": "project",
+    "kind": "text",
+    "title": "My solo game",
+    "body": "I’ll try to briefly describe the game I’m making.\n\nThe game is about a cartoon raccoon going about his everyday life. It starts with the main character waking up from hibernation.\n\nWe show the player that they can walk, pick up items and craft them, and fight enemies or avoid them.\n\nThey can eat food to restore health or cook a meal from ingredients for a temporary boost to defense, attack, or something else.\n\nThey can climb trees and learn new combat moves.\n\nThey can play through the game using stealth or brute force.\n\nThe player will have the freedom to choose what to do, but there will also be a main objective to complete the level and unlock a new one.\n\nI’ve picked three things I’d like to focus on most:\n\n1. Interesting, varied combat\n2. Detailed, interactive crafting\n3. A mix of realism and cartoon style in the raccoon himself",
+    "src": "",
+    "created": "2026-12-02",
+    "gallery": []
+  }
+]

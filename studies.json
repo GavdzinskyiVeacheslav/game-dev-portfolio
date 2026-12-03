@@ -1,0 +1,240 @@
+[
+  {
+    "title": "Tree",
+    "category": "Modeling",
+    "blender": "5.1",
+    "images": [
+      "studies/tree/view-1.webp",
+      "studies/tree/view-2.webp",
+      "studies/tree/view-3.webp",
+      "studies/tree/view-4.webp"
+    ],
+    "videos": [],
+    "tutorial": "https://www.youtube.com/watch?v=jNDYp8aqiyw&t=659s&pp=ygUNdHJlZSAzZCB0b3Rvcg%3D%3D",
+    "model": null
+  },
+  {
+    "title": "Donut",
+    "category": "Modeling",
+    "blender": "5.1",
+    "images": [
+      "studies/donut/view-1.webp",
+      "studies/donut/view-2.webp"
+    ],
+    "videos": [],
+    "tutorial": "https://www.youtube.com/playlist?list=PLjEaoINr3zgGUwGwXlj9kBe7TrVWNjkyv",
+    "model": null
+  },
+  {
+    "title": "Car",
+    "category": "Modeling",
+    "blender": "5.1",
+    "images": [
+      "studies/car/view-1.webp"
+    ],
+    "videos": [],
+    "tutorial": "https://www.youtube.com/watch?v=nESaz92SJ0w&t=12s&pp=ygUVY2FyIDNkIHNpbXBsZSBibGVuZGVy",
+    "model": "studies/car/model.glb"
+  },
+  {
+    "title": "Well",
+    "category": "Modeling",
+    "blender": "4.5",
+    "images": [
+      "studies/well/view-1.webp"
+    ],
+    "videos": [],
+    "tutorial": "https://www.youtube.com/playlist?list=PLn3ukorJv4vvMwZPLzlajVII2zJd-_BM-",
+    "model": "studies/well/model.glb"
+  },
+  {
+    "title": "Chick",
+    "category": "Modeling",
+    "blender": "5.1",
+    "images": [
+      "studies/chick/view-1.webp"
+    ],
+    "videos": [
+      "studies/chick/clip-1.mp4"
+    ],
+    "tutorial": "https://www.youtube.com/watch?v=SsFXh8KEBy4&pp=ygUJY2hpY2sgM2Qg",
+    "model": "studies/chick/model.glb"
+  },
+  {
+    "title": "Golem",
+    "category": "Modeling",
+    "blender": "5.1",
+    "images": [
+      "studies/golem/view-1.webp",
+      "studies/golem/view-2.webp"
+    ],
+    "videos": [
+      "studies/golem/clip-1.mp4"
+    ],
+    "tutorial": "https://www.youtube.com/playlist?list=PLn3ukorJv4vv9_e-htADGsPX9TMaQpHV8",
+    "model": null
+  },
+  {
+    "title": "Barrel",
+    "category": "Modeling",
+    "blender": "2.91",
+    "images": [
+      "studies/barrel/view-1.webp"
+    ],
+    "videos": [],
+    "tutorial": "https://www.youtube.com/playlist?list=PLQk3p-aJsSWTKKmuFwnzEVaf3ovKIg1jx",
+    "model": "studies/barrel/model.glb"
+  },
+  {
+    "title": "Crockery",
+    "category": "Modeling",
+    "blender": "4.5",
+    "images": [
+      "studies/crockery/view-1.webp"
+    ],
+    "videos": [],
+    "tutorial": "https://www.youtube.com/watch?v=f_6Wau9WExk&t=2s&pp=ygUXUG9seWdvbiBSdW53YXkgY3JvY2tlcnk%3D",
+    "model": "studies/crockery/model.glb"
+  },
+  {
+    "title": "Cube",
+    "category": "Modeling",
+    "blender": "4.5",
+    "images": [
+      "studies/cube/view-1.webp"
+    ],
+    "videos": [],
+    "tutorial": "https://www.youtube.com/watch?v=hN1_qfyBg68&pp=ygUUUG9seWdvbiBSdW53YXkgY3ViZSDSBwkJqAgBhyohjO8%3D",
+    "model": null
+  },
+  {
+    "title": "Reg",
+    "status": "In progress",
+    "category": "Modeling",
+    "blender": "3.0",
+    "images": [
+      "studies/reg/view-1.webp"
+    ],
+    "videos": [],
+    "tutorial": "https://www.youtube.com/playlist?list=PLvgIVNDU-Dxi5h3JLNJMfK0t3-WsBm6Av",
+    "model": "studies/reg/model.glb"
+  },
+  {
+    "title": "SnowMan",
+    "category": "Modeling",
+    "blender": "4.5",
+    "images": [
+      "studies/snowman/view-1.webp",
+      "studies/snowman/view-2.webp"
+    ],
+    "videos": [],
+    "tutorial": "https://www.youtube.com/playlist?list=PLsGl9GczcgBumq6fLmmR1ZYYn4EDkIg5B",
+    "model": "studies/snowman/model.glb"
+  },
+  {
+    "title": "TIE_Fighter",
+    "category": "Modeling",
+    "blender": "4.5",
+    "images": [
+      "studies/tie-fighter/view-1.webp"
+    ],
+    "videos": [],
+    "tutorial": "https://www.youtube.com/watch?v=SVl_tlbGrh4&pp=ygUSVElFX0ZpZ2h0ZXIgM2QgdHV0",
+    "model": "studies/tie-fighter/model.glb"
+  },
+  {
+    "title": "X-Wing",
+    "category": "Modeling",
+    "blender": "4.5",
+    "images": [
+      "studies/x-wing/view-1.webp"
+    ],
+    "videos": [
+      "studies/x-wing/clip-1.mp4"
+    ],
+    "tutorial": "https://www.youtube.com/watch?v=QeAQx-MgQtQ&pp=ygUNWC1XaW5nIDNkIHR1dA%3D%3D",
+    "model": "studies/x-wing/model.glb"
+  },
+  {
+    "title": "Poole",
+    "category": "Characters",
+    "blender": "5.1",
+    "images": [
+      "studies/poole/rig.webp",
+      "studies/poole/character.webp"
+    ],
+    "videos": [],
+    "tutorial": "https://www.youtube.com/playlist?list=PLEnnXkooZakQdt3vZrHm_aKkvFa3RAWzw",
+    "model": null,
+    "status": "In progress"
+  },
+  {
+    "title": "AnimCube",
+    "category": "Animation",
+    "blender": "3.0",
+    "images": [
+      "studies/animcube/view-1.webp"
+    ],
+    "videos": [
+      "studies/animcube/clip-1.mp4"
+    ],
+    "tutorial": "https://www.youtube.com/watch?v=CBJp82tlR3M&pp=ygUVYW5pbWF0aW9uIGN1YmUgM2QgdHV0",
+    "model": null
+  },
+  {
+    "title": "AlienDance",
+    "category": "Animation",
+    "blender": "2.93",
+    "images": [
+      "studies/aliendance/textured-preview.webp"
+    ],
+    "videos": [
+      {
+        "src": "studies/aliendance/dance-1.mp4",
+        "label": "Dance 1"
+      },
+      {
+        "src": "studies/aliendance/dance-2.mp4",
+        "label": "Dance 2"
+      }
+    ],
+    "tutorial": "https://www.youtube.com/watch?v=NHQtU2v3zBU&list=PLzg4_2BrWAVz4ylRx9bsfuB36MOQK2Ko0&index=2&pp=iAQB",
+    "model": null
+  },
+  {
+    "title": "AlienWalk",
+    "category": "Animation",
+    "blender": "4.5",
+    "images": [
+      "studies/mywalk/textured-preview.webp"
+    ],
+    "videos": [
+      "studies/mywalk/walk.mp4"
+    ],
+    "tutorial": "https://www.youtube.com/watch?v=nRtT7Gr6S2o&list=PLzg4_2BrWAVz4ylRx9bsfuB36MOQK2Ko0&index=3&pp=iAQB",
+    "model": null
+  },
+  {
+    "title": "LowPolyChar",
+    "category": "Rigging",
+    "blender": "4.1",
+    "images": [
+      "studies/lowpolychar/view-1.webp"
+    ],
+    "videos": [],
+    "tutorial": "https://www.youtube.com/watch?v=m-Obo_nC3SM&t=3306s",
+    "model": null
+  },
+  {
+    "title": "BizoCat",
+    "category": "Rigging",
+    "blender": "4.1",
+    "images": [
+      "studies/bizocat/view-1.webp",
+      "studies/bizocat/view-2.webp"
+    ],
+    "videos": [],
+    "tutorial": "https://www.youtube.com/watch?v=m-Obo_nC3SM&t=3306s",
+    "model": null
+  }
+]

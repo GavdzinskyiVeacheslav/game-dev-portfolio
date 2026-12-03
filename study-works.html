@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Viacheslav Gavdzinsky’s game development portfolio and solo game devlog.">
+<title>Portfolio-Site</title>
+<link rel="icon" type="image/png" sizes="48x48" href="./favicon.png">
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./site.js"></script>
+</head>
+<body id="top">
+<header class="header">
+<nav class="shell main-nav" aria-label="Main navigation"><a href="./">The Game</a><a href="./study-works.html" aria-current="page">Study Works</a><a href="./devlog.html">Devlog</a></nav>
+</header>
+<main>
+<section id="work" class="shell section">
+<h1 class="section-title">Study Works</h1>
+<section id="tutorials" aria-labelledby="studies-heading">
+<div class="studies-bar"><h3 id="studies-heading">3D Tutorial Studies</h3><div class="filters" aria-label="Filter studies" role="group"></div></div>
+<div class="study-grid"></div>
+</section>
+<section id="originals" class="work-panel" aria-labelledby="originals-heading">
+<h2 id="originals-heading">My 3D Models</h2>
+<div class="entries"></div>
+</section>
+</section>
+</main>
+<footer class="shell page-footer">
+  <p>Take a look at <a href="./#project">the game I’m making</a> or read the <a href="./devlog.html">devlog</a>.</p>
+  <a class="back-top" href="#top" aria-label="Back to top" title="Back to top">↑</a>
+</footer>
+<dialog id="study-view" aria-labelledby="study-view-title">
+<div class="viewer-bar"><h3 id="study-view-title"></h3><form method="dialog"><button class="secondary" aria-label="Close viewer">Close</button></form></div>
+<div id="viewer-content"></div>
+</dialog>
+</body>
+</html>

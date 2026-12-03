@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Viacheslav Gavdzinsky’s game development portfolio and solo game devlog.">
+<title>Portfolio-Site</title>
+<link rel="icon" type="image/png" sizes="48x48" href="./favicon.png">
+<link rel="stylesheet" href="./style.css?v=prototype-gallery">
+<script defer data-manual src="./vendor/prism-1.30.0/prism-csharp.min.js"></script>
+<script type="module" src="./site.js?v=prototype-gallery"></script>
+</head>
+<body id="top">
+<header class="header">
+<nav class="shell main-nav" aria-label="Main navigation"><a href="./" aria-current="page">The Game</a><a href="./study-works.html">Study Works</a><a href="./devlog.html">Devlog</a></nav>
+</header>
+<main>
+<section class="shell hero" aria-labelledby="hero-title">
+<p class="eyebrow"><span class="dash"></span> GAME DEVELOPMENT PORTFOLIO</p>
+<h1 id="hero-title">Building my first <em>game.</em></h1>
+<div id="about" class="entries hero-bio"></div>
+<template id="social-links">
+  <span class="social-links">
+    <a class="telegram" href="https://t.me/ViaGav" aria-label="Telegram" title="Telegram">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.4 3.6 18 20.1c-.2 1-1 1.2-1.8.6l-5-3.7-2.4 2.3.4-5.2L18 6.3c.4-.4.1-.6-.4-.3L6.8 12.9l-4.6-1.5c-1-.3-1-1 .2-1.5L20 3.1c.9-.3 1.6-.1 1.4.5Z"/></svg>
+    </a>
+    <a class="github" href="https://github.com/GavdzinskyiVeacheslav" aria-label="GitHub" title="GitHub">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.49c-2.23.49-2.7-1.07-2.7-1.07-.36-.92-.89-1.16-.89-1.16-.73-.5.06-.49.06-.49.81.06 1.23.82 1.23.82.72 1.23 1.87.87 2.33.67.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.22 2.2.82A7.65 7.65 0 0 1 8 3.75c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.74.54 1.49v2.3c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+    </a>
+  </span>
+</template>
+</section>
+<section id="prototype" class="shell section" aria-labelledby="prototype-title">
+<h2 id="prototype-title">A simple prototype with free models and Mixamo animations</h2>
+<div class="prototype-layout">
+  <div class="prototype-description">
+    <p>In this early prototype, my character can walk, jump, and fight a rat. I can also pick up loot, like a fish, and open and close the lid of a dumpster.</p>
+    <p>I wrote the code with help from Cursor, Grok, and MCP for Unity. I also used Codex and ChatGPT Astra 6.2 to build this portfolio. I used AI to speed up the work.</p>
+    <p>Money is tight right now. I’m not working, and I’m spending all my time learning and making this game. I built these projects using free trials because I can’t afford the subscriptions.</p>
+    <p>Going forward, I want to use AI as little as possible, apart from the rare free coding hint. I’d like to make this game with the one thing I can invest in it right now: my time.</p>
+    <div class="prototype-gallery" role="group" aria-label="Prototype characters"></div>
+  </div>
+  <video class="prototype-video" aria-label="Gameplay from the early prototype" src="./media/prototype-gameplay.mp4" poster="./media/prototype-gameplay.webp" autoplay muted loop playsinline controls></video>
+</div>
+</section>
+<section id="project" class="shell section featured">
+<div class="section-heading"><p class="eyebrow">CURRENT PROJECT</p><span class="status"><i></i> IN DEVELOPMENT</span></div>
+<div id="project-content" class="entries"></div>
+</section>
+<section id="code" class="shell section" aria-labelledby="code-heading">
+<div class="work-panel"><h2 id="code-heading">Code Snippets</h2><div class="entries"></div></div>
+</section>
+</main>
+<footer class="shell page-footer">
+  <p>Explore my <a href="./study-works.html">study works</a> or read the <a href="./devlog.html">devlog</a>.</p>
+  <a class="back-top" href="#top" aria-label="Back to top" title="Back to top">↑</a>
+</footer>
+</body>
+</html>
