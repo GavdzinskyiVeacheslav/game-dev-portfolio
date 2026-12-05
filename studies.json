@@ -1,5 +1,21 @@
 [
   {
+    "title": "LowPolyNature",
+    "category": "Modeling",
+    "blender": "2.91",
+    "images": [
+      "studies/lowpolynature/view-1.webp",
+      "studies/lowpolynature/view-2.webp",
+      "studies/lowpolynature/view-3.webp",
+      "studies/lowpolynature/view-4.webp",
+      "studies/lowpolynature/view-5.webp",
+      "studies/lowpolynature/view-6.webp"
+    ],
+    "videos": [],
+    "tutorial": "https://www.youtube.com/watch?v=a2vhQ6GfXIw&list=PLYFruc6TQTBs&index=18&t=89s",
+    "model": "studies/lowpolynature/model.glb"
+  },
+  {
     "title": "Tree",
     "category": "Modeling",
     "blender": "5.1",
