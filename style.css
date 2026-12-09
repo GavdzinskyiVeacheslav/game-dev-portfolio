@@ -154,6 +154,12 @@ dialog img{display:block;max-width:100%;max-height:74vh;margin:auto}
 .study-info{padding:16px;display:flex;flex:1;align-items:flex-start;flex-direction:column;gap:8px}
 .study-info h4{font:600 30px/1.05 var(--display);margin:0}
 #unity{margin-bottom:24px}
+.unity-videos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px}
+.unity-videos>div:first-child{grid-column:1/-1}
+.unity-videos>div{display:grid;grid-template-rows:1fr auto;min-width:0}
+.unity-videos h4{align-self:end;margin:22px 0 0}
+.unity-videos video{aspect-ratio:16/9}
+@media(max-width:600px){.unity-videos{grid-template-columns:1fr}}
 #unity .post-gallery{max-width:660px}
 #unity .post-gallery img{aspect-ratio:16/9}
 .unity-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px 20px;margin-top:18px}

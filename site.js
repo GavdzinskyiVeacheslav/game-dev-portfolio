@@ -162,8 +162,16 @@ function render(entry, index) {
     article.append(imageButton([{src: entry.src, alt: entry.title}]));
   }
   const videos = entry.kind === 'video' ? [entry] : (entry.videos ?? []);
+  const pairedClips = entry.section === 'unity' && videos.length > 2;
+  const videoGroup = pairedClips ? element('div') : article;
+  if (pairedClips) {
+    videoGroup.className = 'unity-videos';
+    article.append(videoGroup);
+  }
   for (const clip of videos) {
-    if (entry.kind !== 'video') article.append(element('h4', clip.title));
+    const player = pairedClips ? element('div') : article;
+    if (pairedClips) videoGroup.append(player);
+    if (entry.kind !== 'video') player.append(element('h4', clip.title));
     const video = element('video');
     video.src = clip.src;
     video.preload = 'metadata';
@@ -171,7 +179,7 @@ function render(entry, index) {
     video.playsInline = true;
     if (clip.poster) video.poster = clip.poster;
     video.setAttribute('aria-label', clip.title);
-    article.append(video);
+    player.append(video);
   }
   if (entry.gallery?.length) {
     const gallery = element('div');
