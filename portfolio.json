@@ -2,11 +2,9 @@
   {
     "id": 18,
     "section": "unity",
-    "kind": "video",
+    "kind": "text",
     "title": "Basics",
     "body": "I followed Jimmy Vegas’s Unity 6 tutorials to build a first-person practice scene. I used a trigger to collect a gem and play a sound, a raycast to check my distance from a chest, and the E key to open it. I also connected a UI button to a gate animation and used a coroutine to time events in the scene.",
-    "src": "studies/unity-basics/gameplay.mp4",
-    "poster": "studies/unity-basics/scene.webp",
     "created": "2026-12-09",
     "gallery": [
       {
@@ -16,10 +14,35 @@
       {
         "src": "studies/unity-basics/fence.webp",
         "alt": "A wooden fence between two brick walls, with the red crystal on the left"
+      },
+      {
+        "src": "studies/unity-basics/bridge.webp",
+        "alt": "A stone ball partway down the sloping stone bridge"
+      },
+      {
+        "src": "studies/unity-basics/gate.webp",
+        "alt": "The gate swung open, with fallen wooden fence panels in front of it"
       }
     ],
     "download": "studies/unity-basics/Basics-Windows-x64.zip",
-    "tutorial": "https://www.youtube.com/playlist?list=PLZ1b66Z1KFKhO7R6Q588cdWxdnVxpPmA8"
+    "tutorial": "https://www.youtube.com/playlist?list=PLZ1b66Z1KFKhO7R6Q588cdWxdnVxpPmA8",
+    "videos": [
+      {
+        "title": "Opening the chest",
+        "src": "studies/unity-basics/gameplay.mp4",
+        "poster": "studies/unity-basics/scene.webp"
+      },
+      {
+        "title": "Rolling down the bridge",
+        "src": "studies/unity-basics/bridge.mp4",
+        "poster": "studies/unity-basics/bridge.webp"
+      },
+      {
+        "title": "The gate and falling fence panels",
+        "src": "studies/unity-basics/gate.mp4",
+        "poster": "studies/unity-basics/gate.webp"
+      }
+    ]
   },
   {
     "id": 15,
