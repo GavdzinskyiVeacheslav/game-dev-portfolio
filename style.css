@@ -153,6 +153,11 @@ dialog img{display:block;max-width:100%;max-height:74vh;margin:auto}
 .study-cover span{position:absolute;bottom:8px;right:8px;padding:3px 7px;color:var(--text);background:#141416eb;font:12px var(--mono)}
 .study-info{padding:16px;display:flex;flex:1;align-items:flex-start;flex-direction:column;gap:8px}
 .study-info h4{font:600 30px/1.05 var(--display);margin:0}
+#unity{margin-bottom:24px}
+#unity .post-gallery{max-width:660px}
+#unity .post-gallery img{aspect-ratio:16/9}
+.unity-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px 20px;margin-top:18px}
+.unity-actions .tutorial-link{margin:0;padding:0}
 .version,.tutorial-link{font:14px/1.5 var(--mono);color:var(--muted);margin:0}
 .study-actions button{min-height:38px}
 .tutorial-link{margin-top:auto;padding-top:6px}

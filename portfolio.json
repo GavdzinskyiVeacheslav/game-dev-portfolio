@@ -1,5 +1,27 @@
 [
   {
+    "id": 18,
+    "section": "unity",
+    "kind": "video",
+    "title": "Basics",
+    "body": "I followed Jimmy Vegas’s Unity 6 tutorials to build a first-person practice scene. I used a trigger to collect a gem and play a sound, a raycast to check my distance from a chest, and the E key to open it. I also connected a UI button to a gate animation and used a coroutine to time events in the scene.",
+    "src": "studies/unity-basics/gameplay.mp4",
+    "poster": "studies/unity-basics/scene.webp",
+    "created": "2026-12-09",
+    "gallery": [
+      {
+        "src": "studies/unity-basics/scene.webp",
+        "alt": "Approaching the closed chest outside the farmhouse"
+      },
+      {
+        "src": "studies/unity-basics/detail.webp",
+        "alt": "The chest with its lid raised after pressing E"
+      }
+    ],
+    "download": "studies/unity-basics/Basics-Windows-x64.zip",
+    "tutorial": "https://www.youtube.com/playlist?list=PLZ1b66Z1KFKhO7R6Q588cdWxdnVxpPmA8"
+  },
+  {
     "id": 15,
     "section": "code",
     "kind": "code",

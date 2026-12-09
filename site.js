@@ -169,6 +169,7 @@ function render(entry, index) {
     video.preload = 'metadata';
     video.controls = true;
     video.playsInline = true;
+    if (clip.poster) video.poster = clip.poster;
     video.setAttribute('aria-label', clip.title);
     article.append(video);
   }
@@ -177,6 +178,24 @@ function render(entry, index) {
     gallery.className = 'post-gallery';
     entry.gallery.forEach((_, index) => gallery.append(imageButton(entry.gallery, index)));
     article.append(gallery);
+  }
+  if (entry.section === 'unity') {
+    const actions = element('div');
+    actions.className = 'unity-actions';
+    if (entry.download) {
+      const download = element('a', 'Download for Windows (ZIP)');
+      download.href = entry.download;
+      download.download = '';
+      download.className = 'button';
+      actions.append(download);
+    }
+    if (entry.tutorial) {
+      const tutorial = element('a', 'Original tutorial playlist');
+      tutorial.href = entry.tutorial;
+      tutorial.className = 'tutorial-link';
+      actions.append(tutorial);
+    }
+    article.append(actions);
   }
   return article;
 }
