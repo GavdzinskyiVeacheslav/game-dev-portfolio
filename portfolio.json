@@ -10,12 +10,12 @@
     "created": "2026-12-09",
     "gallery": [
       {
-        "src": "studies/unity-basics/scene.webp",
-        "alt": "Approaching the closed chest outside the farmhouse"
+        "src": "studies/unity-basics/crystal.webp",
+        "alt": "A red collectible crystal beside the brick wall"
       },
       {
-        "src": "studies/unity-basics/detail.webp",
-        "alt": "The chest with its lid raised after pressing E"
+        "src": "studies/unity-basics/fence.webp",
+        "alt": "A wooden fence between two brick walls, with the red crystal on the left"
       }
     ],
     "download": "studies/unity-basics/Basics-Windows-x64.zip",
