@@ -224,12 +224,12 @@
     "videos": [
       {
         "title": "Location v2, video 1",
-        "src": "media/location-v2/clip-1/index.m3u8",
+        "src": "https://github.com/GavdzinskyiVeacheslav/game-dev-portfolio/releases/download/location-v2-originals/location-1.mp4",
         "poster": "media/location-v2/poster-1.webp"
       },
       {
         "title": "Location v2, video 2",
-        "src": "media/location-v2/clip-2/index.m3u8",
+        "src": "https://github.com/GavdzinskyiVeacheslav/game-dev-portfolio/releases/download/location-v2-originals/location-2.mp4",
         "poster": "media/location-v2/poster-2.webp"
       }
     ],

@@ -126,21 +126,6 @@ if (prototypeGallery) {
   images.forEach((_, index) => prototypeGallery.append(imageButton(images, index)));
 }
 
-async function loadVideo(video, src) {
-  if (!src.endsWith('.m3u8') || video.canPlayType('application/vnd.apple.mpegurl')) {
-    video.src = src;
-    return;
-  }
-  const {default: Hls} = await import('./vendor/hls-1.7.5/hls.light.mjs');
-  if (!Hls.isSupported()) {
-    video.src = src;
-    return;
-  }
-  const stream = new Hls({maxBufferLength: 20, backBufferLength: 10});
-  stream.loadSource(src);
-  stream.attachMedia(video);
-}
-
 function render(entry, index, media) {
   if (entry.kind === 'code' && entry.section === 'code') return renderSnippet(entry);
   const article = element('article');
@@ -189,6 +174,7 @@ function render(entry, index, media) {
     if (pairedClips) videoGroup.append(player);
     if (entry.kind !== 'video' && !squareLoops) player.append(element('h4', clip.title));
     const video = element('video');
+    video.src = clip.src;
     video.preload = 'metadata';
     video.controls = true;
     video.playsInline = true;
@@ -201,7 +187,6 @@ function render(entry, index, media) {
     if (clip.poster) video.poster = clip.poster;
     video.setAttribute('aria-label', clip.title);
     player.append(video);
-    loadVideo(video, clip.src).catch(() => { video.src = clip.src; });
   }
   if (media.gallery?.length) {
     const gallery = element('div');
