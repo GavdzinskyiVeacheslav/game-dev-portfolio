@@ -26,7 +26,7 @@ const targets = {
     .map(section => [section, document.querySelector('#' + section + ' .entries')]))
 };
 
-document.body.insertAdjacentHTML('beforeend', `<dialog id="lightbox"aria-label="Image preview">
+document.body.insertAdjacentHTML('beforeend', `<dialog id="lightbox" aria-label="Image preview">
 <form method="dialog" class="preview-toolbar">
 <button type="button" class="secondary" id="zoom-out" aria-label="Zoom out" title="Zoom out">−</button>
 <output id="zoom-level" aria-label="Zoom level">100%</output>
@@ -35,7 +35,7 @@ document.body.insertAdjacentHTML('beforeend', `<dialog id="lightbox"aria-label="
 </form>
 <div class="preview-stage">
 <button type="button" class="preview-arrow" id="previous-image" aria-label="Previous image" hidden>←</button>
-<div class="preview-viewport"><img alt=""></div>
+<div class="preview-viewport"><img alt="" draggable="false"></div>
 <button type="button" class="preview-arrow" id="next-image" aria-label="Next image" hidden>→</button>
 </div>
 </dialog>`);
@@ -48,42 +48,98 @@ const zoomOut = dialog.querySelector('#zoom-out');
 const zoomIn = dialog.querySelector('#zoom-in');
 const zoomLabel = dialog.querySelector('#zoom-level');
 const zoomSteps = [1, 1.5, 2, 3, 4];
-let zoomIndex = 0;
+let scale = 1;
+let panX = 0;
+let panY = 0;
+const pointers = new Map();
 let previewImages = [];
 let previewIndex = 0;
 
-function setZoom(index) {
-  const oldWidth = fullImage.offsetWidth;
-  const oldHeight = fullImage.offsetHeight;
-  const centerX = (viewport.scrollLeft + Math.min(oldWidth, viewport.clientWidth) / 2) / (oldWidth || 1);
-  const centerY = (viewport.scrollTop + Math.min(oldHeight, viewport.clientHeight) / 2) / (oldHeight || 1);
-  zoomIndex = index;
-  fullImage.removeAttribute('style');
-  if (index > 0) {
-    fullImage.style.width = fullImage.offsetWidth * zoomSteps[index] + 'px';
-    viewport.scrollLeft = centerX * fullImage.offsetWidth - viewport.clientWidth / 2;
-    viewport.scrollTop = centerY * fullImage.offsetHeight - viewport.clientHeight / 2;
-  } else {
-    viewport.scrollTo(0, 0);
-  }
-  zoomOut.disabled = index === 0;
-  zoomIn.disabled = index === zoomSteps.length - 1 || !fullImage.complete || !fullImage.naturalWidth;
-  zoomLabel.value = Math.round(zoomSteps[index] * 100) + '%';
+function paintView() {
+  const limitX = Math.max(0, (fullImage.offsetWidth * scale - viewport.clientWidth) / 2);
+  const limitY = Math.max(0, (fullImage.offsetHeight * scale - viewport.clientHeight) / 2);
+  panX = Math.max(-limitX, Math.min(limitX, panX));
+  panY = Math.max(-limitY, Math.min(limitY, panY));
+  fullImage.style.transform = `translate(${panX}px, ${panY}px) scale(${scale})`;
+  viewport.classList.toggle('zoomed', scale > 1);
+  viewport.classList.toggle('dragging', pointers.size > 0);
+  zoomOut.disabled = scale <= 1;
+  zoomIn.disabled = scale >= 4 || !fullImage.complete || !fullImage.naturalWidth;
+  zoomLabel.value = Math.round(scale * 100) + '%';
 }
 
-zoomOut.addEventListener('click', () => setZoom(zoomIndex - 1));
-zoomIn.addEventListener('click', () => setZoom(zoomIndex + 1));
-fullImage.addEventListener('load', () => setZoom(0));
-window.addEventListener('resize', () => {
-  if (dialog.open && zoomIndex > 0) setZoom(zoomIndex);
+function changeView(nextScale, fromX = 0, fromY = 0, toX = fromX, toY = fromY) {
+  const bounded = Math.max(1, Math.min(4, nextScale));
+  const ratio = bounded / scale;
+  panX = toX - (fromX - panX) * ratio;
+  panY = toY - (fromY - panY) * ratio;
+  scale = bounded;
+  paintView();
+}
+
+function resetView() {
+  pointers.clear();
+  scale = 1;
+  panX = panY = 0;
+  paintView();
+}
+
+function pointAt(event) {
+  const bounds = viewport.getBoundingClientRect();
+  return {x: event.clientX - bounds.left - bounds.width / 2, y: event.clientY - bounds.top - bounds.height / 2};
+}
+
+zoomOut.addEventListener('click', () => changeView(zoomSteps.filter(step => step < scale).pop() ?? 1));
+zoomIn.addEventListener('click', () => changeView(zoomSteps.find(step => step > scale) ?? 4));
+viewport.addEventListener('wheel', event => {
+  event.preventDefault();
+  if (!fullImage.naturalWidth) return;
+  const {x, y} = pointAt(event);
+  const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? viewport.clientHeight : 1;
+  changeView(scale * Math.exp(-event.deltaY * unit * 0.003), x, y);
+}, {passive: false});
+
+viewport.addEventListener('pointerdown', event => {
+  if (event.button > 2 || pointers.size >= 2) return;
+  event.preventDefault();
+  pointers.set(event.pointerId, pointAt(event));
+  viewport.setPointerCapture(event.pointerId);
+  paintView();
 });
+viewport.addEventListener('contextmenu', event => event.preventDefault());
+viewport.addEventListener('auxclick', event => event.preventDefault());
+viewport.addEventListener('pointermove', event => {
+  const old = pointers.get(event.pointerId);
+  if (!old) return;
+  const next = pointAt(event);
+  pointers.set(event.pointerId, next);
+  if (pointers.size === 1) {
+    changeView(scale, old.x, old.y, next.x, next.y);
+    return;
+  }
+  const other = [...pointers.entries()].find(([id]) => id !== event.pointerId)[1];
+  const before = Math.hypot(old.x - other.x, old.y - other.y);
+  const after = Math.hypot(next.x - other.x, next.y - other.y);
+  if (before < 1 || after < 1) return;
+  changeView(scale * after / before,
+    (old.x + other.x) / 2, (old.y + other.y) / 2,
+    (next.x + other.x) / 2, (next.y + other.y) / 2);
+});
+for (const eventName of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+  viewport.addEventListener(eventName, event => {
+    if (pointers.delete(event.pointerId)) paintView();
+  });
+}
+fullImage.addEventListener('load', resetView);
+dialog.addEventListener('close', resetView);
+new ResizeObserver(paintView).observe(viewport);
 
 function showImage(index) {
   previewIndex = (index + previewImages.length) % previewImages.length;
   const image = previewImages[previewIndex];
   fullImage.src = image.src;
   fullImage.alt = image.alt;
-  setZoom(0);
+  resetView();
 }
 
 previousImage.addEventListener('click', () => showImage(previewIndex - 1));
