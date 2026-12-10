@@ -1,5 +1,14 @@
 [
   {
+    "id": 20,
+    "section": "devlog",
+    "kind": "text",
+    "title": "Making the first location",
+    "created": "2026-12-10",
+    "body": "So I tried making a location. First I started making my own low-poly nature models by following a tutorial. You can see them in my study works.\n\nBut I quickly realized that even for a prototype of a small location, I need a lot of details like these. I'd be making them all myself right now, before I know exactly what I'll need and what might turn out to be unnecessary. I also want to make them a little better. So it'll take a lot of time with that approach.\n\nSo I watched a bunch of tutorials on Unity Terrain and downloaded and added free assets from the Unity Asset Store that more or less fit.\n\nWell, you can see the result so far in the screenshots. It isn't final. Yes, I know I could have added sounds and effects and spent more time on the other details. I'll come back to make everything a little better, and maybe I'll keep working on things bit by bit as I come across them. But for a prototype, now that the location is at least green instead of just gray, it'll already be easier to work on the mechanics ;D",
+    "mediaFrom": 19
+  },
+  {
     "id": 18,
     "section": "unity",
     "kind": "text",
@@ -206,10 +215,64 @@
     ]
   },
   {
+    "id": 19,
+    "section": "project",
+    "kind": "text",
+    "title": "Location v2",
+    "body": "And it will keep getting improved, refined and changed.",
+    "videoLayout": "square-loops",
+    "videos": [
+      {
+        "title": "Location v2, video 1",
+        "src": "media/location-v2/location-1.mp4",
+        "poster": "media/location-v2/poster-1.webp"
+      },
+      {
+        "title": "Location v2, video 2",
+        "src": "media/location-v2/location-2.mp4",
+        "poster": "media/location-v2/poster-2.webp"
+      }
+    ],
+    "gallery": [
+      {
+        "src": "media/location-v2/overview.webp",
+        "alt": "The forest, road and surrounding mountains seen from above"
+      },
+      {
+        "src": "media/location-v2/pond-path.webp",
+        "alt": "A dirt path curves around the pond and a fallen log"
+      },
+      {
+        "src": "media/location-v2/pond-above.webp",
+        "alt": "A log crosses the lily pond beside the forest path"
+      },
+      {
+        "src": "media/location-v2/woodland.webp",
+        "alt": "A view through the grass toward the trees and mountain peaks"
+      },
+      {
+        "src": "media/location-v2/hillside.webp",
+        "alt": "A low view across the grassy hillside beneath the canopy"
+      },
+      {
+        "src": "media/location-v2/clearing.webp",
+        "alt": "A broad tree stands in the clearing beside the trail"
+      },
+      {
+        "src": "media/location-v2/wildflowers.webp",
+        "alt": "Wildflowers and a fallen trunk at the edge of the clearing"
+      },
+      {
+        "src": "media/location-v2/pond-edge.webp",
+        "alt": "The clearing and pond seen beneath the open sky"
+      }
+    ]
+  },
+  {
     "id": 10,
     "section": "project",
     "kind": "text",
-    "title": "What the Location Looks Like Right Now",
+    "title": "What the Location Looks Like Right Now (v1)",
     "body": "P.S. I’ve spent very little time on this part so far. It’s a very rough prototype.",
     "src": "",
     "gallery": [

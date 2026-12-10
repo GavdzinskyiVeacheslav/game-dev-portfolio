@@ -126,7 +126,7 @@ if (prototypeGallery) {
   images.forEach((_, index) => prototypeGallery.append(imageButton(images, index)));
 }
 
-function render(entry, index) {
+function render(entry, index, media) {
   if (entry.kind === 'code' && entry.section === 'code') return renderSnippet(entry);
   const article = element('article');
   if (entry.section === 'devlog') {
@@ -161,30 +161,37 @@ function render(entry, index) {
   if (entry.kind === 'image') {
     article.append(imageButton([{src: entry.src, alt: entry.title}]));
   }
-  const videos = entry.kind === 'video' ? [entry] : (entry.videos ?? []);
+  const videos = entry.kind === 'video' ? [entry] : (media.videos ?? []);
+  const squareLoops = media.videoLayout === 'square-loops';
   const pairedClips = entry.section === 'unity' && videos.length > 2;
-  const videoGroup = pairedClips ? element('div') : article;
-  if (pairedClips) {
-    videoGroup.className = 'unity-videos';
+  const videoGroup = pairedClips || squareLoops ? element('div') : article;
+  if (videoGroup !== article) {
+    videoGroup.className = squareLoops ? 'location-loops' : 'unity-videos';
     article.append(videoGroup);
   }
   for (const clip of videos) {
-    const player = pairedClips ? element('div') : article;
+    const player = pairedClips ? element('div') : videoGroup;
     if (pairedClips) videoGroup.append(player);
-    if (entry.kind !== 'video') player.append(element('h4', clip.title));
+    if (entry.kind !== 'video' && !squareLoops) player.append(element('h4', clip.title));
     const video = element('video');
     video.src = clip.src;
     video.preload = 'metadata';
     video.controls = true;
     video.playsInline = true;
+    if (squareLoops) {
+      video.muted = true;
+      video.defaultMuted = true;
+      video.loop = true;
+      video.autoplay = true;
+    }
     if (clip.poster) video.poster = clip.poster;
     video.setAttribute('aria-label', clip.title);
     player.append(video);
   }
-  if (entry.gallery?.length) {
+  if (media.gallery?.length) {
     const gallery = element('div');
     gallery.className = 'post-gallery';
-    entry.gallery.forEach((_, index) => gallery.append(imageButton(entry.gallery, index)));
+    media.gallery.forEach((_, index) => gallery.append(imageButton(media.gallery, index)));
     article.append(gallery);
   }
   if (entry.section === 'unity') {
@@ -217,13 +224,15 @@ try {
   const response = await fetch('./portfolio.json');
   if (!response.ok) throw new Error('Content unavailable.');
   const entries = await response.json();
+  const byId = new Map(entries.map(entry => [entry.id, entry]));
   for (const [section, target] of Object.entries(targets)) {
     if (!target) continue;
     const items = entries.filter(entry => entry.section === section);
     if (section === 'devlog') items.sort((a, b) => a.created.localeCompare(b.created) || a.id - b.id);
     if (section === 'about' && !items.length) continue;
     if (['project', 'about'].includes(section)) items.reverse();
-    const nodes = items.length ? items.map(render) : [element('p', section === 'devlog' ? 'No devlog posts yet.' : 'No entries yet.')];
+    const nodes = items.length ? items.map((entry, index) => render(entry, index, byId.get(entry.mediaFrom) ?? entry))
+      : [element('p', section === 'devlog' ? 'No devlog posts yet.' : 'No entries yet.')];
     if (section === 'devlog') {
       const sort = document.querySelector('.devlog-sort');
       const summary = sort.querySelector('summary');

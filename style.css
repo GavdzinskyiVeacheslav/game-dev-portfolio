@@ -55,7 +55,7 @@ i{display:inline-block;width:6px;height:6px;background:var(--accent);border-radi
 .sort-options label:has(input:checked){background:#3d2c1c;color:var(--accent)}
 .status{border:1px solid #584426;padding:7px 10px;letter-spacing:0}
 .entries{display:grid;gap:16px}
-.featured .entries{max-width:800px}
+.featured .entries>article:not(:has(.location-loops)){max-width:800px}
 #prototype-title{max-width:25ch}
 main>.hero{padding-bottom:clamp(28px,4vw,46px)}
 #prototype{padding-top:clamp(18px,2vw,26px)}
@@ -141,6 +141,10 @@ dialog img{display:block;max-width:100%;max-height:74vh;margin:auto}
 .post-gallery .media-button{background:#242424;border:1px solid var(--line)}
 .post-gallery .media-button:hover{border-color:var(--accent)}
 .post-gallery img{aspect-ratio:4/3;object-fit:contain;background:transparent;margin:0}
+.location-loops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,1.4vw,18px);margin-top:20px}
+.location-loops video{aspect-ratio:1;max-height:none;margin:0;object-fit:cover;border:1px solid var(--line)}
+.location-loops video:fullscreen{object-fit:contain}
+@media(max-width:700px){.location-loops{grid-template-columns:minmax(0,1fr)}}
 .studies-bar,.viewer-bar,.study-actions,.filters{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .studies-bar,.viewer-bar{justify-content:space-between;gap:16px}
 .studies-bar{margin:30px 0 18px}
