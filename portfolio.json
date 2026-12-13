@@ -58,6 +58,40 @@
     "mediaFrom": 19
   },
   {
+    "id": 23,
+    "section": "unity",
+    "kind": "text",
+    "title": "Platformer",
+    "body": "I followed Jimmy Vegas’s Unity 6 tutorials to build Gem Rush Run, a 3D platformer set in space. I used prefabs to build two levels and wrote C# scripts for running, jumping and collecting gems. Each gem adds points and plays a sound. I also added a countdown timer and made the level restart if the player falls or runs out of time.",
+    "created": "2026-12-13",
+    "gallery": [
+      {
+        "src": "studies/unity-platformer/menu.png",
+        "alt": "Gem Rush Run main menu against a green nebula"
+      },
+      {
+        "src": "studies/unity-platformer/gameplay.png",
+        "alt": "The player facing a trail of gems with the score and countdown on screen"
+      },
+      {
+        "src": "studies/unity-platformer/level-one.png",
+        "alt": "A winding path of floating tiles and a checkered finish line in the Unity editor"
+      },
+      {
+        "src": "studies/unity-platformer/level-two.png",
+        "alt": "An overhead view of the longer course with branching paths and red and blue gems"
+      }
+    ],
+    "tutorial": "https://www.youtube.com/playlist?list=PLZ1b66Z1KFKiGjLalNPxhWlOkTL5tGjEb",
+    "videos": [
+      {
+        "title": "Gem Rush Run gameplay",
+        "src": "https://github.com/GavdzinskyiVeacheslav/game-dev-portfolio/releases/download/platformer-gameplay/gem-rush-run.mp4",
+        "poster": "studies/unity-platformer/gameplay.png"
+      }
+    ]
+  },
+  {
     "id": 18,
     "section": "unity",
     "kind": "text",
