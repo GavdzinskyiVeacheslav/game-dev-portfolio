@@ -182,7 +182,7 @@ if (prototypeGallery) {
   images.forEach((_, index) => prototypeGallery.append(imageButton(images, index)));
 }
 
-function render(entry, index, media) {
+function render(entry, index, byId) {
   if (entry.kind === 'code' && entry.section === 'code') return renderSnippet(entry);
   const article = element('article');
   if (entry.section === 'devlog') {
@@ -195,6 +195,13 @@ function render(entry, index, media) {
   const biography = entry.section === 'about' && index === 0 && entry.kind === 'text';
   if (!biography) {
     article.append(element(entry.section === 'project' && index === 0 ? 'h2' : 'h3', entry.title));
+  }
+  if (entry.blocks) {
+    for (const block of entry.blocks) {
+      if (block.body) article.append(element('p', block.body));
+      appendMedia(article, entry, block, byId.get(block.galleryFrom)?.gallery);
+    }
+    return article;
   }
   if (entry.kind === 'code') {
     const pre = element('pre');
@@ -217,39 +224,7 @@ function render(entry, index, media) {
   if (entry.kind === 'image') {
     article.append(imageButton([{src: entry.src, alt: entry.title}]));
   }
-  const videos = entry.kind === 'video' ? [entry] : (media.videos ?? []);
-  const squareLoops = media.videoLayout === 'square-loops';
-  const pairedClips = entry.section === 'unity' && videos.length > 2;
-  const videoGroup = pairedClips || squareLoops ? element('div') : article;
-  if (videoGroup !== article) {
-    videoGroup.className = squareLoops ? 'location-loops' : 'unity-videos';
-    article.append(videoGroup);
-  }
-  for (const clip of videos) {
-    const player = pairedClips ? element('div') : videoGroup;
-    if (pairedClips) videoGroup.append(player);
-    if (entry.kind !== 'video' && !squareLoops) player.append(element('h4', clip.title));
-    const video = element('video');
-    video.src = clip.src;
-    video.preload = 'metadata';
-    video.controls = true;
-    video.playsInline = true;
-    if (squareLoops) {
-      video.muted = true;
-      video.defaultMuted = true;
-      video.loop = true;
-      video.autoplay = true;
-    }
-    if (clip.poster) video.poster = clip.poster;
-    video.setAttribute('aria-label', clip.title);
-    player.append(video);
-  }
-  if (media.gallery?.length) {
-    const gallery = element('div');
-    gallery.className = 'post-gallery';
-    media.gallery.forEach((_, index) => gallery.append(imageButton(media.gallery, index)));
-    article.append(gallery);
-  }
+  appendMedia(article, entry, byId.get(entry.mediaFrom) ?? entry);
   if (entry.section === 'unity') {
     const actions = element('div');
     actions.className = 'unity-actions';
@@ -271,6 +246,43 @@ function render(entry, index, media) {
   return article;
 }
 
+function appendMedia(article, entry, media, images = media.gallery) {
+  const videos = entry.kind === 'video' ? [entry] : (media.videos ?? []);
+  const squareLoops = media.videoLayout === 'square-loops';
+  const pairedClips = entry.section === 'unity' && videos.length > 2;
+  const videoGroup = pairedClips || squareLoops ? element('div') : article;
+  if (videoGroup !== article) {
+    videoGroup.className = squareLoops ? 'location-loops' : 'unity-videos';
+    if (media.fit === 'contain') videoGroup.classList.add('show-full-frame');
+    article.append(videoGroup);
+  }
+  for (const clip of videos) {
+    const player = pairedClips ? element('div') : videoGroup;
+    if (pairedClips) videoGroup.append(player);
+    if (entry.kind !== 'video' && !squareLoops) player.append(element('h4', clip.title));
+    const video = element('video');
+    video.src = clip.src;
+    video.preload = 'metadata';
+    video.controls = true;
+    video.playsInline = true;
+    if (squareLoops) {
+      video.muted = true;
+      video.defaultMuted = true;
+      video.loop = true;
+      video.autoplay = true;
+    }
+    if (clip.poster) video.poster = clip.poster;
+    video.setAttribute('aria-label', clip.title);
+    player.append(video);
+  }
+  if (images?.length) {
+    const gallery = element('div');
+    gallery.className = 'post-gallery';
+    images.forEach((_, index) => gallery.append(imageButton(images, index)));
+    article.append(gallery);
+  }
+}
+
 if (document.querySelector('.study-grid')) {
   const {loadStudies} = await import('./studies.js');
   loadStudies(imageButton);
@@ -287,7 +299,7 @@ try {
     if (section === 'devlog') items.sort((a, b) => a.created.localeCompare(b.created) || a.id - b.id);
     if (section === 'about' && !items.length) continue;
     if (['project', 'about'].includes(section)) items.reverse();
-    const nodes = items.length ? items.map((entry, index) => render(entry, index, byId.get(entry.mediaFrom) ?? entry))
+    const nodes = items.length ? items.map((entry, index) => render(entry, index, byId))
       : [element('p', section === 'devlog' ? 'No devlog posts yet.' : 'No entries yet.')];
     if (section === 'devlog') {
       const sort = document.querySelector('.devlog-sort');

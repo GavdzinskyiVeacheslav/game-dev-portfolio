@@ -1,5 +1,54 @@
 [
   {
+    "id": 22,
+    "section": "devlog",
+    "kind": "text",
+    "title": "Working on the raccoon's walk and idle animations",
+    "created": "2026-12-13",
+    "blocks": [
+      {
+        "body": "I tried to improve the walk and idle animations by hand. The walk still looks bad, so I'll tweak it again or redo it so it doesn't look so robotic.",
+        "videoLayout": "square-loops",
+        "fit": "contain",
+        "videos": [
+          {
+            "title": "Walk animation before and after my edits",
+            "src": "media/character-v2/walk-orbit-compare.mp4",
+            "poster": "media/character-v2/walk.webp"
+          },
+          {
+            "title": "Idle animation before and after my edits",
+            "src": "media/character-v2/idle-orbit-compare.mp4",
+            "poster": "media/character-v2/idle.webp"
+          }
+        ]
+      },
+      {
+        "body": "I was also pleasantly surprised by what GPT-6.3 Astra managed to do with my model. It tweaked the model a little, created a texture and made animations for idling, walking forward and backward, and sidestepping left and right. It also made animations for walking diagonally to the left and right, both forward and backward.",
+        "videoLayout": "square-loops",
+        "videos": [
+          {
+            "title": "The updated raccoon in Unity's Game view",
+            "src": "https://github.com/GavdzinskyiVeacheslav/game-dev-portfolio/releases/download/character-v2-originals/character-1.mp4",
+            "poster": "media/character-v2/unity-1.webp"
+          },
+          {
+            "title": "The updated raccoon in Unity's Scene view",
+            "src": "https://github.com/GavdzinskyiVeacheslav/game-dev-portfolio/releases/download/character-v2-originals/character-2.mp4",
+            "poster": "media/character-v2/unity-2.webp"
+          }
+        ],
+        "galleryFrom": 21
+      },
+      {
+        "body": "In parallel, I'll be making my own versions of these movements by hand. I'll also improve the model and make my own texture. But I need to gain some more knowledge and experience first."
+      },
+      {
+        "body": "What the AI made is good enough to use for the prototype."
+      }
+    ]
+  },
+  {
     "id": 20,
     "section": "devlog",
     "kind": "text",
@@ -344,10 +393,42 @@
     "gallery": []
   },
   {
+    "id": 21,
+    "section": "project",
+    "kind": "text",
+    "title": "Main Character in Unity (v2)",
+    "gallery": [
+      {
+        "src": "media/character-v2/portrait.png",
+        "alt": "Close-up of the raccoon in a black hoodie in the forest"
+      },
+      {
+        "src": "media/character-v2/turnaround.png",
+        "alt": "The textured raccoon model from the front, at an angle, in profile and from behind"
+      },
+      {
+        "src": "media/character-v2/back.png",
+        "alt": "The raccoon seen from behind on the forest path in Unity"
+      },
+      {
+        "src": "media/character-v2/side.png",
+        "alt": "Side view of the raccoon and its striped tail in Unity"
+      },
+      {
+        "src": "media/character-v2/front.png",
+        "alt": "Front view of the raccoon by the hollow tree in Unity"
+      },
+      {
+        "src": "media/character-v2/three-quarter.png",
+        "alt": "Three-quarter view of the raccoon on the path in Unity"
+      }
+    ]
+  },
+  {
     "id": 11,
     "section": "project",
     "kind": "text",
-    "title": "How the Main Character Looks in Unity Right Now",
+    "title": "How the Main Character Looks in Unity Right Now (v1)",
     "body": "",
     "src": "",
     "gallery": [
