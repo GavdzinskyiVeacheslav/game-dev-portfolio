@@ -284,9 +284,10 @@ function appendMedia(article, entry, media, images = media.gallery) {
   }
 }
 
+let studiesReady;
 if (document.querySelector('.study-grid')) {
   const {loadStudies} = await import('./studies.js');
-  loadStudies(imageButton);
+  studiesReady = loadStudies(imageButton);
 }
 
 try {
@@ -329,6 +330,11 @@ try {
     } else {
       target.replaceChildren(...nodes);
     }
+  }
+  // Both catalogs change the position of the study panels after initial navigation.
+  if (studiesReady) {
+    await studiesReady;
+    document.querySelector('.work-panel:target')?.scrollIntoView({behavior: 'instant'});
   }
 } catch {
   for (const target of Object.values(targets)) target?.append(element('p', 'Content could not be loaded. Reload the page to try again.'));
