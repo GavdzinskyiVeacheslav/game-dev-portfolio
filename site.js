@@ -4,6 +4,7 @@ import {renderSnippet} from './snippets.js?v=cs-lines-1';
 const legacyPage = {
   '#work': 'study-works.html', '#tutorials': 'study-works.html',
   '#originals': 'study-works.html', '#unity': 'study-works.html',
+  '#unreal': 'study-works.html',
   '#devlog': 'devlog.html'
 }[location.hash];
 if (legacyPage && document.querySelector('#project')) {
@@ -22,7 +23,7 @@ const element = (tag, text) => {
 const targets = {
   project: document.querySelector('#project-content'),
   about: document.querySelector('#about'),
-  ...Object.fromEntries(['originals', 'unity', 'code', 'devlog']
+  ...Object.fromEntries(['originals', 'unity', 'unreal', 'code', 'devlog']
     .map(section => [section, document.querySelector('#' + section + ' .entries')]))
 };
 
@@ -225,9 +226,9 @@ function render(entry, index, byId) {
     article.append(imageButton([{src: entry.src, alt: entry.title}]));
   }
   appendMedia(article, entry, byId.get(entry.mediaFrom) ?? entry);
-  if (entry.section === 'unity') {
+  if (entry.tutorial || entry.download) {
     const actions = element('div');
-    actions.className = 'unity-actions';
+    actions.className = 'engine-actions';
     if (entry.download) {
       const download = element('a', 'Download for Windows (ZIP)');
       download.href = entry.download;
@@ -236,7 +237,7 @@ function render(entry, index, byId) {
       actions.append(download);
     }
     if (entry.tutorial) {
-      const tutorial = element('a', 'Original tutorial playlist');
+      const tutorial = element('a', entry.tutorial.includes('/playlist?') ? 'Original tutorial playlist' : 'Original tutorial');
       tutorial.href = entry.tutorial;
       tutorial.className = 'tutorial-link';
       actions.append(tutorial);

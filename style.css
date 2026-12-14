@@ -168,19 +168,19 @@ dialog img{display:block;max-width:100%;max-height:74vh;margin:auto}
 .study-cover span{position:absolute;bottom:8px;right:8px;padding:3px 7px;color:var(--text);background:#141416eb;font:12px var(--mono)}
 .study-info{padding:16px;display:flex;flex:1;align-items:flex-start;flex-direction:column;gap:8px}
 .study-info h4{font:600 30px/1.05 var(--display);margin:0}
-#unity{margin-bottom:24px}
-#unity article+article{border-top:1px solid var(--line);margin-top:12px;padding-top:28px}
-#unity article>video{aspect-ratio:16/9}
+.engine-studies{margin-bottom:24px}
+.engine-studies article+article{border-top:1px solid var(--line);margin-top:12px;padding-top:28px}
+.engine-studies article>video{aspect-ratio:16/9}
 .unity-videos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px}
 .unity-videos>div:first-child{grid-column:1/-1}
 .unity-videos>div{display:grid;grid-template-rows:1fr auto;min-width:0}
 .unity-videos h4{align-self:end;margin:22px 0 0}
 .unity-videos video{aspect-ratio:16/9}
 @media(max-width:600px){.unity-videos{grid-template-columns:1fr}}
-#unity .post-gallery{max-width:660px}
-#unity .post-gallery img{aspect-ratio:16/9}
-.unity-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px 20px;margin-top:18px}
-.unity-actions .tutorial-link{margin:0;padding:0}
+.engine-studies .post-gallery{max-width:660px}
+.engine-studies .post-gallery img{aspect-ratio:16/9}
+.engine-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px 20px;margin-top:18px}
+.engine-actions .tutorial-link{margin:0;padding:0}
 .version,.tutorial-link{font:14px/1.5 var(--mono);color:var(--muted);margin:0}
 .study-actions button{min-height:38px}
 .tutorial-link{margin-top:auto;padding-top:6px}

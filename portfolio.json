@@ -58,6 +58,32 @@
     "mediaFrom": 19
   },
   {
+    "id": 24,
+    "section": "unreal",
+    "kind": "text",
+    "title": "First Game",
+    "body": "I built a third-person survival game in Unreal Engine 5. I learned how to use Blueprints to spawn enemies in waves and make them chase and attack the player. I also set up the player’s punches, added a wave counter and linked the health bar to the damage the player takes. When health reaches zero, the game shows a “You Died” screen.",
+    "created": "2026-12-14",
+    "gallery": [
+      {
+        "src": "studies/unreal-first-game/clearing.png",
+        "alt": "The player start in a grassy clearing in the Unreal Engine editor"
+      },
+      {
+        "src": "studies/unreal-first-game/overview.png",
+        "alt": "The full level seen from above, with trees scattered across rolling hills"
+      }
+    ],
+    "tutorial": "https://youtu.be/zt13VcimeyI",
+    "videos": [
+      {
+        "title": "Fighting three waves of enemies",
+        "src": "https://github.com/GavdzinskyiVeacheslav/game-dev-portfolio/releases/download/unreal-first-game/first-game.mp4",
+        "poster": "studies/unreal-first-game/gameplay.webp"
+      }
+    ]
+  },
+  {
     "id": 23,
     "section": "unity",
     "kind": "text",
