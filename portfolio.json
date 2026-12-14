@@ -61,7 +61,7 @@
     "id": 24,
     "section": "unreal",
     "kind": "text",
-    "title": "First Game",
+    "title": "Simple Wave Fighting",
     "body": "I built a third-person survival game in Unreal Engine 5. I learned how to use Blueprints to spawn enemies in waves and make them chase and attack the player. I also set up the player’s punches, added a wave counter and linked the health bar to the damage the player takes. When health reaches zero, the game shows a “You Died” screen.",
     "created": "2026-12-14",
     "gallery": [
