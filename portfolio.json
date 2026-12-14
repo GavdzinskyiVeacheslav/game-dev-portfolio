@@ -130,6 +130,34 @@
       {
         "src": "studies/blueprints-beginner/Damage-and-Healing.png",
         "alt": "The character losing health in the red zone next to the glowing healing zone"
+      },
+      {
+        "src": "studies/blueprints-beginner/Blueprints/01-Door.png",
+        "alt": "Door interaction Blueprint in Blueprints Beginner"
+      },
+      {
+        "src": "studies/blueprints-beginner/Blueprints/02-HatPickup.png",
+        "alt": "Hat pickup Blueprint in Blueprints Beginner"
+      },
+      {
+        "src": "studies/blueprints-beginner/Blueprints/03-DamageBox.png",
+        "alt": "Damage zone Blueprint in Blueprints Beginner"
+      },
+      {
+        "src": "studies/blueprints-beginner/Blueprints/04-HealthBox.png",
+        "alt": "Healing zone Blueprint in Blueprints Beginner"
+      },
+      {
+        "src": "studies/blueprints-beginner/Blueprints/05-SoccerGoal.png",
+        "alt": "Soccer goal Blueprint in Blueprints Beginner"
+      },
+      {
+        "src": "studies/blueprints-beginner/Blueprints/06-HitActor.png",
+        "alt": "Hit detection Blueprint in Blueprints Beginner"
+      },
+      {
+        "src": "studies/blueprints-beginner/Blueprints/07-HealthBar.png",
+        "alt": "Health bar Blueprint in Blueprints Beginner"
       }
     ],
     "tutorial": "https://youtu.be/Xw9QEMFInYU",
@@ -156,6 +184,46 @@
       {
         "src": "studies/unreal-first-game/overview.png",
         "alt": "The full level seen from above, with trees scattered across rolling hills"
+      },
+      {
+        "src": "studies/unreal-first-game/Blueprints/01-WaveSpawner.png",
+        "alt": "Enemy wave spawner Blueprint in Simple Wave Fighting"
+      },
+      {
+        "src": "studies/unreal-first-game/Blueprints/02-Enemy.png",
+        "alt": "Enemy events Blueprint in Simple Wave Fighting"
+      },
+      {
+        "src": "studies/unreal-first-game/Blueprints/03-Player.png",
+        "alt": "Player events Blueprint in Simple Wave Fighting"
+      },
+      {
+        "src": "studies/unreal-first-game/Blueprints/04-WaveCounter.png",
+        "alt": "Wave counter Blueprint in Simple Wave Fighting"
+      },
+      {
+        "src": "studies/unreal-first-game/Blueprints/05-HealthBar.png",
+        "alt": "Health bar Blueprint in Simple Wave Fighting"
+      },
+      {
+        "src": "studies/unreal-first-game/Blueprints/06-PlayerDamage.png",
+        "alt": "Player damage Blueprint in Simple Wave Fighting"
+      },
+      {
+        "src": "studies/unreal-first-game/Blueprints/07-EnemyDamage.png",
+        "alt": "Enemy damage Blueprint in Simple Wave Fighting"
+      },
+      {
+        "src": "studies/unreal-first-game/Blueprints/08-ChasePlayer.png",
+        "alt": "Chasing the player Blueprint in Simple Wave Fighting"
+      },
+      {
+        "src": "studies/unreal-first-game/Blueprints/09-PlayerAttack.png",
+        "alt": "Player attack Blueprint in Simple Wave Fighting"
+      },
+      {
+        "src": "studies/unreal-first-game/Blueprints/10-EnemyWander.png",
+        "alt": "Enemy wandering Blueprint in Simple Wave Fighting"
       }
     ],
     "tutorial": "https://youtu.be/zt13VcimeyI",
