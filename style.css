@@ -61,6 +61,7 @@ i{display:inline-block;width:6px;height:6px;background:var(--accent);border-radi
 .sort-options label:hover,.sort-options label:focus-within{background:#30271f;color:var(--text)}
 .sort-options label:has(input:checked){background:#3d2c1c;color:var(--accent)}
 .status{border:1px solid #584426;padding:7px 10px;letter-spacing:0}
+.title-with-status{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px}
 .entries{display:grid;gap:16px}
 .featured .entries>article:not(:has(.location-loops)){max-width:800px}
 #prototype-title{max-width:25ch}

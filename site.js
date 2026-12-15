@@ -195,7 +195,14 @@ function render(entry, index, byId) {
   }
   const biography = entry.section === 'about' && index === 0 && entry.kind === 'text';
   if (!biography) {
-    article.append(element(entry.section === 'project' && index === 0 ? 'h2' : 'h3', entry.title));
+    const title = element(entry.section === 'project' && index === 0 ? 'h2' : 'h3', entry.title);
+    if (entry.status) {
+      const badge = element('span', entry.status);
+      badge.className = 'status';
+      title.classList.add('title-with-status');
+      title.append(badge);
+    }
+    article.append(title);
   }
   if (entry.blocks) {
     for (const block of entry.blocks) {
