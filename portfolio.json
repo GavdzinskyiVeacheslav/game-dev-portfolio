@@ -58,6 +58,69 @@
     "mediaFrom": 19
   },
   {
+    "id": 28,
+    "section": "unreal",
+    "kind": "text",
+    "title": "Simple RPG",
+    "body": "I built a third-person RPG prototype in Unreal Engine 5. I used an Animation Blueprint to switch between movement and jumping, then added montages for picking up a sword, drawing it, blocking and chaining attacks. A Blueprint Interface connects the paladin to the pickup. I used an animation notify to check for hits during a swing and a separate Blueprint to track the training target\u2019s health.",
+    "created": "2026-12-15",
+    "gallery": [
+      {
+        "src": "studies/simple-rpg/01-Paladin.png",
+        "alt": "The armored paladin holding the glowing sword on the practice map"
+      },
+      {
+        "src": "studies/simple-rpg/02-Pickup.png",
+        "alt": "The paladin with the glowing sword on his back after picking it up"
+      },
+      {
+        "src": "studies/simple-rpg/03-Block.png",
+        "alt": "The paladin raising the sword to block"
+      },
+      {
+        "src": "studies/simple-rpg/04-Combo.png",
+        "alt": "The paladin swings the sword during an attack animation"
+      },
+      {
+        "src": "studies/simple-rpg/Blueprints/BP_Warrior-EventGraph.png",
+        "alt": "Warrior Event Graph with movement, camera, interaction and combat input groups"
+      },
+      {
+        "src": "studies/simple-rpg/Blueprints/Warrior-Actions.png",
+        "alt": "Character input for interacting, jumping and equipping the sword"
+      },
+      {
+        "src": "studies/simple-rpg/Blueprints/BP_Sword-Interact.png",
+        "alt": "The sword pickup implements the Interact interface"
+      },
+      {
+        "src": "studies/simple-rpg/Blueprints/BPA_Animation-EventGraph.png",
+        "alt": "Animation Blueprint updating the character movement variables"
+      },
+      {
+        "src": "studies/simple-rpg/Blueprints/BPA_Animation-AnimGraph.png",
+        "alt": "Animation graph combining movement states and montage slots"
+      },
+      {
+        "src": "studies/simple-rpg/Blueprints/HitActor-Received_NotifyTick.png",
+        "alt": "Animation notify checking for hits during a melee animation"
+      },
+      {
+        "src": "studies/simple-rpg/Blueprints/BP_Brute-EventGraph.png",
+        "alt": "The Brute subtracts incoming damage from health and removes the actor when health is depleted"
+      }
+    ],
+    "repository": "https://github.com/GavdzinskyiVeacheslav/Simple-RPG",
+    "tutorial": "https://www.youtube.com/playlist?list=PLJmt27moz_UzxbM2aiIJdqDBN0WI8kRSO",
+    "videos": [
+      {
+        "title": "From sword pickup to a melee combo",
+        "src": "studies/simple-rpg/Simple-RPG.mp4",
+        "poster": "studies/simple-rpg/01-Paladin.png"
+      }
+    ]
+  },
+  {
     "id": 27,
     "section": "unreal",
     "kind": "text",
