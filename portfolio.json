@@ -129,6 +129,7 @@
     "section": "unreal",
     "kind": "text",
     "title": "Blueprints Intermediate",
+    "repository": "https://github.com/GavdzinskyiVeacheslav/UE_Blueprints_Intermediate",
     "body": "I built a three-slot inventory in Unreal Engine 5 using Blueprints. I learned how to store item data in an array of structs and use an enum to decide what happens when the player uses an item. The player can drink a potion to restore health, open a book to read it, or equip and unequip a hatchet. I also built a widget that updates the item icons and highlights the selected slot.",
     "created": "2026-12-15",
     "gallery": [
@@ -187,6 +188,7 @@
     "section": "unreal",
     "kind": "text",
     "title": "Blueprints Beginner",
+    "repository": "https://github.com/GavdzinskyiVeacheslav/UE_BLueprints_Beginner",
     "body": "I learned the basics of Unreal Engine 5 Blueprints by building a small practice arena. I used overlap events to make a hat the player can pick up and to create two zones with opposite effects. The red zone drains health, while the green one restores it. I connected both to the same health bar and practiced working with physics by adding a soccer ball and a goal.",
     "created": "2026-12-14",
     "gallery": [
@@ -241,6 +243,7 @@
     "section": "unreal",
     "kind": "text",
     "title": "Simple Wave Fighting",
+    "repository": "https://github.com/GavdzinskyiVeacheslav/Simple-Wave-Fighting",
     "body": "I built a third-person survival game in Unreal Engine 5. I learned how to use Blueprints to spawn enemies in waves and make them chase and attack the player. I also set up the player’s punches, added a wave counter and linked the health bar to the damage the player takes. When health reaches zero, the game shows a “You Died” screen.",
     "created": "2026-12-14",
     "gallery": [
@@ -307,6 +310,7 @@
     "section": "unity",
     "kind": "text",
     "title": "Platformer",
+    "repository": "https://github.com/GavdzinskyiVeacheslav/Unity_Platformer",
     "body": "I followed Jimmy Vegas’s Unity 6 tutorials to build Gem Rush Run, a 3D platformer set in space. I used prefabs to build two levels and wrote C# scripts for running, jumping and collecting gems. Each gem adds points and plays a sound. I also added a countdown timer and made the level restart if the player falls or runs out of time.",
     "created": "2026-12-13",
     "gallery": [
@@ -341,6 +345,7 @@
     "section": "unity",
     "kind": "text",
     "title": "Basics",
+    "repository": "https://github.com/GavdzinskyiVeacheslav/Unity_Basics",
     "body": "I followed Jimmy Vegas’s Unity 6 tutorials to build a first-person practice scene. I used a trigger to collect a gem and play a sound, a raycast to check my distance from a chest, and the E key to open it. I also connected a UI button to a gate animation and used a coroutine to time events in the scene.",
     "created": "2026-12-09",
     "gallery": [
