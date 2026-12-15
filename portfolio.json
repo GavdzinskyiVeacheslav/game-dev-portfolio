@@ -58,6 +58,77 @@
     "mediaFrom": 19
   },
   {
+    "id": 29,
+    "section": "unreal",
+    "kind": "text",
+    "title": "SurvivalCraft",
+    "status": "In progress",
+    "body": "I tested this survival game prototype with two clients connected to a local server in Unreal Engine. Each player sees through a first-person camera and can watch the other character run and jump. I also built a 30-slot inventory in Blueprints. It finds an empty slot and displays a wood icon when I add a test item. Item counts and drag-and-drop are still in progress.",
+    "created": "2026-12-15",
+    "gallery": [
+      {
+        "src": "studies/survivalcraft/Jump.png",
+        "alt": "One player jumps while the other follows in first person"
+      },
+      {
+        "src": "studies/survivalcraft/TwoClients.png",
+        "alt": "Side-by-side captures from two clients connected to the same local server"
+      },
+      {
+        "src": "studies/survivalcraft/Run.png",
+        "alt": "First-person view of another player running across the test map"
+      },
+      {
+        "src": "studies/survivalcraft/Inventory.png",
+        "alt": "Early inventory grid with wood icons in the first six slots"
+      },
+      {
+        "src": "studies/survivalcraft/Blueprints/SurvivalGame_PC-EventGraph.png",
+        "alt": "Player controller creating the client interface and toggling inventory visibility"
+      },
+      {
+        "src": "studies/survivalcraft/Blueprints/W_ItemContainerGrid-AddSlots.png",
+        "alt": "AddSlots loop creating a grid of inventory slots"
+      },
+      {
+        "src": "studies/survivalcraft/Blueprints/W_ItemContainerGrid-AddSlotToGrid.png",
+        "alt": "AddSlotToGrid calculating the row and column of each slot"
+      },
+      {
+        "src": "studies/survivalcraft/Blueprints/BPC_ItemsContainer-FindEmptySlot.png",
+        "alt": "Container Blueprint searching for an empty slot"
+      },
+      {
+        "src": "studies/survivalcraft/Blueprints/BPC_ItemsContainer-AddItem.png",
+        "alt": "AddItem function inserting an item in the container"
+      },
+      {
+        "src": "studies/survivalcraft/Blueprints/BPC_ItemsContainer-UpdateUI.png",
+        "alt": "UpdateUI passing item data to the interface"
+      },
+      {
+        "src": "studies/survivalcraft/Blueprints/W_InventorySlot-EventGraph.png",
+        "alt": "Inventory slot updating its icon and quantity label"
+      },
+      {
+        "src": "studies/survivalcraft/Blueprints/W_InventorySlot-OnDragDetected.png",
+        "alt": "OnDragDetected graph preparing a drag operation"
+      },
+      {
+        "src": "studies/survivalcraft/Blueprints/W_InventorySlot-OnDrop.png",
+        "alt": "OnDrop graph passing a drop event to the container"
+      }
+    ],
+    "tutorial": "https://www.youtube.com/watch?v=iS3RcpGicR0&pp=ygUZc21hcnRwb2x5IHN1cnZpdmFsIGNvdXJzZQ%3D%3D",
+    "videos": [
+      {
+        "title": "Two-player movement and the inventory prototype",
+        "src": "studies/survivalcraft/SurvivalCraft.mp4",
+        "poster": "studies/survivalcraft/Jump.png"
+      }
+    ]
+  },
+  {
     "id": 28,
     "section": "unreal",
     "kind": "text",
