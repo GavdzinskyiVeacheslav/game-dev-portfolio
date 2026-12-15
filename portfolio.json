@@ -58,6 +58,73 @@
     "mediaFrom": 19
   },
   {
+    "id": 27,
+    "section": "unreal",
+    "kind": "text",
+    "title": "Blueprints Advanced",
+    "body": "I built two versions of the same door to compare casting with Blueprint Interfaces. The first door checks which character entered its trigger. The second responds to an interaction message. I then used that same message to switch a lamp on and off, check my balance at an ATM and spin a slot machine. Each spin costs $50 in game currency. I used Timelines to animate the door and the three reels.",
+    "created": "2026-12-15",
+    "gallery": [
+      {
+        "src": "studies/blueprints-advanced/01-Arena.png",
+        "alt": "The player approaching the ATM and slot machine in the practice arena"
+      },
+      {
+        "src": "studies/blueprints-advanced/02-SlotMachine.png",
+        "alt": "Three reels and the $50 spin cost on the slot machine"
+      },
+      {
+        "src": "studies/blueprints-advanced/03-Door.png",
+        "alt": "The interface-controlled door swung open in front of the player"
+      },
+      {
+        "src": "studies/blueprints-advanced/04-Lamp.png",
+        "alt": "The player switching on a lamp in the dimmed arena"
+      },
+      {
+        "src": "studies/blueprints-advanced/Blueprints/BP_DoorCasting-EventGraph.png",
+        "alt": "A cast checks the overlapping character before enabling input for the door"
+      },
+      {
+        "src": "studies/blueprints-advanced/Blueprints/BP_DoorInterface-EventGraph.png",
+        "alt": "An interface event and a Timeline drive the door rotation"
+      },
+      {
+        "src": "studies/blueprints-advanced/Blueprints/BP_Lamp-EventGraph.png",
+        "alt": "The lamp uses a FlipFlop to switch the point light on and off"
+      },
+      {
+        "src": "studies/blueprints-advanced/Blueprints/BP_ATM-EventGraph.png",
+        "alt": "The ATM reads the current balance and displays it as text"
+      },
+      {
+        "src": "studies/blueprints-advanced/Blueprints/BP_SlotMachine-EventGraph.png",
+        "alt": "The slot machine checks the balance and animates three reels with Timelines"
+      },
+      {
+        "src": "studies/blueprints-advanced/Blueprints/BP_ThirdPersonCharacter-EventGraph.png",
+        "alt": "Character Event Graph with input and interaction logic"
+      },
+      {
+        "src": "studies/blueprints-advanced/Blueprints/BP_ThirdPersonCharacter-GetCurrentBalance.png",
+        "alt": "GetCurrentBalance returns the money held by the character"
+      },
+      {
+        "src": "studies/blueprints-advanced/Blueprints/BP_ThirdPersonCharacter-WinOrLose.png",
+        "alt": "The WinOrLose macro compares the current score with the required score"
+      }
+    ],
+    "tutorial": "https://youtu.be/f-OFKpujoTc?list=PLncmXJdh4q8-MxW1xUe_VYSArsyn4AgkA",
+    "repository": "https://github.com/GavdzinskyiVeacheslav/UE_Blueprints_Advanced",
+    "videos": [
+      {
+        "title": "Checking the balance, spinning the reels and interacting with the arena",
+        "src": "studies/blueprints-advanced/Blueprints-Advanced.mp4",
+        "poster": "studies/blueprints-advanced/02-SlotMachine.png"
+      }
+    ]
+  },
+  {
     "id": 26,
     "section": "unreal",
     "kind": "text",

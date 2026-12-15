@@ -226,7 +226,7 @@ function render(entry, index, byId) {
     article.append(imageButton([{src: entry.src, alt: entry.title}]));
   }
   appendMedia(article, entry, byId.get(entry.mediaFrom) ?? entry);
-  if (entry.tutorial || entry.download) {
+  if (entry.tutorial || entry.download || entry.repository) {
     const actions = element('div');
     actions.className = 'engine-actions';
     if (entry.download) {
@@ -235,6 +235,12 @@ function render(entry, index, byId) {
       download.download = '';
       download.className = 'button';
       actions.append(download);
+    }
+    if (entry.repository) {
+      const source = element('a', 'View project on GitHub');
+      source.href = entry.repository;
+      source.className = 'tutorial-link';
+      actions.append(source);
     }
     if (entry.tutorial) {
       const tutorial = element('a', entry.tutorial.includes('/playlist?') ? 'Original tutorial playlist' : 'Original tutorial');
