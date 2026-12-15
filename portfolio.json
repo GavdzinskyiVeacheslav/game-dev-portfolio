@@ -114,8 +114,8 @@
     "tutorial": "https://www.youtube.com/playlist?list=PLJmt27moz_UzxbM2aiIJdqDBN0WI8kRSO",
     "videos": [
       {
-        "title": "From sword pickup to a melee combo",
-        "src": "studies/simple-rpg/Simple-RPG.mp4",
+        "title": "Crouch walking, sword pickup and a melee combo",
+        "src": "studies/simple-rpg/Simple-RPG.mp4?v=2",
         "poster": "studies/simple-rpg/01-Paladin.png"
       }
     ]
