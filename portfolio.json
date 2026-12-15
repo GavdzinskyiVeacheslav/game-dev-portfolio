@@ -329,6 +329,14 @@
       {
         "src": "studies/unity-platformer/level-two.png",
         "alt": "An overhead view of the longer course with branching paths and red and blue gems"
+      },
+      {
+        "src": "studies/unity-platformer/GemControl.png",
+        "alt": "GemControl.cs adds points, plays a sound and removes the collected gem."
+      },
+      {
+        "src": "studies/unity-platformer/TimeLevel.png",
+        "alt": "TimeLevel.cs updates the countdown and starts the respawn sequence when time runs out."
       }
     ],
     "tutorial": "https://www.youtube.com/playlist?list=PLZ1b66Z1KFKiGjLalNPxhWlOkTL5tGjEb",
@@ -364,6 +372,14 @@
       {
         "src": "studies/unity-basics/gate.webp",
         "alt": "The gate swung open, with fallen wooden fence panels in front of it"
+      },
+      {
+        "src": "studies/unity-basics/RayCasting.png",
+        "alt": "RayCasting.cs measures the distance to the first object hit by a forward ray."
+      },
+      {
+        "src": "studies/unity-basics/OpenChest.png",
+        "alt": "OpenChest.cs starts the chest animation when the player is close enough and presses E."
       }
     ],
     "download": "studies/unity-basics/Basics-Windows-x64.zip",
