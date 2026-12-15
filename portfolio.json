@@ -58,6 +58,206 @@
     "mediaFrom": 19
   },
   {
+    "id": 30,
+    "section": "unreal",
+    "kind": "text",
+    "title": "RPG",
+    "status": "In progress",
+    "body": "I worked through 70 of 83 lessons in this Unreal Engine 5 RPG series. I used a test arena to build movement, melee combos and an equipment menu with a live character preview. For the Olympys quest, I connected dialogue and objectives to the HUD, so opening a chest updates the checklist and awards XP. I then built a desert map with oases, settlements and guarded courtyards. The video includes staged tests of archery and riding, plus a revised ledge climb that brings the character up and over the wall in two smooth movements.",
+    "created": "2026-12-15",
+    "gallery": [
+      {
+        "src": "studies/rpg/Oasis.webp",
+        "alt": "Palm trees around a turquoise lake with settlements across the dunes",
+        "group": "Desert and settlements"
+      },
+      {
+        "src": "studies/rpg/Sand.webp",
+        "alt": "Dust trails behind the character sprinting across a dune"
+      },
+      {
+        "src": "studies/rpg/Swimming.webp",
+        "alt": "Swimming across the oasis toward the palm trees"
+      },
+      {
+        "src": "studies/rpg/Market.webp",
+        "alt": "The player runs between civilians in a desert settlement"
+      },
+      {
+        "src": "studies/rpg/Wildlife.webp",
+        "alt": "An elephant and a hippo by the oasis"
+      },
+      {
+        "src": "studies/rpg/Fortress.webp",
+        "alt": "The fortified courtyard and its guards from above"
+      },
+      {
+        "src": "studies/rpg/Gate.webp",
+        "alt": "Approaching the sunlit arch at the fortress"
+      },
+      {
+        "src": "studies/rpg/Ride.webp",
+        "alt": "Riding a rhino beside the lake in a staged mount test"
+      },
+      {
+        "src": "studies/rpg/Archery.webp",
+        "alt": "Bow aiming test with the ranged state enabled"
+      },
+      {
+        "src": "studies/rpg/Boss.webp",
+        "alt": "Guard stance in the courtyard facing a boss"
+      },
+      {
+        "src": "studies/rpg/Pause.webp",
+        "alt": "Pause menu over the wildlife encounter"
+      },
+      {
+        "src": "studies/rpg/Dialogue.webp",
+        "alt": "A conversation with the quest giver in the test arena",
+        "group": "Gameplay and interface"
+      },
+      {
+        "src": "studies/rpg/Olympys.webp",
+        "alt": "The Olympys quest with two objectives and the Select Quest button"
+      },
+      {
+        "src": "studies/rpg/Treasure.webp",
+        "alt": "Opening the quest chest and gaining a level"
+      },
+      {
+        "src": "studies/rpg/Equipment.webp",
+        "alt": "Melee choices in the equipment screen with a live character preview"
+      },
+      {
+        "src": "studies/rpg/Armor.webp",
+        "alt": "Bronze armor and four equipment categories"
+      },
+      {
+        "src": "studies/rpg/Combo.webp",
+        "alt": "Melee combo and hit reaction on the training dummy"
+      },
+      {
+        "src": "studies/rpg/Vault.webp",
+        "alt": "Motion warping over the test wall"
+      },
+      {
+        "src": "studies/rpg/Ledge.webp",
+        "alt": "Moving sideways while hanging from a ledge"
+      },
+      {
+        "src": "studies/rpg/Dodge.webp",
+        "alt": "A forward dodge roll on the practice course"
+      },
+      {
+        "src": "studies/rpg/Throw.webp",
+        "alt": "Throwing a distraction across the practice arena"
+      },
+      {
+        "src": "studies/rpg/Stealth.webp",
+        "alt": "The stealth takedown animation from behind"
+      },
+      {
+        "src": "studies/rpg/Guard.webp",
+        "alt": "A close encounter with a guard in the test arena"
+      },
+      {
+        "src": "studies/rpg/Climb.webp",
+        "alt": "Climbing onto the platform after smoothing the ledge transition"
+      },
+      {
+        "src": "studies/rpg/MainMenu.webp",
+        "alt": "The main menu over the desert"
+      },
+      {
+        "src": "studies/rpg/Respawn.webp",
+        "alt": "Running again after respawning in the arena"
+      },
+      {
+        "src": "studies/rpg/BP_ThirdPersonCharacter-Attach-To-Surface-Calculation.webp",
+        "alt": "Blueprint for BP ThirdPersonCharacter • Attach To Surface Calculation",
+        "group": "Blueprints · Character and progression"
+      },
+      {
+        "src": "studies/rpg/BPC_PlayerStats-Increase-XP.webp",
+        "alt": "Blueprint for BPC PlayerStats • Increase XP"
+      },
+      {
+        "src": "studies/rpg/BPC_PlayerStats-Decrease-Stamina.webp",
+        "alt": "Blueprint for BPC PlayerStats • Decrease Stamina"
+      },
+      {
+        "src": "studies/rpg/BPC_EquipmentSystem-Add-Weapon.webp",
+        "alt": "Blueprint for BPC EquipmentSystem • Add Weapon"
+      },
+      {
+        "src": "studies/rpg/BP_Chest-Open-Chest.webp",
+        "alt": "Blueprint for BP Chest • Open Chest"
+      },
+      {
+        "src": "studies/rpg/WB_Equipment-EventGraph.webp",
+        "alt": "Blueprint for WB Equipment • event graph"
+      },
+      {
+        "src": "studies/rpg/BP_AI_Controller_Generic-Sight-Detection.webp",
+        "alt": "Blueprint for BP AI Controller Generic • Sight Detection",
+        "group": "Blueprints · AI and interaction"
+      },
+      {
+        "src": "studies/rpg/BP_AI_Controller_Generic-Hearing-Detection.webp",
+        "alt": "Blueprint for BP AI Controller Generic • Hearing Detection"
+      },
+      {
+        "src": "studies/rpg/BT_Task_PatrolRandomPoint-EventGraph.webp",
+        "alt": "Blueprint for BT Task PatrolRandomPoint • event graph"
+      },
+      {
+        "src": "studies/rpg/BT_Task_ChaseTarget-EventGraph.webp",
+        "alt": "Blueprint for BT Task ChaseTarget • event graph"
+      },
+      {
+        "src": "studies/rpg/BP_AI-Attack.webp",
+        "alt": "Blueprint for BP AI • Attack"
+      },
+      {
+        "src": "studies/rpg/BP_ThrowableObject-EventGraph.webp",
+        "alt": "Blueprint for BP ThrowableObject • event graph"
+      },
+      {
+        "src": "studies/rpg/BP_Mount_Rhino-EventGraph.webp",
+        "alt": "Blueprint for BP Mount Rhino • event graph"
+      },
+      {
+        "src": "studies/rpg/BP_AI-Stealth-Back-Assassin.webp",
+        "alt": "Blueprint for BP AI • Stealth Back Assassin"
+      },
+      {
+        "src": "studies/rpg/WB_QuestGiver-EventGraph.webp",
+        "alt": "Blueprint for WB QuestGiver • event graph",
+        "group": "Blueprints · Quests and menus"
+      },
+      {
+        "src": "studies/rpg/WB_QuestHUD-EventGraph.webp",
+        "alt": "Blueprint for WB QuestHUD • event graph"
+      },
+      {
+        "src": "studies/rpg/WB_MainMenu-EventGraph.webp",
+        "alt": "Blueprint for WB MainMenu • event graph"
+      },
+      {
+        "src": "studies/rpg/WB_PauseMenu-EventGraph.webp",
+        "alt": "Blueprint for WB PauseMenu • event graph"
+      }
+    ],
+    "tutorial": "https://www.youtube.com/playlist?list=PLiSlOaRBfgkcPAhYpGps16PT_9f28amXi",
+    "videos": [
+      {
+        "title": "From the test arena to the desert fortress",
+        "src": "studies/rpg/RPG.mp4",
+        "poster": "studies/rpg/Oasis.webp"
+      }
+    ]
+  },
+  {
     "id": 29,
     "section": "unreal",
     "kind": "text",

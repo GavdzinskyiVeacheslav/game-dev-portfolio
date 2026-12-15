@@ -290,10 +290,16 @@ function appendMedia(article, entry, media, images = media.gallery) {
     player.append(video);
   }
   if (images?.length) {
-    const gallery = element('div');
-    gallery.className = 'post-gallery';
-    images.forEach((_, index) => gallery.append(imageButton(images, index)));
-    article.append(gallery);
+    let gallery;
+    images.forEach((image, index) => {
+      if (!gallery || image.group) {
+        if (image.group) article.append(element('h4', image.group));
+        gallery = element('div');
+        gallery.className = 'post-gallery';
+        article.append(gallery);
+      }
+      gallery.append(imageButton(images, index));
+    });
   }
 }
 
