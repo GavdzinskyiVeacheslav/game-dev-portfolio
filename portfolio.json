@@ -62,6 +62,7 @@
     "section": "unreal",
     "kind": "text",
     "title": "RPG",
+    "repository": "https://github.com/GavdzinskyiVeacheslav/RPG-Tutorial-Series-UE5",
     "status": "In progress",
     "body": "I worked through 70 of 83 lessons in this Unreal Engine 5 RPG series. I used a test arena to build movement, melee combos and an equipment menu with a live character preview. For the Olympys quest, I connected dialogue and objectives to the HUD, so opening a chest updates the checklist and awards XP. I then built a desert map with oases, settlements and guarded courtyards. The video includes staged tests of archery and riding, plus a revised ledge climb that brings the character up and over the wall in two smooth movements.",
     "created": "2026-12-15",
@@ -139,18 +140,6 @@
       {
         "src": "studies/rpg/Vault.webp",
         "alt": "Motion warping over the test wall"
-      },
-      {
-        "src": "studies/rpg/Ledge.webp",
-        "alt": "Moving sideways while hanging from a ledge"
-      },
-      {
-        "src": "studies/rpg/Dodge.webp",
-        "alt": "A forward dodge roll on the practice course"
-      },
-      {
-        "src": "studies/rpg/Throw.webp",
-        "alt": "Throwing a distraction across the practice arena"
       },
       {
         "src": "studies/rpg/Stealth.webp",
@@ -252,7 +241,7 @@
     "videos": [
       {
         "title": "From the test arena to the desert fortress",
-        "src": "studies/rpg/RPG.mp4",
+        "src": "studies/rpg/review/game.m3u8",
         "poster": "studies/rpg/Oasis.webp"
       }
     ]

@@ -275,7 +275,17 @@ function appendMedia(article, entry, media, images = media.gallery) {
     if (pairedClips) videoGroup.append(player);
     if (entry.kind !== 'video' && !squareLoops) player.append(element('h4', clip.title));
     const video = element('video');
-    video.src = clip.src;
+    if (clip.src.endsWith('.m3u8') && !video.canPlayType('application/vnd.apple.mpegurl')) {
+      import('./vendor/hls-1.6.13/dist/hls.light.mjs').then(({default: Hls}) => {
+        if (!Hls.isSupported()) throw new Error('HLS unavailable');
+        const hls = new Hls({autoStartLoad: false, backBufferLength: 20});
+        hls.loadSource(clip.src);
+        hls.attachMedia(video);
+        video.addEventListener('play', () => hls.startLoad(), {once: true});
+      }).catch(() => video.replaceWith(element('p', 'This browser cannot play the video.')));
+    } else {
+      video.src = clip.src;
+    }
     video.preload = 'metadata';
     video.controls = true;
     video.playsInline = true;
@@ -310,7 +320,7 @@ if (document.querySelector('.study-grid')) {
 }
 
 try {
-  const response = await fetch('./portfolio.json');
+  const response = await fetch('./portfolio.json?v=rpg-review');
   if (!response.ok) throw new Error('Content unavailable.');
   const entries = await response.json();
   const byId = new Map(entries.map(entry => [entry.id, entry]));
