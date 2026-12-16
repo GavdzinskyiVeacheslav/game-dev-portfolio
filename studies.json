@@ -185,6 +185,19 @@
     "status": "In progress"
   },
   {
+    "title": "AnimCube2",
+    "category": "Animation",
+    "blender": "5.3",
+    "images": [
+      "studies/animcube2/view-1.png"
+    ],
+    "videos": [
+      "studies/animcube2/clip-1.mp4"
+    ],
+    "tutorial": "https://youtu.be/4lYxiRowGB4",
+    "model": null
+  },
+  {
     "title": "AnimCube",
     "category": "Animation",
     "blender": "3.0",
