@@ -1,4 +1,37 @@
-[
+﻿[
+
+   {
+    "title": "CuteChar",
+    "category": "Sculpt",
+    "blender": "5.0",
+    "images": [
+      "studies/cute-char/1.png"
+    ],
+    "videos": [],
+    "tutorial": "https://youtu.be/mgHsZZiyd54",
+    "model": "studies/cute-char/model.glb"
+  },
+
+  {
+    "title": "Fish",
+    "category": "Sculpt",
+    "blender": "4.5",
+    "images": [
+      "studies/fish/1.png",
+      "studies/fish/2.png",
+      "studies/fish/3.png",
+      "studies/fish/4.png",
+      "studies/fish/5.png",
+      "studies/fish/6.png",
+      "studies/fish/7.png",
+      "studies/fish/8.png",
+      "studies/fish/9.png"
+    ],
+    "videos": [],
+    "tutorial": "https://youtu.be/Lxem4yMs5Dg",
+    "model": "studies/fish/model.glb"
+  },
+
   {
     "title": "LowPolyNature",
     "category": "Modeling",
@@ -15,6 +48,7 @@
     "tutorial": "https://www.youtube.com/watch?v=a2vhQ6GfXIw&list=PLYFruc6TQTBs&index=18&t=89s",
     "model": "studies/lowpolynature/model.glb"
   },
+
   {
     "title": "Tree",
     "category": "Modeling",
@@ -126,7 +160,7 @@
   {
     "title": "Reg",
     "status": "In progress",
-    "category": "Modeling",
+    "category": "Characters",
     "blender": "3.0",
     "images": [
       "studies/reg/view-1.webp"
