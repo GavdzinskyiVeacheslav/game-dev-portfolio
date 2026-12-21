@@ -1,6 +1,20 @@
 ﻿[
 
    {
+    "title": "Head",
+    "category": "Sculpt",
+    "blender": "3.1",
+    "images": [
+      "studies/head/1.png",
+      "studies/head/2.png"
+    ],
+    "videos": [],
+    "tutorial": "https://youtu.be/ijdhJsN2Iiw",
+    "model": "studies/head/model.glb",
+    "environment": "studies/head/studio.hdr"
+   },
+
+   {
     "title": "CuteChar",
     "category": "Sculpt",
     "blender": "5.0",

@@ -33,6 +33,11 @@ function openStudy(study, videoSource, title = study.title) {
   viewer.setAttribute('touch-action', 'pan-y');
   viewer.setAttribute('shadow-intensity', '0.6');
   viewer.setAttribute('camera-orbit', '35deg 70deg auto');
+  if (study.environment) {
+  viewer.setAttribute('environment-image', study.environment);
+  viewer.setAttribute('skybox-image', study.environment);
+  viewer.setAttribute('exposure', '1');
+  }
   const status = document.createElement('p');
   status.className = 'viewer-status';
   status.setAttribute('role', 'status');
