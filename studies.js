@@ -48,7 +48,7 @@ function openStudy(study, videoSource, title = study.title) {
   viewer.setAttribute('shadow-intensity', '0.6');
   viewer.setAttribute('camera-orbit', study.orbit || '35deg 70deg auto');
   if (study.environment) viewer.setAttribute('environment-image', study.environment);
-  if (study.skybox || study.environment) viewer.setAttribute('skybox-image', study.skybox || study.environment);
+  if (study.skybox || (study.environment && !study.background)) viewer.setAttribute('skybox-image', study.skybox || study.environment);
   if (study.background) viewer.style.background = study.background;
   viewer.setAttribute('exposure', study.exposure ?? 1);
   const status = document.createElement('p');
@@ -129,7 +129,7 @@ export async function loadStudies(imageButton, clipFrame) {
   const grid = document.querySelector('.study-grid');
   const filters = document.querySelector('.filters');
   try {
-    const response = await fetch('./studies.json?v=1224-6');
+    const response = await fetch('./studies.json?v=cars1');
     if (!response.ok) throw new Error('Missing catalog');
     const studies = await response.json();
     const categories = ['All', ...new Set(studies.map(study => study.category))];

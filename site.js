@@ -540,7 +540,7 @@ function appendMedia(article, entry, media, images = media.gallery) {
 
 let studiesReady;
 if (document.querySelector('.study-grid')) {
-  const {loadStudies} = await import('./studies.js?v=1224-6');
+  const {loadStudies} = await import('./studies.js?v=cars1');
   studiesReady = loadStudies(imageButton, clipFrame);
 }
 

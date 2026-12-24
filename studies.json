@@ -1,4 +1,30 @@
 [
+  {
+    "title": "Cars",
+    "category": "Modeling",
+    "blender": "5.3",
+    "images": [
+      "studies/cars/view-1.png",
+      "studies/cars/view-2.png",
+      "studies/cars/view-3.png",
+      "studies/cars/view-4.png",
+      "studies/cars/view-5.png",
+      "studies/cars/view-6.png",
+      "studies/cars/view-7.png",
+      "studies/cars/view-8.png",
+      "studies/cars/view-9.png",
+      "studies/cars/view-10.png",
+      "studies/cars/view-11.png",
+      "studies/cars/view-12.png",
+      "studies/cars/view-13.png"
+    ],
+    "videos": [],
+    "tutorial": "https://youtu.be/gQnzmlJfGcM",
+    "model": "studies/cars/model.glb",
+    "environment": "studies/softbox.hdr",
+    "background": "radial-gradient(ellipse at 50% 60%,#697382,#282f3b)",
+    "orbit": "22deg 70deg 84%"
+  },
 
    {
     "title": "Head",
