@@ -207,6 +207,11 @@ function render(entry, index, byId) {
   if (entry.blocks) {
     for (const block of entry.blocks) {
       if (block.body) article.append(element('p', block.body));
+      if (block.orderedList) {
+        const list = element('ol');
+        for (const line of block.orderedList) list.append(element('li', line));
+        article.append(list);
+      }
       appendMedia(article, entry, block, byId.get(block.galleryFrom)?.gallery);
     }
     return article;
@@ -260,20 +265,234 @@ function render(entry, index, byId) {
   return article;
 }
 
+function addClipControls(frame, video) {
+  video.controls = false;
+  const bar = element('div');
+  bar.className = 'clip-bar';
+  bar.innerHTML = `
+    <button type="button" class="clip-play" aria-label="Play">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16l14-8z"/></svg>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg>
+    </button>
+    <span class="clip-time"></span>
+    <input type="range" class="clip-seek" min="0" max="1" step="0.01" value="0" aria-label="Seek">
+    <button type="button" class="clip-sound" aria-label="Unmute">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9h4l6-5v16l-6-5H2z"/><path class="waves" fill="none" stroke="currentColor" stroke-width="2" d="M15 8q4 4 0 8m3-11q7 7 0 14"/></svg>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9h4l6-5v16l-6-5H2z"/><path fill="none" stroke="currentColor" stroke-width="2" d="m15 9 7 7m0-7-7 7"/></svg>
+    </button>
+    <input type="range" class="clip-volume" min="0" max="1" step="0.01" aria-label="Volume">
+    <button type="button" class="clip-speed" title="Playback speed" aria-label="Playback speed">1×</button>`;
+  frame.append(bar);
+  const [play, sound, speed] = bar.querySelectorAll('button');
+  const [seek, volume] = bar.querySelectorAll('input');
+  const time = bar.querySelector('.clip-time');
+  const clock = t => Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0');
+  function updateProgress() {
+    const duration = Number.isFinite(video.duration) ? video.duration : 0;
+    seek.disabled = !duration;
+    seek.max = duration || 1;
+    seek.value = video.currentTime;
+    seek.style.setProperty('--progress', (100 * seek.value / seek.max) + '%');
+    time.textContent = clock(video.currentTime) + ' / ' + clock(duration);
+    seek.setAttribute('aria-valuetext', time.textContent);
+  }
+  function updateButtons() {
+    const muted = video.muted || !video.volume;
+    for (const [btn, active, label] of [[play, !video.paused, video.paused ? 'Play' : 'Pause'],
+      [sound, muted, muted ? 'Unmute' : 'Mute']]) {
+      btn.classList.toggle('alternate', active);
+      btn.title = label;
+      btn.setAttribute('aria-label', label);
+    }
+    volume.value = muted ? 0 : video.volume;
+    volume.style.setProperty('--progress', (volume.value * 100) + '%');
+    speed.textContent = video.playbackRate + '×';
+  }
+  const toggle = () => video.paused ? video.play().catch(() => {}) : video.pause();
+  play.onclick = video.onclick = toggle;
+  sound.onclick = () => {
+    const silent = video.muted || !video.volume;
+    if (!video.volume) video.volume = 1;
+    video.muted = !silent;
+  };
+  volume.oninput = () => {
+    video.volume = +volume.value;
+    video.muted = !video.volume;
+  };
+  seek.oninput = () => { video.currentTime = +seek.value; updateProgress(); };
+  speed.onclick = () => {
+    const rates = [1, 1.25, 1.5, 2, 0.25, 0.5, 0.75];
+    video.defaultPlaybackRate = video.playbackRate = rates[(rates.indexOf(video.playbackRate) + 1) % rates.length];
+  };
+  for (const event of ['timeupdate', 'durationchange', 'loadedmetadata', 'emptied']) video.addEventListener(event, updateProgress);
+  for (const event of ['play', 'pause', 'volumechange', 'ratechange']) video.addEventListener(event, updateButtons);
+  updateProgress();
+  updateButtons();
+}
+
+// Keep decoders available for the visible tiles on long posts.
+const nearbyTiles = new IntersectionObserver(entries => {
+  for (const {target: video, isIntersecting} of entries) {
+    if (isIntersecting) {
+      if (!video.hasAttribute('src')) video.src = video.dataset.clip;
+      if (!document.querySelector('.clip-viewer[open]')) video.play().catch(() => {});
+    } else if (video.hasAttribute('src')) {
+      video.pause();
+      video.removeAttribute('src');
+      video.load();
+    }
+  }
+}, {rootMargin: '220px 0px'});
+
+function expandPlayer(frame, video) {
+  // Keep the same media element, including its HLS connection and playback position.
+  const placeholder = element('div');
+  placeholder.style.height = frame.offsetHeight + 'px';
+  const modal = element('dialog');
+  modal.className = 'clip-viewer';
+  modal.setAttribute('aria-label', video.getAttribute('aria-label'));
+  modal.innerHTML = `<div class="clip-screen">
+    <header><strong></strong><button class="secondary" type="button">Close</button></header>
+  </div>`;
+  document.body.append(modal);
+  const screen = modal.firstElementChild;
+  const close = screen.querySelector('button');
+  screen.querySelector('strong').textContent = video.getAttribute('aria-label');
+  const playing = !video.paused;
+  frame.replaceWith(placeholder);
+  screen.append(frame);
+  close.onclick = () => modal.close();
+  modal.onclose = () => {
+    const resume = !video.paused;
+    if (document.fullscreenElement === screen) document.exitFullscreen().catch(() => {});
+    placeholder.replaceWith(frame);
+    modal.remove();
+    frame.querySelector('.clip-expand').focus({preventScroll:true});
+    if (resume) video.play().catch(() => {});
+  };
+  modal.showModal();
+  enterFullscreen(screen, modal);
+  if (playing) video.play().catch(() => {});
+}
+
+function clipFrame(video, article = null, tiles = false, centerPlay = false) {
+  const frame = element('div');
+  frame.className = 'clip-frame';
+  const expand = element('button');
+  expand.type = 'button';
+  expand.className = 'clip-expand';
+  expand.title = 'Fullscreen';
+  expand.setAttribute('aria-label', 'Fullscreen — ' + video.getAttribute('aria-label'));
+  expand.innerHTML = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg>';
+  expand.onclick = () => article ? openVideoGallery(article, video) : expandPlayer(frame, video);
+  video.controls = false;
+  frame.append(video, expand);
+  if (tiles) {
+    video.onclick = expand.onclick;
+  } else {
+    addClipControls(frame, video);
+  }
+  if (centerPlay) {
+    const start = element('button');
+    start.type = 'button';
+    start.className = 'clip-start';
+    start.setAttribute('aria-label', 'Play — ' + video.getAttribute('aria-label'));
+    start.innerHTML = '<svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M9 5.7a2 2 0 0 1 3-1.73l17 10.3a2 2 0 0 1 0 3.46L12 28.03a2 2 0 0 1-3-1.73z"/></svg>';
+    start.onclick = () => video.play().catch(() => {});
+    const sync = () => { start.hidden = !video.paused; };
+    for (const event of ['play', 'pause', 'ended']) video.addEventListener(event, sync);
+    frame.append(start);
+    sync();
+  }
+  return frame;
+}
+
+const prototypeVideo = document.querySelector('.prototype-video');
+if (prototypeVideo) {
+  const layout = prototypeVideo.parentElement;
+  layout.append(clipFrame(prototypeVideo));
+}
+
+function openVideoGallery(article, selected) {
+  const playlist = [...article.querySelectorAll('video')];
+  const resume = playlist.filter(item => !item.paused);
+  resume.forEach(item => item.pause());
+  const modal = element('dialog');
+  modal.className = 'clip-viewer';
+  modal.setAttribute('aria-label', 'Post videos');
+  modal.innerHTML = `<div class="clip-screen">
+    <header><strong aria-live="polite"></strong><button class="secondary" type="button">Close</button></header>
+    <div class="clip-stage"><video playsinline loop></video></div>
+    <button type="button" class="preview-arrow" aria-label="Previous video">←</button>
+    <button type="button" class="preview-arrow" aria-label="Next video">→</button>
+  </div>`;
+  document.body.append(modal);
+  const screen = modal.firstElementChild;
+  const player = modal.querySelector('video');
+  const [close, previous, next] = modal.querySelectorAll('button');
+  addClipControls(player.parentElement, player);
+  player.defaultPlaybackRate = player.playbackRate = selected.playbackRate;
+  player.volume = selected.volume;
+  let index = playlist.indexOf(selected);
+  function show(offset) {
+    index = (index + offset + playlist.length) % playlist.length;
+    const item = playlist[index];
+    modal.querySelector('strong').textContent =
+      (index + 1) + ' / ' + playlist.length + '  ·  ' + item.getAttribute('aria-label');
+    player.src = item.dataset.clip || item.src;
+    if (!offset) player.currentTime = selected.currentTime;
+    player.play().catch(() => {});
+  }
+  player.muted = selected.muted;
+  previous.hidden = next.hidden = playlist.length < 2;
+  previous.onclick = () => show(-1);
+  next.onclick = () => show(1);
+  close.onclick = () => modal.close();
+  modal.onkeydown = event => {
+    if (event.key === 'Escape') modal.close();
+    if (event.target.matches('input')) return;
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      event.preventDefault();
+      show(event.key === 'ArrowLeft' ? -1 : 1);
+    }
+  };
+  modal.onclose = () => {
+    player.pause();
+    player.removeAttribute('src');
+    player.load();
+    if (document.fullscreenElement === screen) document.exitFullscreen().catch(() => {});
+    modal.remove();
+    resume.filter(item => item.hasAttribute('src')).forEach(item => item.play().catch(() => {}));
+  };
+  modal.showModal();
+  show(0);
+  enterFullscreen(screen, modal);
+}
+
+function enterFullscreen(screen, modal) {
+  // The viewport-sized dialog also works on phones without element fullscreen.
+  screen.requestFullscreen?.().then(() => {
+    screen.onfullscreenchange = () => {
+      if (!document.fullscreenElement && modal.open) modal.close();
+    };
+  }).catch(() => {});
+}
+
 function appendMedia(article, entry, media, images = media.gallery) {
   const videos = entry.kind === 'video' ? [entry] : (media.videos ?? []);
-  const squareLoops = media.videoLayout === 'square-loops';
+  const tiles = media.videoLayout === 'tile-loops';
+  const loops = ['square-loops', 'pair-loops', 'trio-loops', 'tile-loops'].includes(media.videoLayout);
   const pairedClips = entry.section === 'unity' && videos.length > 2;
-  const videoGroup = pairedClips || squareLoops ? element('div') : article;
+  const videoGroup = pairedClips || loops ? element('div') : article;
   if (videoGroup !== article) {
-    videoGroup.className = squareLoops ? 'location-loops' : 'unity-videos';
+    videoGroup.className = loops ? 'location-loops ' + media.videoLayout : 'unity-videos';
     if (media.fit === 'contain') videoGroup.classList.add('show-full-frame');
     article.append(videoGroup);
   }
   for (const clip of videos) {
-    const player = pairedClips ? element('div') : videoGroup;
-    if (pairedClips) videoGroup.append(player);
-    if (entry.kind !== 'video' && !squareLoops) player.append(element('h4', clip.title));
+    const player = tiles ? element('figure') : pairedClips ? element('div') : videoGroup;
+    if (player !== videoGroup) videoGroup.append(player);
+    if (entry.kind !== 'video' && !loops) player.append(element('h4', clip.title));
     const video = element('video');
     if (clip.src.endsWith('.m3u8') && !video.canPlayType('application/vnd.apple.mpegurl')) {
       import('./vendor/hls-1.6.13/dist/hls.light.mjs').then(({default: Hls}) => {
@@ -281,15 +500,19 @@ function appendMedia(article, entry, media, images = media.gallery) {
         const hls = new Hls({autoStartLoad: false, backBufferLength: 20});
         hls.loadSource(clip.src);
         hls.attachMedia(video);
-        video.addEventListener('play', () => hls.startLoad(), {once: true});
+        if (!video.paused) hls.startLoad();
+        else video.addEventListener('play', () => hls.startLoad(), {once: true});
       }).catch(() => video.replaceWith(element('p', 'This browser cannot play the video.')));
+    } else if (tiles) {
+      video.dataset.clip = clip.src;
+      nearbyTiles.observe(video);
     } else {
       video.src = clip.src;
     }
     video.preload = 'metadata';
     video.controls = true;
     video.playsInline = true;
-    if (squareLoops) {
+    if (loops || media.loop) {
       video.muted = true;
       video.defaultMuted = true;
       video.loop = true;
@@ -297,7 +520,9 @@ function appendMedia(article, entry, media, images = media.gallery) {
     }
     if (clip.poster) video.poster = clip.poster;
     video.setAttribute('aria-label', clip.title);
-    player.append(video);
+    const centerPlay = ['unity', 'unreal'].includes(entry.section) && !video.autoplay;
+    player.append(clipFrame(video, entry.section === 'devlog' ? article : null, tiles, centerPlay));
+    if (tiles) player.append(element('figcaption', clip.title.replace(/([a-z])([A-Z])/g, '$1 $2')));
   }
   if (images?.length) {
     let gallery;
@@ -315,12 +540,12 @@ function appendMedia(article, entry, media, images = media.gallery) {
 
 let studiesReady;
 if (document.querySelector('.study-grid')) {
-  const {loadStudies} = await import('./studies.js');
-  studiesReady = loadStudies(imageButton);
+  const {loadStudies} = await import('./studies.js?v=1224-6');
+  studiesReady = loadStudies(imageButton, clipFrame);
 }
 
 try {
-  const response = await fetch('./portfolio.json?v=rpg-review');
+  const response = await fetch('./portfolio.json?v=1224-6');
   if (!response.ok) throw new Error('Content unavailable.');
   const entries = await response.json();
   const byId = new Map(entries.map(entry => [entry.id, entry]));

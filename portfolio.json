@@ -1,5 +1,413 @@
 [
   {
+  "id": 31,
+  "section": "devlog",
+  "kind": "text",
+  "title": "Animating Bob by hand and with AI",
+  "created": "2026-12-24",
+  "blocks": [
+    {
+      "body": "So, I made my own hand-crafted versions of animations for my Raccoon, the one with no AI involvement."
+    },
+    {
+      "body": "So far these are Strafe Left, Strafe Right and Walk Backwards."
+    },
+    {
+      "videos": [
+        {
+          "title": "StrafeLeft",
+          "src": "media/bob-2026-12-24/StrafeLeft.mp4"
+        },
+        {
+          "title": "StrafeRight",
+          "src": "media/bob-2026-12-24/StrafeRight.mp4"
+        },
+        {
+          "title": "WalkBackWards",
+          "src": "media/bob-2026-12-24/WalkBackWards.mp4"
+        }
+      ],
+      "videoLayout": "trio-loops",
+      "fit": "contain"
+    },
+    {
+      "body": "I also fixed a visual problem where the jacket mesh was deforming badly. I fixed it with tips from AI. I asked it to connect via MCP to the exact file I was working in myself, but I didn't allow it to make any changes, only to give advice and check my work. I really liked this approach: the AI sees everything precisely and gives good advice and feedback, while I do all the actions myself. It's like having a live teacher )"
+    },
+    {
+      "body": "I also added these new animations to Unity and hooked them up. I haven't made manual animations for diagonal walking (forward and backward, left and right) yet. The Blend Tree in Unity blends the existing ones reasonably well, so I'll leave it like that for now."
+    },
+    {
+      "loop": true,
+      "videos": [
+        {
+          "title": "AnimRaccon",
+          "src": "media/bob-2026-12-24/AnimRaccon.mp4"
+        }
+      ]
+    },
+    {
+      "body": "My plans for Bob_Manual.fbx:"
+    },
+    {
+      "orderedList": [
+        "Try once more to fix or redo the Walk animation.",
+        "Fix or redo the Walk Backwards animation (I don't really like it).",
+        "Make animations of looking around to the left and right, with a kind of stepping in place, for when no movement keys are pressed.",
+        "Take a break from animation to practise sculpting and modeling, so I can finally make a proper face for the Raccoon and maybe fix up the model (get it ready for texturing).",
+        "Make a texture."
+      ]
+    },
+    {
+      "body": "Astra 6.3, on the other hand, does much better and faster work on animation, sculpting, modeling and texturing if you give it the task properly, and the results are quite decent. First, you can see this in my previous post, where in just a couple of prompts and at a small token cost, Astra 6.3 refined the head on my original Bob_Manual.fbx model, fixed up the model, made a fairly decent texture, and created Idle, Walk, Walk Backwards and Strafe animations in all directions, including diagonals, as well as look-around animations with stepping in place. The AI also added all of this to Unity and set it up, with the bonus that the head bone also moves when you look up or down (done with a script, not animations). And now I've generated a whole bunch of animations, also cheaply in terms of tokens and of pretty good quality."
+    },
+    {
+      "videoLayout": "tile-loops",
+      "videos": [
+        {
+          "title": "ClawLeft",
+          "src": "media/bob-2026-12-24/ClawLeft.mp4"
+        },
+        {
+          "title": "ClawRight",
+          "src": "media/bob-2026-12-24/ClawRight.mp4"
+        },
+        {
+          "title": "RollForward",
+          "src": "media/bob-2026-12-24/RollForward.mp4"
+        },
+        {
+          "title": "Sprint",
+          "src": "media/bob-2026-12-24/Sprint.mp4"
+        },
+        {
+          "title": "Bite Foot Left",
+          "src": "media/bob-2026-12-24/Bite_Foot_Left.mp4"
+        },
+        {
+          "title": "Bite Foot Right",
+          "src": "media/bob-2026-12-24/Bite_Foot_Right.mp4"
+        },
+        {
+          "title": "Claw Double",
+          "src": "media/bob-2026-12-24/Claw_Double.mp4"
+        },
+        {
+          "title": "Crouch Enter",
+          "src": "media/bob-2026-12-24/Crouch_Enter.mp4"
+        },
+        {
+          "title": "Crouch Exit",
+          "src": "media/bob-2026-12-24/Crouch_Exit.mp4"
+        },
+        {
+          "title": "Crouch Idle",
+          "src": "media/bob-2026-12-24/Crouch_Idle.mp4"
+        },
+        {
+          "title": "Dash Back",
+          "src": "media/bob-2026-12-24/Dash_Back.mp4"
+        },
+        {
+          "title": "Dash BackLeft",
+          "src": "media/bob-2026-12-24/Dash_BackLeft.mp4"
+        },
+        {
+          "title": "Dash BackRight",
+          "src": "media/bob-2026-12-24/Dash_BackRight.mp4"
+        },
+        {
+          "title": "Dash Forward",
+          "src": "media/bob-2026-12-24/Dash_Forward.mp4"
+        },
+        {
+          "title": "Dash ForwardLeft",
+          "src": "media/bob-2026-12-24/Dash_ForwardLeft.mp4"
+        },
+        {
+          "title": "Dash ForwardRight",
+          "src": "media/bob-2026-12-24/Dash_ForwardRight.mp4"
+        },
+        {
+          "title": "Dash Left",
+          "src": "media/bob-2026-12-24/Dash_Left.mp4"
+        },
+        {
+          "title": "Dash Right",
+          "src": "media/bob-2026-12-24/Dash_Right.mp4"
+        },
+        {
+          "title": "Death LastStand",
+          "src": "media/bob-2026-12-24/Death_LastStand.mp4"
+        },
+        {
+          "title": "Hit Front",
+          "src": "media/bob-2026-12-24/Hit_Front.mp4"
+        },
+        {
+          "title": "Hit Side",
+          "src": "media/bob-2026-12-24/Hit_Side.mp4"
+        },
+        {
+          "title": "Jump Freefall",
+          "src": "media/bob-2026-12-24/Jump_Freefall.mp4"
+        },
+        {
+          "title": "Jump Full",
+          "src": "media/bob-2026-12-24/Jump_Full.mp4"
+        },
+        {
+          "title": "Jump HeroLand",
+          "src": "media/bob-2026-12-24/Jump_HeroLand.mp4"
+        },
+        {
+          "title": "Jump Land",
+          "src": "media/bob-2026-12-24/Jump_Land.mp4"
+        },
+        {
+          "title": "Jump Takeoff",
+          "src": "media/bob-2026-12-24/Jump_Takeoff.mp4"
+        },
+        {
+          "title": "Pickup High",
+          "src": "media/bob-2026-12-24/Pickup_High.mp4"
+        },
+        {
+          "title": "Pickup Low",
+          "src": "media/bob-2026-12-24/Pickup_Low.mp4"
+        },
+        {
+          "title": "Pickup Mid",
+          "src": "media/bob-2026-12-24/Pickup_Mid.mp4"
+        },
+        {
+          "title": "Roll Back",
+          "src": "media/bob-2026-12-24/Roll_Back.mp4"
+        },
+        {
+          "title": "Roll BackLeft",
+          "src": "media/bob-2026-12-24/Roll_BackLeft.mp4"
+        },
+        {
+          "title": "Roll BackRight",
+          "src": "media/bob-2026-12-24/Roll_BackRight.mp4"
+        },
+        {
+          "title": "Roll ForwardLeft",
+          "src": "media/bob-2026-12-24/Roll_ForwardLeft.mp4"
+        },
+        {
+          "title": "Roll ForwardRight",
+          "src": "media/bob-2026-12-24/Roll_ForwardRight.mp4"
+        },
+        {
+          "title": "Roll Left",
+          "src": "media/bob-2026-12-24/Roll_Left.mp4"
+        },
+        {
+          "title": "Roll Right",
+          "src": "media/bob-2026-12-24/Roll_Right.mp4"
+        },
+        {
+          "title": "Run Forward",
+          "src": "media/bob-2026-12-24/Run_Forward.mp4"
+        },
+        {
+          "title": "Run Forward Left",
+          "src": "media/bob-2026-12-24/Run_ForwardLeft.mp4"
+        },
+        {
+          "title": "Run Left",
+          "src": "media/bob-2026-12-24/Run_Left.mp4"
+        },
+        {
+          "title": "Run Back Left",
+          "src": "media/bob-2026-12-24/Run_BackLeft.mp4"
+        },
+        {
+          "title": "Run Back",
+          "src": "media/bob-2026-12-24/Run_Back.mp4"
+        },
+        {
+          "title": "Run Back Right",
+          "src": "media/bob-2026-12-24/Run_BackRight.mp4"
+        },
+        {
+          "title": "Run Right",
+          "src": "media/bob-2026-12-24/Run_Right.mp4"
+        },
+        {
+          "title": "Run Forward Right",
+          "src": "media/bob-2026-12-24/Run_ForwardRight.mp4"
+        },
+        {
+          "title": "Crouch Forward",
+          "src": "media/bob-2026-12-24/Crouch_Forward.mp4"
+        },
+        {
+          "title": "Crouch Forward Left",
+          "src": "media/bob-2026-12-24/Crouch_ForwardLeft.mp4"
+        },
+        {
+          "title": "Crouch Left",
+          "src": "media/bob-2026-12-24/Crouch_Left.mp4"
+        },
+        {
+          "title": "Crouch Back Left",
+          "src": "media/bob-2026-12-24/Crouch_BackLeft.mp4"
+        },
+        {
+          "title": "Crouch Back",
+          "src": "media/bob-2026-12-24/Crouch_Back.mp4"
+        },
+        {
+          "title": "Crouch Back Right",
+          "src": "media/bob-2026-12-24/Crouch_BackRight.mp4"
+        },
+        {
+          "title": "Crouch Right",
+          "src": "media/bob-2026-12-24/Crouch_Right.mp4"
+        },
+        {
+          "title": "Crouch Forward Right",
+          "src": "media/bob-2026-12-24/Crouch_ForwardRight.mp4"
+        },
+        {
+          "title": "Stomp Left",
+          "src": "media/bob-2026-12-24/Stomp_Left.mp4"
+        },
+        {
+          "title": "Stomp Right",
+          "src": "media/bob-2026-12-24/Stomp_Right.mp4"
+        },
+        {
+          "title": "Guard Raise",
+          "src": "media/bob-2026-12-24/Guard_Raise.mp4"
+        },
+        {
+          "title": "Guard Hold",
+          "src": "media/bob-2026-12-24/Guard_Hold.mp4"
+        },
+        {
+          "title": "Guard Lower",
+          "src": "media/bob-2026-12-24/Guard_Lower.mp4"
+        },
+        {
+          "title": "Shield Raise",
+          "src": "media/bob-2026-12-24/Shield_Raise.mp4"
+        },
+        {
+          "title": "Shield Hold",
+          "src": "media/bob-2026-12-24/Shield_Hold.mp4"
+        },
+        {
+          "title": "Shield Lower",
+          "src": "media/bob-2026-12-24/Shield_Lower.mp4"
+        },
+        {
+          "title": "Punch Charge",
+          "src": "media/bob-2026-12-24/Punch_Charge.mp4"
+        },
+        {
+          "title": "Punch Hold",
+          "src": "media/bob-2026-12-24/Punch_Hold.mp4"
+        },
+        {
+          "title": "Punch Release",
+          "src": "media/bob-2026-12-24/Punch_Release.mp4"
+        },
+        {
+          "title": "Punch Quick",
+          "src": "media/bob-2026-12-24/Punch_Quick.mp4"
+        },
+        {
+          "title": "Tree Grab",
+          "src": "media/bob-2026-12-24/Tree_Grab.mp4"
+        },
+        {
+          "title": "Tree Dismount",
+          "src": "media/bob-2026-12-24/Tree_Dismount.mp4"
+        },
+        {
+          "title": "Tree Grip",
+          "src": "media/bob-2026-12-24/Tree_Grip.mp4"
+        },
+        {
+          "title": "Tree Climb",
+          "src": "media/bob-2026-12-24/Tree_Climb.mp4"
+        },
+        {
+          "title": "Tree Climb Cartoon",
+          "src": "media/bob-2026-12-24/Tree_Climb_Cartoon.mp4"
+        },
+        {
+          "title": "Tree Descend",
+          "src": "media/bob-2026-12-24/Tree_Descend.mp4"
+        },
+        {
+          "title": "Branch Balance",
+          "src": "media/bob-2026-12-24/Branch_Balance.mp4"
+        },
+        {
+          "title": "Branch Walk",
+          "src": "media/bob-2026-12-24/Branch_Walk.mp4"
+        },
+        {
+          "title": "Branch Run",
+          "src": "media/bob-2026-12-24/Branch_Run.mp4"
+        },
+        {
+          "title": "Branch Hang",
+          "src": "media/bob-2026-12-24/Branch_Hang.mp4"
+        },
+        {
+          "title": "Branch Pull Up",
+          "src": "media/bob-2026-12-24/Branch_PullUp.mp4"
+        },
+        {
+          "title": "Tree To Branch Left",
+          "src": "media/bob-2026-12-24/Tree_To_Branch_Left.mp4"
+        },
+        {
+          "title": "Tree To Branch Right",
+          "src": "media/bob-2026-12-24/Tree_To_Branch_Right.mp4"
+        },
+        {
+          "title": "Branch Leap",
+          "src": "media/bob-2026-12-24/Branch_Leap.mp4"
+        },
+        {
+          "title": "Branch Leap Left",
+          "src": "media/bob-2026-12-24/Branch_Leap_Left.mp4"
+        },
+        {
+          "title": "Branch Leap Right",
+          "src": "media/bob-2026-12-24/Branch_Leap_Right.mp4"
+        },
+        {
+          "title": "Branch To Trunk",
+          "src": "media/bob-2026-12-24/Branch_To_Trunk.mp4"
+        },
+        {
+          "title": "Tree To Tree",
+          "src": "media/bob-2026-12-24/Tree_To_Tree.mp4"
+        },
+        {
+          "title": "Branch Drop",
+          "src": "media/bob-2026-12-24/Branch_Drop.mp4"
+        },
+        {
+          "title": "Branch Dive Claw",
+          "src": "media/bob-2026-12-24/Branch_Dive_Claw.mp4"
+        }
+      ]
+    },
+    {
+      "body": "My free ChatGPT trial ends on January 2, and I still haven't gotten rich ;D so I'm planning to focus on learning, so that I can do everything needed to create a game by hand, on my own."
+    }
+  ]
+},
+
+  {
     "id": 22,
     "section": "devlog",
     "kind": "text",
@@ -732,7 +1140,7 @@
     "kind": "code",
     "title": "PlayerMovement.cs",
     "description": "",
-    "body": "using UnityEngine;\r\nusing UnityEngine.InputSystem;\r\n\r\npublic class PlayerMovement : MonoBehaviour\r\n{\r\n    public Animator animator;\r\n\r\n    [Header(\"Turn In Place Settings\")]\r\n    [Tooltip(\"Sensitivity threshold for turning in place\")]\r\n    public float turnSensitivity = 0.1f;\r\n    [Tooltip(\"Smoothing speed for turns (5-8 is optimal)\")]\r\n    public float turnSmoothness = 6.0f;\r\n    private float currentTurn = 0f;\r\n\r\n    [Header(\"Movement\")]\r\n    [SerializeField] private float moveSpeed = 1.8f;\r\n    [SerializeField] private float rotationSpeed = 12f;\r\n    [SerializeField] [Range(0f, 1f)] private float airControl = 0.8f;\r\n\r\n    [Header(\"Sprint\")]\r\n    [SerializeField] private float stamina = 100f;\r\n    [SerializeField] private float maxStamina = 100f;\r\n    [SerializeField] private float sprintSpeedMultiplier = 1.5f;\r\n    [SerializeField] private float staminaDrainPercent = 10f;\r\n    [SerializeField] private float staminaDrainInterval = 1.5f;\r\n\r\n    [Header(\"Gravity\")]\r\n    [SerializeField] private float gravity = -20f;\r\n\r\n    [Header(\"Jump\")]\r\n    [SerializeField] private float jumpHeight = 1.4f;\r\n    [SerializeField] private float coyoteTime = 0.12f;\r\n    [SerializeField] private float jumpBufferTime = 0.12f;\r\n    [SerializeField] private float groundedLockTime = 0.15f;\r\n    [SerializeField] private float groundedStickTime = 0.08f;\r\n    [SerializeField] private float landMoveLockTime = 0.1f;\r\n\r\n    [Header(\"Camera\")]\r\n    [SerializeField] private Transform cameraTransform;\r\n\r\n    private CharacterController characterController;\r\n    private InputAction moveAction;\r\n    private InputAction lookAction;\r\n    private InputAction jumpAction;\r\n    private InputAction sprintAction;\r\n\r\n    private float verticalVelocity;\r\n    private float coyoteTimer;\r\n    private float jumpBufferTimer;\r\n    private float groundedLockTimer;\r\n    private float groundedStickTimer;\r\n    private float landMoveLockTimer;\r\n    private float staminaDrainTimer;\r\n    private bool wasGrounded = true;\r\n\r\n    public bool IsGrounded { get; private set; }\r\n    public float VerticalVelocity => verticalVelocity;\r\n    public bool IsLandLocked => landMoveLockTimer > 0f;\r\n    public bool IsSprinting { get; private set; }\r\n    public float Stamina => stamina;\r\n\r\n    private void Awake()\r\n    {\r\n        characterController = GetComponent<CharacterController>();\r\n        stamina = maxStamina;\r\n\r\n        if (InputSystem.actions != null)\r\n        {\r\n            moveAction = InputSystem.actions.FindAction(\"Move\");\r\n            lookAction = InputSystem.actions.FindAction(\"Look\");\r\n            jumpAction = InputSystem.actions.FindAction(\"Jump\");\r\n            sprintAction = InputSystem.actions.FindAction(\"Sprint\");\r\n        }\r\n    }\r\n\r\n    private void Update()\r\n    {\r\n        UpdateSprint();\r\n\r\n        Vector3 horizontal = GetHorizontalMovement();\r\n        FaceCameraDirection();\r\n        ApplyVerticalMotion();\r\n\r\n        characterController.Move((horizontal + Vector3.up * verticalVelocity) * Time.deltaTime);\r\n\r\n        RefreshGrounded();\r\n        HandleTurnInPlace();\r\n        UpdateJumpAnimator();\r\n    }\r\n\r\n    private void UpdateSprint()\r\n    {\r\n        bool wantsSprint = sprintAction != null && sprintAction.IsPressed();\r\n        bool hasMoveInput = moveAction != null && moveAction.ReadValue<Vector2>().sqrMagnitude > 0.01f;\r\n\r\n        IsSprinting = wantsSprint && hasMoveInput && !IsLandLocked && stamina > 0f;\r\n\r\n        if (!IsSprinting)\r\n        {\r\n            staminaDrainTimer = 0f;\r\n            return;\r\n        }\r\n\r\n        staminaDrainTimer += Time.deltaTime;\r\n        if (staminaDrainTimer < staminaDrainInterval)\r\n            return;\r\n\r\n        staminaDrainTimer = 0f;\r\n        stamina = Mathf.Max(0f, stamina - maxStamina * (staminaDrainPercent / 100f));\r\n\r\n        if (stamina <= 0f)\r\n            IsSprinting = false;\r\n    }\r\n\r\n    private void HandleTurnInPlace()\r\n    {\r\n        float rawMouseX = 0f;\r\n        if (lookAction != null)\r\n        {\r\n            rawMouseX = lookAction.ReadValue<Vector2>().x;\r\n        }\r\n\r\n        Vector2 moveInput = moveAction != null ? moveAction.ReadValue<Vector2>() : Vector2.zero;\r\n        float currentSpeed = IsLandLocked ? 0f : moveInput.sqrMagnitude;\r\n\r\n        float targetTurn = 0f;\r\n\r\n        if (IsGrounded && !IsLandLocked && currentSpeed < 0.01f && Mathf.Abs(rawMouseX) > turnSensitivity)\r\n        {\r\n            targetTurn = Mathf.Sign(rawMouseX);\r\n        }\r\n\r\n        currentTurn = Mathf.Lerp(currentTurn, targetTurn, Time.deltaTime * turnSmoothness);\r\n\r\n        if (animator != null)\r\n        {\r\n            animator.SetFloat(\"Turn\", currentTurn);\r\n            animator.SetFloat(\"Speed\", currentSpeed);\r\n        }\r\n    }\r\n\r\n    private Vector3 GetHorizontalMovement()\r\n    {\r\n        if (moveAction == null)\r\n            return Vector3.zero;\r\n\r\n        if (IsLandLocked)\r\n            return Vector3.zero;\r\n\r\n        Vector2 input = moveAction.ReadValue<Vector2>();\r\n        if (input.sqrMagnitude < 0.01f)\r\n            return Vector3.zero;\r\n\r\n        if (cameraTransform == null)\r\n            return Vector3.zero;\r\n\r\n        Vector3 cameraForward = cameraTransform.forward;\r\n        Vector3 cameraRight = cameraTransform.right;\r\n        cameraForward.y = 0f;\r\n        cameraRight.y = 0f;\r\n        cameraForward.Normalize();\r\n        cameraRight.Normalize();\r\n\r\n        Vector3 moveDirection = cameraForward * input.y + cameraRight * input.x;\r\n        moveDirection.Normalize();\r\n\r\n        float speed = IsGrounded ? moveSpeed : moveSpeed * airControl;\r\n        if (IsSprinting)\r\n            speed *= sprintSpeedMultiplier;\r\n\r\n        return moveDirection * speed;\r\n    }\r\n\r\n    private void FaceCameraDirection()\r\n    {\r\n        if (cameraTransform == null)\r\n            return;\r\n\r\n        Vector3 lookDirection = cameraTransform.forward;\r\n        lookDirection.y = 0f;\r\n\r\n        if (lookDirection.sqrMagnitude < 0.001f)\r\n            return;\r\n\r\n        Quaternion targetRotation = Quaternion.LookRotation(lookDirection.normalized);\r\n\r\n        transform.rotation = Quaternion.Slerp(\r\n            transform.rotation,\r\n            targetRotation,\r\n            rotationSpeed * Time.deltaTime\r\n        );\r\n    }\r\n\r\n    private void ApplyVerticalMotion()\r\n    {\r\n        if (jumpAction != null && jumpAction.WasPressedThisFrame())\r\n            jumpBufferTimer = jumpBufferTime;\r\n\r\n        bool controllerGrounded = characterController.isGrounded && groundedLockTimer <= 0f;\r\n\r\n        if (controllerGrounded)\r\n            coyoteTimer = coyoteTime;\r\n\r\n        if (controllerGrounded && verticalVelocity < 0f)\r\n            verticalVelocity = -2f;\r\n\r\n        if (coyoteTimer > 0f && jumpBufferTimer > 0f)\r\n        {\r\n            verticalVelocity = Mathf.Sqrt(Mathf.Abs(jumpHeight * -2f * gravity));\r\n            jumpBufferTimer = 0f;\r\n            coyoteTimer = 0f;\r\n            groundedLockTimer = groundedLockTime;\r\n\r\n            if (animator != null)\r\n                animator.SetTrigger(\"Jump\");\r\n\r\n            landMoveLockTimer = 0f;\r\n        }\r\n\r\n        verticalVelocity += gravity * Time.deltaTime;\r\n\r\n        coyoteTimer -= Time.deltaTime;\r\n        jumpBufferTimer -= Time.deltaTime;\r\n        groundedLockTimer -= Time.deltaTime;\r\n        landMoveLockTimer -= Time.deltaTime;\r\n    }\r\n\r\n    private void RefreshGrounded()\r\n    {\r\n        if (characterController.isGrounded)\r\n            groundedStickTimer = groundedStickTime;\r\n        else\r\n            groundedStickTimer -= Time.deltaTime;\r\n\r\n        IsGrounded = groundedLockTimer <= 0f &&\r\n                     (characterController.isGrounded || groundedStickTimer > 0f);\r\n\r\n        if (IsGrounded && !wasGrounded)\r\n            landMoveLockTimer = landMoveLockTime;\r\n\r\n        wasGrounded = IsGrounded;\r\n    }\r\n\r\n    private void UpdateJumpAnimator()\r\n    {\r\n        if (animator == null)\r\n            return;\r\n\r\n        animator.SetBool(\"IsGrounded\", IsGrounded);\r\n        animator.SetFloat(\"VerticalVelocity\", verticalVelocity);\r\n    }\r\n}\r\n"
+    "body": "using UnityEngine;\r\nusing UnityEngine.UI;\r\nusing UnityEngine.InputSystem;\r\n\r\npublic class PlayerMovement : MonoBehaviour\r\n{\r\n    public Animator animator;\r\n\r\n    [Header(\"Turn In Place Settings\")]\r\n    [Tooltip(\"Minimum yaw speed in degrees per second\")]\r\n    public float turnSpeedThreshold = 10f;\r\n    [Tooltip(\"Smoothing speed for turns (5-8 is optimal)\")]\r\n    public float turnSmoothness = 6.0f;\r\n    private float currentTurn;\r\n    private float turnDirection;\r\n    private float turnHold;\r\n\r\n    [Header(\"Movement\")]\r\n    [SerializeField] private float moveSpeed = 1.02f;\r\n    [SerializeField] private float backwardSpeed = 0.795f;\r\n    [SerializeField] private float strafeSpeed = 0.66f;\r\n    [SerializeField] private float forwardDiagonalSpeed = 0.84f;\r\n    [SerializeField] private float backwardDiagonalSpeed = 0.72f;\r\n    [SerializeField] private float rotationSpeed = 12f;\r\n    [SerializeField][Range(0f, 1f)] private float airControl = 0.8f;\r\n\r\n    [Header(\"Sprint\")]\r\n    [SerializeField] private float stamina = 100f;\r\n    [SerializeField] private float maxStamina = 100f;\r\n    [SerializeField] private float sprintSpeedMultiplier = 2f;\r\n    [SerializeField] private float staminaDrainRate = 10f;\r\n    [SerializeField] private float staminaRegenRate = 5f;\r\n    [SerializeField] private float staminaRegenDelay = 1.0f;\r\n    [SerializeField] private float minStaminaToSprint = 20f;\r\n    [SerializeField] private float regenCooldownTimer;\r\n    [SerializeField] private bool isExhausted;\r\n    [SerializeField] public Image Bar;\r\n\r\n    [Header(\"Gravity\")]\r\n    [SerializeField] private float gravity = -20f;\r\n\r\n    [Header(\"Jump\")]\r\n    [SerializeField] private float jumpHeight = 1.4f;\r\n    [SerializeField] private float coyoteTime = 0.12f;\r\n    [SerializeField] private float jumpBufferTime = 0.12f;\r\n    [SerializeField] private float groundedLockTime = 0.15f;\r\n    [SerializeField] private float groundedStickTime = 0.08f;\r\n    [SerializeField] private float landMoveLockTime = 0.1f;\r\n\r\n    [Header(\"Camera\")]\r\n    [SerializeField] private Transform cameraTransform;\r\n\r\n    private CharacterController characterController;\r\n    private InputAction moveAction;\r\n    private InputAction jumpAction;\r\n    private InputAction sprintAction;\r\n\r\n    private float verticalVelocity;\r\n    private float coyoteTimer;\r\n    private float jumpBufferTimer;\r\n    private float groundedLockTimer;\r\n    private float groundedStickTimer;\r\n    private float landMoveLockTimer;\r\n    private float staminaDrainTimer;\r\n    private bool wasGrounded = true;\r\n\r\n    public bool IsGrounded { get; private set; }\r\n    public float VerticalVelocity => verticalVelocity;\r\n    public bool IsLandLocked => landMoveLockTimer > 0f;\r\n    public float SprintMultiplier => sprintSpeedMultiplier;\r\n    public bool IsSprinting { get; private set; }\r\n    public float Stamina => stamina;\r\n\r\n    private void Awake()\r\n    {\r\n        characterController = GetComponent<CharacterController>();\r\n        stamina = maxStamina;\r\n        UpdateStaminaBar();\r\n\r\n        if (InputSystem.actions != null)\r\n        {\r\n            moveAction = InputSystem.actions.FindAction(\"Move\");\r\n            jumpAction = InputSystem.actions.FindAction(\"Jump\");\r\n            sprintAction = InputSystem.actions.FindAction(\"Sprint\");\r\n        }\r\n    }\r\n\r\n    private void Update()\r\n    {\r\n        UpdateSprint();\r\n\r\n        Vector3 horizontal = GetHorizontalMovement();\r\n        float previousYaw = transform.eulerAngles.y;\r\n        FaceCameraDirection();\r\n        ApplyVerticalMotion();\r\n\r\n        characterController.Move((horizontal + Vector3.up * verticalVelocity) * Time.deltaTime);\r\n\r\n        RefreshGrounded();\r\n        HandleTurnInPlace(Mathf.DeltaAngle(previousYaw, transform.eulerAngles.y));\r\n        UpdateJumpAnimator();\r\n    }\r\n\r\n    private void UpdateSprint()\r\n    {\r\n        bool wantsSprint = sprintAction != null && sprintAction.IsPressed();\r\n        bool hasMoveInput = moveAction != null && moveAction.ReadValue<Vector2>().sqrMagnitude > 0.01f;\r\n\r\n\r\n        bool canStartOrKeepSprint = !isExhausted && stamina > 0.01f;\r\n        IsSprinting = wantsSprint && hasMoveInput && !IsLandLocked && canStartOrKeepSprint;\r\n\r\n        if (IsSprinting)\r\n        {\r\n            stamina = Mathf.Max(0f, stamina - staminaDrainRate * Time.deltaTime);\r\n            regenCooldownTimer = staminaRegenDelay;\r\n\r\n            if (stamina <= 0.01f)\r\n            {\r\n                stamina = 0f;\r\n                isExhausted = true;\r\n                IsSprinting = false;\r\n            }\r\n        }\r\n        else\r\n        {\r\n            if (regenCooldownTimer > 0f)\r\n            {\r\n                regenCooldownTimer -= Time.deltaTime;\r\n            }\r\n            else if (stamina < maxStamina)\r\n            {\r\n                stamina = Mathf.Min(maxStamina, stamina + staminaRegenRate * Time.deltaTime);\r\n\r\n                if (isExhausted && stamina >= minStaminaToSprint)\r\n                    isExhausted = false;\r\n            }\r\n        }\r\n\r\n        UpdateStaminaBar();\r\n    }\r\n\r\n    private void UpdateStaminaBar()\r\n    {\r\n        if (Bar != null && maxStamina > 0f)\r\n            Bar.fillAmount = stamina / maxStamina;\r\n    }\r\n\r\n    private void HandleTurnInPlace(float yawDelta)\r\n    {\r\n        bool moving = moveAction != null && moveAction.ReadValue<Vector2>().sqrMagnitude > 0.01f;\r\n        if (!IsGrounded || IsLandLocked || moving)\r\n        {\r\n            turnHold = 0f;\r\n        }\r\n        else if (Mathf.Abs(yawDelta) > turnSpeedThreshold * Time.deltaTime)\r\n        {\r\n            turnDirection = Mathf.Sign(yawDelta);\r\n            turnHold = 0.12f;\r\n        }\r\n        else\r\n        {\r\n            turnHold -= Time.deltaTime;\r\n        }\r\n\r\n        float targetTurn = turnHold > 0f ? turnDirection : 0f;\r\n        currentTurn = Mathf.MoveTowards(currentTurn, targetTurn, Time.deltaTime * turnSmoothness);\r\n        if (animator != null)\r\n            animator.SetFloat(\"Turn\", currentTurn);\r\n    }\r\n\r\n    private Vector3 GetHorizontalMovement()\r\n    {\r\n        if (moveAction == null)\r\n            return Vector3.zero;\r\n\r\n        if (IsLandLocked)\r\n            return Vector3.zero;\r\n\r\n        Vector2 input = moveAction.ReadValue<Vector2>();\r\n        if (input.sqrMagnitude < 0.01f)\r\n            return Vector3.zero;\r\n\r\n        if (cameraTransform == null)\r\n            return Vector3.zero;\r\n\r\n        Vector3 cameraRight = cameraTransform.right;\r\n        Vector3 cameraForward = Vector3.Cross(cameraRight, Vector3.up);\r\n\r\n        Vector3 moveDirection = cameraForward * input.y + cameraRight * input.x;\r\n        moveDirection.Normalize();\r\n\r\n        float angle = Mathf.Atan2(Mathf.Abs(input.x), Mathf.Abs(input.y)) * Mathf.Rad2Deg;\r\n        float straight = input.y >= 0f ? moveSpeed : backwardSpeed;\r\n        float diagonal = input.y >= 0f ? forwardDiagonalSpeed : backwardDiagonalSpeed;\r\n        float speed = angle <= 45f\r\n            ? Mathf.Lerp(straight, diagonal, angle / 45f)\r\n            : Mathf.Lerp(diagonal, strafeSpeed, (angle - 45f) / 45f);\r\n        if (!IsGrounded)\r\n            speed *= airControl;\r\n        if (IsSprinting)\r\n            speed *= sprintSpeedMultiplier;\r\n\r\n        return moveDirection * speed;\r\n    }\r\n\r\n    private void FaceCameraDirection()\r\n    {\r\n        if (cameraTransform == null)\r\n            return;\r\n\r\n        Vector3 lookDirection = Vector3.Cross(cameraTransform.right, Vector3.up);\r\n\r\n        if (lookDirection.sqrMagnitude < 0.001f)\r\n            return;\r\n\r\n        Quaternion targetRotation = Quaternion.LookRotation(lookDirection.normalized);\r\n\r\n        transform.rotation = Quaternion.Slerp(\r\n            transform.rotation,\r\n            targetRotation,\r\n            rotationSpeed * Time.deltaTime\r\n        );\r\n    }\r\n\r\n    private void ApplyVerticalMotion()\r\n    {\r\n        if (jumpAction != null && jumpAction.WasPressedThisFrame())\r\n            jumpBufferTimer = jumpBufferTime;\r\n\r\n        bool controllerGrounded = characterController.isGrounded && groundedLockTimer <= 0f;\r\n\r\n        if (controllerGrounded)\r\n            coyoteTimer = coyoteTime;\r\n\r\n        if (controllerGrounded && verticalVelocity < 0f)\r\n            verticalVelocity = -2f;\r\n\r\n        if (coyoteTimer > 0f && jumpBufferTimer > 0f)\r\n        {\r\n            verticalVelocity = Mathf.Sqrt(Mathf.Abs(jumpHeight * -2f * gravity));\r\n            jumpBufferTimer = 0f;\r\n            coyoteTimer = 0f;\r\n            groundedLockTimer = groundedLockTime;\r\n\r\n            if (animator != null)\r\n                animator.SetTrigger(\"Jump\");\r\n\r\n            landMoveLockTimer = 0f;\r\n        }\r\n\r\n        verticalVelocity += gravity * Time.deltaTime;\r\n\r\n        coyoteTimer -= Time.deltaTime;\r\n        jumpBufferTimer -= Time.deltaTime;\r\n        groundedLockTimer -= Time.deltaTime;\r\n        landMoveLockTimer -= Time.deltaTime;\r\n    }\r\n\r\n    private void RefreshGrounded()\r\n    {\r\n        if (characterController.isGrounded)\r\n            groundedStickTimer = groundedStickTime;\r\n        else\r\n            groundedStickTimer -= Time.deltaTime;\r\n\r\n        IsGrounded = groundedLockTimer <= 0f &&\r\n                     (characterController.isGrounded || groundedStickTimer > 0f);\r\n\r\n        if (IsGrounded && !wasGrounded)\r\n            landMoveLockTimer = landMoveLockTime;\r\n\r\n        wasGrounded = IsGrounded;\r\n    }\r\n\r\n    private void UpdateJumpAnimator()\r\n    {\r\n        if (animator == null)\r\n            return;\r\n\r\n        animator.SetBool(\"IsGrounded\", IsGrounded);\r\n        animator.SetFloat(\"VerticalVelocity\", verticalVelocity);\r\n    }\r\n}"
   },
   {
     "id": 16,
@@ -740,7 +1148,23 @@
     "kind": "code",
     "title": "CameraFollow.cs",
     "description": "",
-    "body": "using UnityEngine;\r\nusing UnityEngine.InputSystem;\r\n\r\npublic class CameraFollow : MonoBehaviour\r\n{\r\n    [SerializeField] private Transform target;\r\n\r\n    [Header(\"Action Camera\")]\r\n    [SerializeField] private float distance = 4.2f;\r\n    [SerializeField] private float minDistance = 1.1f;\r\n    [SerializeField] private float maxDistance = 5.5f;\r\n    [SerializeField] private float zoomSensitivity = 0.8f;\r\n    [SerializeField] private float fieldOfView = 55f;\r\n\r\n    [Header(\"Orbit\")]\r\n    [SerializeField] private float mouseSensitivity = 0.12f;\r\n    [SerializeField] private float defaultPitch = 34f;\r\n    [Tooltip(\"Below / negative = you can look up toward the sky.\")]\r\n    [SerializeField] private float minPitch = -5f;\r\n    [Tooltip(\"More = you can look down more intensely at your feet and the floor.\")]\r\n    [SerializeField] private float maxPitch = 75f;\r\n    [SerializeField] private bool invertY;\r\n\r\n    [Header(\"Framing\")]\r\n    [SerializeField] private Vector3 lookAtOffset = new Vector3(-10f, 0.9f, 0f);\r\n    [SerializeField] private float shoulderOffset = 0.35f;\r\n    [Tooltip(\"How far the camera may leave the shoulder line. Negative side goes past the left shoulder.\")]\r\n    [SerializeField] private float maxLateralOffset = 1.25f;\r\n\r\n    [Header(\"Spring Arm / Collision\")]\r\n    [SerializeField] private float collisionBuffer = 0.2f;\r\n    [Tooltip(\"Closest the camera may come when a wall pushes it in. Zoom cannot stay behind that wall.\")]\r\n    [SerializeField] private float collisionMinDistance = 0.99f;\r\n    [SerializeField] private LayerMask collisionMask;\r\n    [SerializeField] private float collisionSmoothTime = 0.04f;\r\n    [Tooltip(\"How long the camera takes to slide off the shoulder line and back.\")]\r\n    [SerializeField] private float slideSmoothTime = 0.16f;\r\n\r\n    [Header(\"Smoothing\")]\r\n    [SerializeField] private float rotationSmoothTime = 0.05f;\r\n\r\n    public float Yaw => currentYaw;\r\n\r\n    private Camera playerCamera;\r\n    private InputAction lookAction;\r\n    private InputAction zoomAction;\r\n\r\n    private float yaw;\r\n    private float pitch;\r\n    private float desiredDistance;\r\n    private float currentYaw;\r\n    private float currentPitch;\r\n    private float currentDistance;\r\n    private float yawVelocity;\r\n    private float pitchVelocity;\r\n    private float distanceVelocity;\r\n    private float currentLateral;\r\n    private float lateralVelocity;\r\n    private Transform ignoreRoot;\r\n    private static readonly RaycastHit[] hitBuffer = new RaycastHit[16];\r\n\r\n    private void Awake()\r\n    {\r\n        playerCamera = GetComponent<Camera>();\r\n        lookAction = InputSystem.actions.FindAction(\"Look\");\r\n        zoomAction = InputSystem.actions.FindAction(\"Zoom\");\r\n\r\n        // If “Nothing” is still listed for LayerMask in the Inspector, we assume that all layers are needed.\r\n        if (collisionMask.value == 0)\r\n            collisionMask = ~0;\r\n\r\n        pitch = defaultPitch;\r\n        currentPitch = defaultPitch;\r\n        desiredDistance = distance;\r\n        currentDistance = distance;\r\n        currentLateral = shoulderOffset;\r\n    }\r\n\r\n    private void Start()\r\n    {\r\n        Cursor.lockState = CursorLockMode.Locked;\r\n        Cursor.visible = false;\r\n\r\n        if (playerCamera != null)\r\n        {\r\n            playerCamera.fieldOfView = fieldOfView;\r\n            playerCamera.nearClipPlane = 0.05f;\r\n        }\r\n\r\n        if (target == null)\r\n            return;\r\n\r\n        ignoreRoot = target.root;\r\n        yaw = target.eulerAngles.y;\r\n        currentYaw = yaw;\r\n    }\r\n\r\n    private void LateUpdate()\r\n    {\r\n        if (target == null)\r\n            return;\r\n\r\n        Vector2 lookInput = lookAction != null\r\n            ? lookAction.ReadValue<Vector2>()\r\n            : Vector2.zero;\r\n\r\n        yaw += lookInput.x * mouseSensitivity;\r\n\r\n        float pitchDelta = lookInput.y * mouseSensitivity;\r\n        pitch += invertY ? pitchDelta : -pitchDelta;\r\n        pitch = Mathf.Clamp(pitch, minPitch, maxPitch);\r\n\r\n        float zoomInput = ReadZoomInput();\r\n        if (Mathf.Abs(zoomInput) > 0.001f)\r\n        {\r\n            desiredDistance -= zoomInput * zoomSensitivity;\r\n            desiredDistance = Mathf.Clamp(desiredDistance, minDistance, maxDistance);\r\n        }\r\n\r\n        currentYaw = Mathf.SmoothDampAngle(\r\n            currentYaw,\r\n            yaw,\r\n            ref yawVelocity,\r\n            rotationSmoothTime\r\n        );\r\n\r\n        currentPitch = Mathf.SmoothDamp(\r\n            currentPitch,\r\n            pitch,\r\n            ref pitchVelocity,\r\n            rotationSmoothTime\r\n        );\r\n\r\n        Quaternion rotation = Quaternion.Euler(currentPitch, currentYaw, 0f);\r\n        Vector3 lookAtPoint = target.position + lookAtOffset;\r\n\r\n        float solvedLateral = shoulderOffset;\r\n        float solvedDistance = desiredDistance;\r\n        ResolveCameraCollision(lookAtPoint, rotation, ref solvedLateral, ref solvedDistance);\r\n\r\n        currentLateral = Mathf.SmoothDamp(\r\n            currentLateral,\r\n            solvedLateral,\r\n            ref lateralVelocity,\r\n            slideSmoothTime\r\n        );\r\n\r\n        currentDistance = Mathf.SmoothDamp(\r\n            currentDistance,\r\n            solvedDistance,\r\n            ref distanceVelocity,\r\n            solvedDistance < currentDistance ? collisionSmoothTime : slideSmoothTime\r\n        );\r\n\r\n        // The slide eases into place. If that halfway pose is still inside a wall, pull the distance now.\r\n        if (TryGetBlockingHit(lookAtPoint, rotation, currentLateral, currentDistance, out RaycastHit safetyHit, out float safetyLength))\r\n        {\r\n            float safeDistance = BoomDistanceAtHit(currentDistance, safetyHit.distance, safetyLength);\r\n            if (safeDistance < currentDistance)\r\n            {\r\n                currentDistance = safeDistance;\r\n                distanceVelocity = 0f;\r\n            }\r\n        }\r\n\r\n        Vector3 finalLocalOffset = new Vector3(currentLateral, 0f, -currentDistance);\r\n        transform.position = lookAtPoint + rotation * finalLocalOffset;\r\n        transform.rotation = rotation;\r\n    }\r\n\r\n    private void ResolveCameraCollision(Vector3 from, Quaternion rotation, ref float lateral, ref float distance)\r\n    {\r\n        const int attempts = 4;\r\n        Vector3 cameraRight = rotation * Vector3.right;\r\n        Vector3 cameraForward = rotation * Vector3.forward;\r\n\r\n        for (int i = 0; i < attempts; i++)\r\n        {\r\n            if (!TryGetBlockingHit(from, rotation, lateral, distance, out RaycastHit hit, out float rayLength))\r\n                return;\r\n\r\n            float pushRight = Vector3.Dot(hit.normal, cameraRight);\r\n            bool wallBesideCamera = Mathf.Abs(hit.normal.y) < 0.65f && Mathf.Abs(pushRight) > 0.2f;\r\n\r\n            if (wallBesideCamera)\r\n            {\r\n                float pushForward = Vector3.Dot(hit.normal, cameraForward);\r\n                float baseOffset = Vector3.Dot(from - hit.point, hit.normal);\r\n                float solved = (collisionBuffer - baseOffset + distance * pushForward) / pushRight;\r\n                float nextLateral = Mathf.Clamp(solved, -maxLateralOffset, maxLateralOffset);\r\n\r\n                if (Mathf.Abs(nextLateral - lateral) > 0.01f)\r\n                {\r\n                    lateral = nextLateral;\r\n                    continue;\r\n                }\r\n            }\r\n\r\n            distance = BoomDistanceAtHit(distance, hit.distance, rayLength);\r\n            return;\r\n        }\r\n    }\r\n\r\n    private float BoomDistanceAtHit(float boomDistance, float hitDistance, float rayLength)\r\n    {\r\n        float cleared = Mathf.Max(0f, hitDistance - collisionBuffer);\r\n        float alongBoom = boomDistance * (cleared / Mathf.Max(rayLength, 0.001f));\r\n        return Mathf.Max(collisionMinDistance, alongBoom);\r\n    }\r\n\r\n    private bool TryGetBlockingHit(\r\n        Vector3 from,\r\n        Quaternion rotation,\r\n        float lateral,\r\n        float distance,\r\n        out RaycastHit blocking,\r\n        out float rayLength)\r\n    {\r\n        blocking = default;\r\n        rayLength = 0f;\r\n        Vector3 desiredPosition = from + rotation * new Vector3(lateral, 0f, -distance);\r\n        Vector3 offset = desiredPosition - from;\r\n        rayLength = offset.magnitude;\r\n        if (rayLength < 0.001f)\r\n            return false;\r\n\r\n        int count = Physics.RaycastNonAlloc(\r\n            from,\r\n            offset / rayLength,\r\n            hitBuffer,\r\n            rayLength,\r\n            collisionMask,\r\n            QueryTriggerInteraction.Ignore\r\n        );\r\n\r\n        float nearest = float.MaxValue;\r\n        bool found = false;\r\n        for (int i = 0; i < count; i++)\r\n        {\r\n            RaycastHit hit = hitBuffer[i];\r\n            if (hit.collider == null || IsPlayerCollider(hit.transform) || hit.distance >= nearest)\r\n                continue;\r\n\r\n            nearest = hit.distance;\r\n            blocking = hit;\r\n            found = true;\r\n        }\r\n\r\n        return found;\r\n    }\r\n\r\n    private bool IsPlayerCollider(Transform hitTransform)\r\n    {\r\n        return ignoreRoot != null &&\r\n               (hitTransform == ignoreRoot || hitTransform.IsChildOf(ignoreRoot));\r\n    }\r\n\r\n    private float ReadZoomInput()\r\n    {\r\n        if (zoomAction != null)\r\n            return zoomAction.ReadValue<float>();\r\n\r\n        Mouse mouse = Mouse.current;\r\n        if (mouse == null)\r\n            return 0f;\r\n\r\n        return mouse.scroll.ReadValue().y / 8f;\r\n    }\r\n}\r\n"
+    "body": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class CameraFollow : MonoBehaviour\n{\n    [SerializeField] private Transform target;\n    [SerializeField, Range(1.4f, 4f)] private float followDistance = 2f;\n\n    private const float PivotHeight = 0.83f;\n    private const float DefaultPitch = 17f;\n    private const float MouseSensitivity = 0.12f;\n    private const float RotationSmoothTime = 0.05f;\n    private const float MaxLateralOffset = 1.25f;\n    private const float CollisionBuffer = 0.2f;\n    private const float SlideSmoothTime = 0.16f;\n\n    public float Yaw => currentYaw;\n    public float PitchFromDefault => currentPitch - DefaultPitch;\n\n    private InputAction lookAction;\n    private float yaw;\n    private float pitch;\n    private float currentYaw;\n    private float currentPitch;\n    private float currentDistance;\n    private float yawVelocity;\n    private float pitchVelocity;\n    private float distanceVelocity;\n    private float currentLateral;\n    private float lateralVelocity;\n    private Transform ignoreRoot;\n    private static readonly RaycastHit[] hitBuffer = new RaycastHit[16];\n\n    private void Awake()\n    {\n        lookAction = InputSystem.actions?.FindAction(\"Look\");\n        pitch = currentPitch = DefaultPitch;\n        currentDistance = followDistance;\n    }\n\n    private void Start()\n    {\n        Cursor.lockState = CursorLockMode.Locked;\n        Cursor.visible = false;\n\n        if (TryGetComponent(out Camera playerCamera))\n        {\n            playerCamera.fieldOfView = 55f;\n            playerCamera.nearClipPlane = 0.05f;\n        }\n\n        if (target == null)\n            return;\n\n        ignoreRoot = target.root;\n        yaw = target.eulerAngles.y;\n        currentYaw = yaw;\n    }\n\n    private void LateUpdate()\n    {\n        if (target == null)\n            return;\n\n        Vector2 lookInput = lookAction != null\n            ? lookAction.ReadValue<Vector2>()\n            : Vector2.zero;\n\n        yaw += lookInput.x * MouseSensitivity;\n        pitch = Mathf.Clamp(pitch - lookInput.y * MouseSensitivity, -89f, 89f);\n\n        currentYaw = Mathf.SmoothDampAngle(\n            currentYaw,\n            yaw,\n            ref yawVelocity,\n            RotationSmoothTime\n        );\n\n        currentPitch = Mathf.SmoothDamp(\n            currentPitch,\n            pitch,\n            ref pitchVelocity,\n            RotationSmoothTime\n        );\n\n        // Keep the boom above the ground while the lens continues toward the sky.\n        float lowestBoomPitch = -Mathf.Asin((PivotHeight - 0.32f) / followDistance) * Mathf.Rad2Deg;\n        Quaternion rotation = Quaternion.Euler(Mathf.Max(currentPitch, lowestBoomPitch), currentYaw, 0f);\n        Vector3 lookAtPoint = target.position + Vector3.up * PivotHeight;\n\n        float solvedLateral = 0f;\n        float solvedDistance = followDistance;\n        ResolveCameraCollision(lookAtPoint, rotation, ref solvedLateral, ref solvedDistance);\n\n        currentLateral = Mathf.SmoothDamp(\n            currentLateral,\n            solvedLateral,\n            ref lateralVelocity,\n            SlideSmoothTime\n        );\n\n        currentDistance = Mathf.SmoothDamp(\n            currentDistance,\n            solvedDistance,\n            ref distanceVelocity,\n            solvedDistance < currentDistance ? 0.04f : SlideSmoothTime\n        );\n\n        // The slide eases into place. If that halfway pose is still inside a wall, pull the distance now.\n        if (TryGetBlockingHit(lookAtPoint, rotation, currentLateral, currentDistance, out RaycastHit safetyHit, out float safetyLength))\n        {\n            float safeDistance = BoomDistanceAtHit(currentDistance, safetyHit.distance, safetyLength);\n            if (safeDistance < currentDistance)\n            {\n                currentDistance = safeDistance;\n                distanceVelocity = 0f;\n            }\n        }\n\n        Vector3 finalLocalOffset = new Vector3(currentLateral, 0f, -currentDistance);\n        transform.position = lookAtPoint + rotation * finalLocalOffset;\n        transform.rotation = Quaternion.Euler(currentPitch, currentYaw, 0f);\n    }\n\n    private void ResolveCameraCollision(Vector3 from, Quaternion rotation, ref float lateral, ref float distance)\n    {\n        const int attempts = 4;\n        Vector3 cameraRight = rotation * Vector3.right;\n        Vector3 cameraForward = rotation * Vector3.forward;\n\n        for (int i = 0; i < attempts; i++)\n        {\n            if (!TryGetBlockingHit(from, rotation, lateral, distance, out RaycastHit hit, out float rayLength))\n                return;\n\n            float pushRight = Vector3.Dot(hit.normal, cameraRight);\n            bool wallBesideCamera = Mathf.Abs(hit.normal.y) < 0.65f && Mathf.Abs(pushRight) > 0.2f;\n\n            if (wallBesideCamera)\n            {\n                float pushForward = Vector3.Dot(hit.normal, cameraForward);\n                float baseOffset = Vector3.Dot(from - hit.point, hit.normal);\n                float solved = (CollisionBuffer - baseOffset + distance * pushForward) / pushRight;\n                float nextLateral = Mathf.Clamp(solved, -MaxLateralOffset, MaxLateralOffset);\n\n                if (Mathf.Abs(nextLateral - lateral) > 0.01f)\n                {\n                    lateral = nextLateral;\n                    continue;\n                }\n            }\n\n            distance = BoomDistanceAtHit(distance, hit.distance, rayLength);\n            return;\n        }\n    }\n\n    private float BoomDistanceAtHit(float boomDistance, float hitDistance, float rayLength)\n    {\n        float cleared = Mathf.Max(0f, hitDistance - CollisionBuffer);\n        float alongBoom = boomDistance * (cleared / Mathf.Max(rayLength, 0.001f));\n        return Mathf.Max(0.15f, alongBoom);\n    }\n\n    private bool TryGetBlockingHit(\n        Vector3 from,\n        Quaternion rotation,\n        float lateral,\n        float distance,\n        out RaycastHit blocking,\n        out float rayLength)\n    {\n        blocking = default;\n        rayLength = 0f;\n        Vector3 desiredPosition = from + rotation * new Vector3(lateral, 0f, -distance);\n        Vector3 offset = desiredPosition - from;\n        rayLength = offset.magnitude;\n        if (rayLength < 0.001f)\n            return false;\n\n        int count = Physics.RaycastNonAlloc(\n            from,\n            offset / rayLength,\n            hitBuffer,\n            rayLength,\n            ~0,\n            QueryTriggerInteraction.Ignore\n        );\n\n        float nearest = float.MaxValue;\n        bool found = false;\n        for (int i = 0; i < count; i++)\n        {\n            RaycastHit hit = hitBuffer[i];\n            if (hit.collider == null || IsPlayerCollider(hit.transform) || hit.distance >= nearest)\n                continue;\n\n            nearest = hit.distance;\n            blocking = hit;\n            found = true;\n        }\n\n        return found;\n    }\n\n    private bool IsPlayerCollider(Transform hitTransform)\n    {\n        return ignoreRoot != null &&\n               (hitTransform == ignoreRoot || hitTransform.IsChildOf(ignoreRoot));\n    }\n}\n\n\n\r\n"
+  },
+  {
+    "id": 33,
+    "section": "code",
+    "kind": "code",
+    "title": "PondDepthTrigger.cs",
+    "description": "",
+    "body": "using UnityEngine;\r\n\r\n[RequireComponent(typeof(Collider))]\r\npublic class PondDepthTrigger : MonoBehaviour\r\n{\r\n    [SerializeField] private string targetTag = \"Player\";\r\n    [SerializeField] private Terrain terrain;\r\n    [SerializeField] private float waterSurfaceY = 5.5f;\r\n    [SerializeField] private float splashHeightOffset = 0.25f;\r\n    [SerializeField] private float splashScale = 3f;\r\n    [SerializeField] private ParticleSystem splashPrefab;\r\n    [SerializeField] private AudioSource audioSource;\r\n    [SerializeField] private AudioClip splashClip;\r\n    [SerializeField] private float stepCooldown = 0.35f;\r\n\r\n    private float nextStepTime;\r\n\r\n    private void Reset()\r\n    {\r\n        GetComponent<Collider>().isTrigger = true;\r\n        waterSurfaceY = transform.position.y;\r\n    }\r\n\r\n    private bool IsPointInWater(Vector3 worldPos)\r\n    {\r\n        if (terrain == null) return true;\r\n\r\n        float groundY = terrain.SampleHeight(worldPos) + terrain.transform.position.y;\r\n        bool hasWaterDepth = groundY < waterSurfaceY - 0.05f;\r\n        bool characterAtWaterLevel = worldPos.y <= waterSurfaceY + 0.15f;\r\n\r\n        return hasWaterDepth && characterAtWaterLevel;\r\n    }\r\n\r\n    private void OnTriggerStay(Collider other)\r\n    {\r\n        if (!other.CompareTag(targetTag)) return;\r\n\r\n        if (!IsPointInWater(other.transform.position)) return;\r\n\r\n        Vector3 flatVel = Vector3.zero;\r\n        if (other.TryGetComponent<Rigidbody>(out var rb))\r\n            flatVel = new Vector3(rb.linearVelocity.x, 0f, rb.linearVelocity.z);\r\n        else if (other.TryGetComponent<CharacterController>(out var cc))\r\n            flatVel = new Vector3(cc.velocity.x, 0f, cc.velocity.z);\r\n\r\n        if (flatVel.sqrMagnitude > 0.05f && Time.time >= nextStepTime)\r\n        {\r\n            nextStepTime = Time.time + stepCooldown;\r\n            SpawnSplash(other.transform.position);\r\n        }\r\n    }\r\n\r\n    private void SpawnSplash(Vector3 characterPos)\r\n    {\r\n        Vector3 spawnPos = new Vector3(characterPos.x, waterSurfaceY + splashHeightOffset, characterPos.z);\r\n\r\n        if (splashPrefab != null)\r\n        {\r\n            ParticleSystem ps = Instantiate(splashPrefab, spawnPos, Quaternion.identity);\r\n            ps.transform.localScale = Vector3.one * splashScale;\r\n            ps.Play();\r\n            float life = ps.main.duration + ps.main.startLifetime.constantMax;\r\n            Destroy(ps.gameObject, life);\r\n        }\r\n\r\n        if (audioSource != null && splashClip != null)\r\n        {\r\n            audioSource.PlayOneShot(splashClip, Random.Range(0.7f, 1.0f));\r\n        }\r\n    }\r\n}"
+  },
+  {
+    "id": 32,
+    "section": "code",
+    "kind": "code",
+    "title": "PlayerAnimation.cs",
+    "description": "",
+    "body": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\n[DefaultExecutionOrder(10)]\npublic class PlayerAnimation : MonoBehaviour\n{\n    [SerializeField] private Animator animator;\n    [SerializeField] private float moveThreshold = 0.1f;\n    [SerializeField] private float directionDampTime = 0.08f;\n\n    private CameraFollow view;\n    private Transform chest;\n    private Transform shoulderRoot;\n    private Transform neck;\n    private Transform head;\n    private Quaternion shoulderBase;\n    private bool shouldersAdjusted;\n    private float lookPitch;\n    private float pitchVelocity;\n\n    private InputAction moveAction;\n    private PlayerMovement movement;\n    private static readonly int SpeedHash = Animator.StringToHash(\"Speed\");\n    private static readonly int MoveXHash = Animator.StringToHash(\"MoveX\");\n    private static readonly int MoveYHash = Animator.StringToHash(\"MoveY\");\n\n    private void Awake()\n    {\n        moveAction = InputSystem.actions?.FindAction(\"Move\");\n        movement = GetComponent<PlayerMovement>();\n\n        if (animator == null)\n            animator = GetComponentInChildren<Animator>();\n        if (animator == null)\n            return;\n\n        // Looking at the sky can put Bob outside the camera frustum. Keep evaluating the\n        // base pose so the additive pitch never stacks on the previous frame.\n        animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;\n\n        // Rigify exports the shoulders on a parallel branch of the spine.\n        foreach (var bone in animator.GetComponentsInChildren<Transform>(true))\n        {\n            switch (bone.name)\n            {\n                case \"DEF-spine.003\": chest = bone; break;\n                case \"ORG-spine.003\": shoulderRoot = bone; break;\n                case \"DEF-spine.005\": neck = bone; break;\n                case \"DEF-spine.006\": head = bone; break;\n            }\n        }\n\n        var mainCamera = Camera.main;\n        if (mainCamera != null)\n            view = mainCamera.GetComponent<CameraFollow>();\n    }\n\n    // Unity skips constant curves on helper bones. Restore the original local pose\n    // before sampling the next frame, including when the camera looks away.\n    private void RestoreShoulders()\n    {\n        if (shouldersAdjusted && shoulderRoot)\n            shoulderRoot.localRotation = shoulderBase;\n        shouldersAdjusted = false;\n    }\n\n    private void OnDisable() => RestoreShoulders();\n    private void LateUpdate()\n    {\n        if (!view || !animator || !animator.isActiveAndEnabled || !chest || !head || !neck)\n            return;\n\n        float target = Mathf.Clamp(view.PitchFromDefault * 0.48f, -34f, 29f);\n        lookPitch = Mathf.SmoothDamp(lookPitch, target, ref pitchVelocity, 0.105f);\n        Vector3 axis = transform.right;\n        Quaternion lean = Quaternion.AngleAxis(lookPitch * 0.20f, axis);\n        chest.rotation = lean * chest.rotation;\n        if (shoulderRoot && !shoulderRoot.IsChildOf(chest))\n        {\n            shoulderBase = shoulderRoot.localRotation;\n            shoulderRoot.rotation = lean * shoulderRoot.rotation;\n            shouldersAdjusted = true;\n        }\n        neck.rotation = Quaternion.AngleAxis(lookPitch * 0.24f, axis) * neck.rotation;\n        head.rotation = Quaternion.AngleAxis(lookPitch * 0.56f, axis) * head.rotation;\n    }\n\n    private void Update()\n    {\n        RestoreShoulders();\n        if (animator == null || moveAction == null)\n            return;\n\n        Vector2 input = moveAction.ReadValue<Vector2>();\n        if (movement != null && movement.IsLandLocked)\n            input = Vector2.zero;\n\n        float speed = input.magnitude;\n        Vector2 direction = speed > moveThreshold ? input.normalized : Vector2.zero;\n\n        // Raccoon has walk clips only; speed up playback while sprinting to read as a run.\n        bool sprinting = movement != null && movement.IsSprinting && speed > moveThreshold;\n        animator.speed = sprinting ? movement.SprintMultiplier : 1f;\n\n        animator.SetFloat(SpeedHash, speed > moveThreshold ? speed : 0f);\n        animator.SetFloat(MoveXHash, direction.x, directionDampTime, Time.deltaTime);\n        animator.SetFloat(MoveYHash, direction.y, directionDampTime, Time.deltaTime);\n    }\n}\r\n"
   },
   {
     "id": 17,
@@ -755,6 +1179,8 @@
     "section": "devlog",
     "kind": "text",
     "title": "My first Idle and Walk animations",
+    "videoLayout": "pair-loops",
+    "fit": "contain",
     "body": "I made my first animations for my own model. I didn’t spend much time on them, but I can already see a few issues. The Idle needs more movement, and the pose itself still looks a lot like an A-pose. For the Walk, I forgot to turn off IK on the arms, and the legs move like a robot’s. I could also animate the jacket so the legs don’t clip through it.\n\nThere will be a lot of animations in the game, and I want them to feel as smooth as possible. I’m going to spend a lot more time on them. The important thing is that I figured out how to make them.\n\nThe next post will be about the first location. It’s hard to work when everything in Unity is gray. :)",
     "src": "",
     "created": "2026-12-01",

@@ -1,4 +1,4 @@
-﻿[
+[
 
    {
     "title": "Head",
@@ -60,7 +60,10 @@
     ],
     "videos": [],
     "tutorial": "https://www.youtube.com/watch?v=a2vhQ6GfXIw&list=PLYFruc6TQTBs&index=18&t=89s",
-    "model": "studies/lowpolynature/model.glb"
+    "model": "studies/lowpolynature/model.glb",
+    "environment": "studies/lowpolynature/world.hdr",
+    "orbit": "28deg 77deg auto",
+    "exposure": 0.85
   },
 
   {
@@ -75,7 +78,9 @@
     ],
     "videos": [],
     "tutorial": "https://www.youtube.com/watch?v=jNDYp8aqiyw&t=659s&pp=ygUNdHJlZSAzZCB0b3Rvcg%3D%3D",
-    "model": null
+    "model": "studies/tree/model.glb",
+    "background": "#60898e",
+    "orbit": "18deg 80deg auto"
   },
   {
     "title": "Donut",
@@ -147,7 +152,8 @@
     ],
     "videos": [],
     "tutorial": "https://www.youtube.com/playlist?list=PLQk3p-aJsSWTKKmuFwnzEVaf3ovKIg1jx",
-    "model": "studies/barrel/model.glb"
+    "model": "studies/barrel/model.glb",
+    "background": "#8699af"
   },
   {
     "title": "Crockery",
@@ -158,7 +164,8 @@
     ],
     "videos": [],
     "tutorial": "https://www.youtube.com/watch?v=f_6Wau9WExk&t=2s&pp=ygUXUG9seWdvbiBSdW53YXkgY3JvY2tlcnk%3D",
-    "model": "studies/crockery/model.glb"
+    "model": "studies/crockery/model.glb",
+    "background": "linear-gradient(#31363e,#555e69)"
   },
   {
     "title": "Cube",
@@ -169,7 +176,8 @@
     ],
     "videos": [],
     "tutorial": "https://www.youtube.com/watch?v=hN1_qfyBg68&pp=ygUUUG9seWdvbiBSdW53YXkgY3ViZSDSBwkJqAgBhyohjO8%3D",
-    "model": null
+    "model": "studies/cube/model.glb",
+    "background": "#404042"
   },
   {
     "title": "Reg",
@@ -181,7 +189,8 @@
     ],
     "videos": [],
     "tutorial": "https://www.youtube.com/playlist?list=PLvgIVNDU-Dxi5h3JLNJMfK0t3-WsBm6Av",
-    "model": "studies/reg/model.glb"
+    "model": "studies/reg/model.glb",
+    "background": "radial-gradient(#515860,#24272c)"
   },
   {
     "title": "SnowMan",
@@ -193,7 +202,10 @@
     ],
     "videos": [],
     "tutorial": "https://www.youtube.com/playlist?list=PLsGl9GczcgBumq6fLmmR1ZYYn4EDkIg5B",
-    "model": "studies/snowman/model.glb"
+    "model": "studies/snowman/model.glb",
+    "environment": "studies/snowman/world.hdr",
+    "exposure": 0.8,
+    "orbit": "10deg 88deg auto"
   },
   {
     "title": "TIE_Fighter",
@@ -204,7 +216,9 @@
     ],
     "videos": [],
     "tutorial": "https://www.youtube.com/watch?v=SVl_tlbGrh4&pp=ygUSVElFX0ZpZ2h0ZXIgM2QgdHV0",
-    "model": "studies/tie-fighter/model.glb"
+    "model": "studies/tie-fighter/model.glb",
+    "environment": "studies/softbox.hdr",
+    "skybox": "studies/tie-fighter/world.png"
   },
   {
     "title": "X-Wing",
@@ -217,7 +231,9 @@
       "studies/x-wing/clip-1.mp4"
     ],
     "tutorial": "https://www.youtube.com/watch?v=QeAQx-MgQtQ&pp=ygUNWC1XaW5nIDNkIHR1dA%3D%3D",
-    "model": "studies/x-wing/model.glb"
+    "model": "studies/x-wing/model.glb",
+    "background": "radial-gradient(ellipse at 62% 68%,#70adc8,#334675 32%,#222753 72%,#191231)",
+    "orbit": "36deg 57deg auto"
   },
   {
     "title": "Poole",
@@ -229,7 +245,10 @@
     ],
     "videos": [],
     "tutorial": "https://www.youtube.com/playlist?list=PLEnnXkooZakQdt3vZrHm_aKkvFa3RAWzw",
-    "model": null,
+    "model": "studies/poole/model.glb",
+    "environment": "studies/softbox.hdr",
+    "skybox": "studies/poole/world.png",
+    "orbit": "12deg 84deg auto",
     "status": "In progress"
   },
   {
@@ -300,7 +319,9 @@
     ],
     "videos": [],
     "tutorial": "https://www.youtube.com/watch?v=m-Obo_nC3SM&t=3306s",
-    "model": null
+    "model": "studies/lowpolychar/model.glb",
+    "background": "radial-gradient(#404854,#212328)",
+    "orbit": "15deg 83deg auto"
   },
   {
     "title": "BizoCat",
@@ -312,6 +333,8 @@
     ],
     "videos": [],
     "tutorial": "https://www.youtube.com/watch?v=m-Obo_nC3SM&t=3306s",
-    "model": null
+    "model": "studies/bizocat/model.glb",
+    "background": "radial-gradient(#554b61,#25232d)",
+    "orbit": "12deg 84deg auto"
   }
 ]

@@ -1,3 +1,17 @@
+let studyPlayer;
+const shortcuts = [...document.querySelectorAll('.study-nav a')];
+const sections = shortcuts.map(link => document.querySelector(link.hash));
+const header = document.querySelector('.header');
+function markSection() {
+  const edge = header.getBoundingClientRect().bottom + 18;
+  const active = Math.max(0, sections.findLastIndex(section => section.getBoundingClientRect().top <= edge));
+  shortcuts.forEach((link, i) => {
+    if (i === active) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  });
+}
+window.addEventListener('scroll', markSection, {passive: true});
+new ResizeObserver(markSection).observe(document.body);
 const studyDialog = document.querySelector('#study-view');
 const stage = document.querySelector('#viewer-content');
 
@@ -22,7 +36,7 @@ function openStudy(study, videoSource, title = study.title) {
     video.loop = true;
     video.src = videoSource;
     video.setAttribute('aria-label', title);
-    stage.append(video);
+    stage.append(studyPlayer(video));
     video.play().catch(() => {});
     return;
   }
@@ -32,12 +46,11 @@ function openStudy(study, videoSource, title = study.title) {
   viewer.setAttribute('camera-controls', '');
   viewer.setAttribute('touch-action', 'pan-y');
   viewer.setAttribute('shadow-intensity', '0.6');
-  viewer.setAttribute('camera-orbit', '35deg 70deg auto');
-  if (study.environment) {
-  viewer.setAttribute('environment-image', study.environment);
-  viewer.setAttribute('skybox-image', study.environment);
-  viewer.setAttribute('exposure', '1');
-  }
+  viewer.setAttribute('camera-orbit', study.orbit || '35deg 70deg auto');
+  if (study.environment) viewer.setAttribute('environment-image', study.environment);
+  if (study.skybox || study.environment) viewer.setAttribute('skybox-image', study.skybox || study.environment);
+  if (study.background) viewer.style.background = study.background;
+  viewer.setAttribute('exposure', study.exposure ?? 1);
   const status = document.createElement('p');
   status.className = 'viewer-status';
   status.setAttribute('role', 'status');
@@ -111,11 +124,12 @@ function studyCard(study, imageButton) {
   return card;
 }
 
-export async function loadStudies(imageButton) {
+export async function loadStudies(imageButton, clipFrame) {
+  studyPlayer = clipFrame;
   const grid = document.querySelector('.study-grid');
   const filters = document.querySelector('.filters');
   try {
-    const response = await fetch('./studies.json');
+    const response = await fetch('./studies.json?v=1224-6');
     if (!response.ok) throw new Error('Missing catalog');
     const studies = await response.json();
     const categories = ['All', ...new Set(studies.map(study => study.category))];
